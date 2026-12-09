@@ -7,43 +7,21 @@
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
   />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0a0e14" />
-  <title>말하기·글쓰기 쇼츠 트레이닝</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <title>말하기·글쓰기 카드뉴스</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #090d14;
-      --surface: #121926;
-      --surface-2: #192233;
-      --surface-3: #202c40;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.28);
-      --text: #f1f5f9;
-      --text-soft: #9fb0c7;
-      --text-muted: #6c7e96;
-
-      --sky: #38bdf8;
-      --sky-bg: rgba(56, 189, 248, 0.12);
-      --sky-border: rgba(56, 189, 248, 0.34);
-
-      --amber: #fbbf24;
-      --amber-bg: rgba(251, 191, 36, 0.12);
-      --amber-border: rgba(251, 191, 36, 0.34);
-
-      --rose: #fb7185;
-      --rose-bg: rgba(251, 113, 133, 0.11);
-      --rose-border: rgba(251, 113, 133, 0.32);
-
-      --emerald: #34d399;
-      --emerald-bg: rgba(52, 211, 153, 0.12);
-      --emerald-border: rgba(52, 211, 153, 0.36);
-
-      --violet: #a78bfa;
-      --violet-bg: rgba(167, 139, 250, 0.12);
-      --violet-border: rgba(167, 139, 250, 0.34);
-
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --sans: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --serif: "Noto Serif KR", Georgia, serif;
     }
 
     * {
@@ -57,737 +35,715 @@
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: #05080d;
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo",
-        "Noto Sans KR", "Segoe UI", sans-serif;
+      background: #e9e4db;
+      color: #1c1b18;
+      font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
     }
 
     .app {
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
       height: 100dvh;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
       position: relative;
-      border-left: 1px solid rgba(255, 255, 255, 0.04);
-      border-right: 1px solid rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+      background: #f7f3eb;
+      box-shadow: 0 0 40px rgba(28, 27, 24, 0.08);
     }
 
-    /* ── Top HUD Bar ── */
-    .topbar {
-      flex-shrink: 0;
-      padding: calc(8px + var(--safe-top)) 12px 8px;
-      background: rgba(10, 14, 22, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    .view {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.22s ease, transform 0.25s ease;
+    }
+
+    .view.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    /* =========================================================
+       VIEW 1: 초기화면 (전체 목차 -> 상세 목차 트리)
+    ========================================================= */
+    .home-view {
+      background: #f7f3eb;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: calc(22px + var(--safe-top)) 20px calc(28px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      z-index: 20;
+      gap: 18px;
     }
 
-    .topbar-row {
+    .home-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .home-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c8553d;
+      margin-bottom: 6px;
+    }
+
+    .home-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: #1c1b18;
+    }
+
+    .home-sub {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #6b655c;
+    }
+
+    .home-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(28, 27, 24, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      color: #3d3933;
+      font-size: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .home-summary {
+      background: #ffffff;
+      border: 1px solid rgba(28, 27, 24, 0.08);
+      border-radius: 18px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(28, 27, 24, 0.04);
     }
 
-    .brand {
+    .summary-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .summary-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #7c756b;
+    }
+
+    .summary-stat {
+      font-size: 17px;
+      font-weight: 900;
+      color: #1c1b18;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-stat span {
+      color: #1f6f54;
+    }
+
+    .resume-switch {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 111, 84, 0.28);
+      background: rgba(31, 111, 84, 0.09);
+      color: #1f6f54;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .resume-switch.off {
+      border-color: rgba(28, 27, 24, 0.14);
+      background: #f2eee6;
+      color: #6b655c;
+    }
+
+    /* Tree Navigation */
+    .tree-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .book-node {
+      background: #ffffff;
+      border: 1px solid rgba(28, 27, 24, 0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(28, 27, 24, 0.04);
+    }
+
+    .book-header {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 16px 16px 14px;
       display: flex;
       align-items: center;
-      gap: 7px;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .book-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
       min-width: 0;
     }
 
-    .brand-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .brand-title span {
-      color: var(--sky);
-    }
-
-    .sync-pill {
-      font-size: 10.5px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--text-soft);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .sync-pill.online {
-      background: var(--emerald-bg);
-      color: var(--emerald);
-      border-color: var(--emerald-border);
-    }
-
-    .sync-pill.offline {
-      background: var(--amber-bg);
-      color: var(--amber);
-      border-color: var(--amber-border);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .hud-btn {
-      height: 28px;
-      padding: 0 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-soft);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
+    .book-tag {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-
-    .hud-btn.active {
-      background: var(--emerald-bg);
-      border-color: var(--emerald-border);
-      color: var(--emerald);
-    }
-
-    .controls-row {
-      display: flex;
-      align-items: center;
       gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      font-size: 11px;
+      font-weight: 800;
+      color: #c8553d;
     }
 
-    .controls-row::-webkit-scrollbar {
+    .book-node[data-book="speaking30"] .book-tag {
+      color: #2b59c3;
+    }
+
+    .book-name {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #1c1b18;
+      letter-spacing: -0.02em;
+    }
+
+    .book-chevron {
+      font-size: 12px;
+      color: #8c857a;
+      transition: transform 0.2s ease;
+    }
+
+    .book-node.collapsed .book-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .deck-branch {
+      padding: 0 14px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      position: relative;
+    }
+
+    .book-node.collapsed .deck-branch {
       display: none;
     }
 
-    .track-chip {
-      flex-shrink: 0;
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-soft);
-      font-size: 11.5px;
-      font-weight: 700;
+    /* Tree vertical connector line */
+    .deck-branch::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 22px;
+      width: 1.5px;
+      background: rgba(28, 27, 24, 0.12);
+    }
+
+    .deck-item {
+      position: relative;
+      margin-left: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: #f9f6f0;
+      border: 1px solid rgba(28, 27, 24, 0.08);
       cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .track-chip.active {
-      background: var(--sky-bg);
-      border-color: var(--sky-border);
-      color: var(--sky);
-    }
-
-    .progress-mini {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      width: calc(100% - 14px);
+      transition: transform 0.14s ease, background 0.16s ease;
     }
 
-    .progress-track {
-      flex: 1;
-      height: 4px;
-      background: var(--surface-2);
+    .deck-item::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 50%;
+      width: 14px;
+      height: 1.5px;
+      background: rgba(28, 27, 24, 0.12);
+    }
+
+    .deck-item:active {
+      transform: scale(0.985);
+      background: #f1ebe0;
+    }
+
+    .deck-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .deck-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1c1b18;
+      letter-spacing: -0.015em;
+    }
+
+    .deck-sub {
+      font-size: 11.5px;
+      color: #766f64;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .deck-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .deck-count {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
       border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(28, 27, 24, 0.1);
+      color: #3a3630;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .deck-count.done {
+      background: rgba(31, 111, 84, 0.12);
+      border-color: rgba(31, 111, 84, 0.28);
+      color: #1f6f54;
+    }
+
+    .deck-next-hint {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #c8553d;
+    }
+
+    /* =========================================================
+       VIEW 2: 무프레임·무스크롤 캔바 카드뉴스 쇼츠 뷰어
+    ========================================================= */
+    .shorts-view {
+      background: #f7f3eb;
       overflow: hidden;
     }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--sky), var(--emerald));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .progress-text {
-      font-size: 11px;
-      color: var(--text-soft);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    /* ── Shorts Vertical Feed ── */
     .shorts-feed {
-      flex: 1;
-      min-height: 0;
+      width: 100%;
+      height: 100%;
       overflow-y: auto;
       scroll-snap-type: y mandatory;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      position: relative;
     }
 
     .shorts-feed::-webkit-scrollbar {
       display: none;
     }
 
+    /* Full-bleed frameless, zero-scroll Canva card news slide */
     .short-slide {
-      height: 100%;
       width: 100%;
+      height: 100dvh;
       scroll-snap-align: start;
       scroll-snap-stop: always;
-      padding: 10px 10px calc(12px + var(--safe-bottom));
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .short-card {
-      flex: 1;
-      min-height: 0;
-      background: linear-gradient(168deg, #151f30 0%, #0e1420 55%, #0c111b 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
       overflow: hidden;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(54px + var(--safe-top)) 24px calc(26px + var(--safe-bottom));
     }
 
-    .short-card.is-done {
-      border-color: var(--emerald-border);
+    /* Canva Free Editorial Card News Palettes */
+    .theme-cream {
+      --c-bg: #f8f3ea;
+      --c-ink: #1c1a17;
+      --c-muted: #70695f;
+      --c-accent: #d4553c;
+      --c-accent-soft: rgba(212, 85, 60, 0.11);
+      --c-good: #1f6f54;
+      --c-good-soft: rgba(31, 111, 84, 0.1);
+      --c-bad: #b83b3b;
+      --c-bad-soft: rgba(184, 59, 59, 0.08);
+      --c-blob: rgba(212, 85, 60, 0.08);
+      --c-line: rgba(28, 26, 23, 0.13);
+      background: var(--c-bg);
+      color: var(--c-ink);
     }
 
-    /* Card Header */
-    .card-header {
-      flex-shrink: 0;
-      padding: 13px 14px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(255, 255, 255, 0.02);
+    .theme-sage {
+      --c-bg: #eef4ef;
+      --c-ink: #14241c;
+      --c-muted: #586c61;
+      --c-accent: #227355;
+      --c-accent-soft: rgba(34, 115, 85, 0.11);
+      --c-good: #1b654a;
+      --c-good-soft: rgba(27, 101, 74, 0.11);
+      --c-bad: #bd4444;
+      --c-bad-soft: rgba(189, 68, 68, 0.08);
+      --c-blob: rgba(34, 115, 85, 0.09);
+      --c-line: rgba(20, 36, 28, 0.13);
+      background: var(--c-bg);
+      color: var(--c-ink);
     }
 
-    .card-meta-row {
+    .theme-sand {
+      --c-bg: #f2eee6;
+      --c-ink: #162038;
+      --c-muted: #5e6678;
+      --c-accent: #2a56b8;
+      --c-accent-soft: rgba(42, 86, 184, 0.1);
+      --c-good: #1f6f54;
+      --c-good-soft: rgba(31, 111, 84, 0.1);
+      --c-bad: #c04343;
+      --c-bad-soft: rgba(192, 67, 67, 0.08);
+      --c-blob: rgba(42, 86, 184, 0.08);
+      --c-line: rgba(22, 32, 56, 0.13);
+      background: var(--c-bg);
+      color: var(--c-ink);
+    }
+
+    .theme-lavender {
+      --c-bg: #f3eff8;
+      --c-ink: #1e182e;
+      --c-muted: #68607c;
+      --c-accent: #6846d4;
+      --c-accent-soft: rgba(104, 70, 212, 0.1);
+      --c-good: #1f6f54;
+      --c-good-soft: rgba(31, 111, 84, 0.1);
+      --c-bad: #bf4153;
+      --c-bad-soft: rgba(191, 65, 83, 0.08);
+      --c-blob: rgba(104, 70, 212, 0.08);
+      --c-line: rgba(30, 24, 46, 0.13);
+      background: var(--c-bg);
+      color: var(--c-ink);
+    }
+
+    /* Canva decorative background geometry */
+    .deco-blob {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: var(--c-blob);
+      top: -70px;
+      right: -70px;
+      pointer-events: none;
+    }
+
+    .deco-num {
+      position: absolute;
+      right: 20px;
+      top: calc(18px + var(--safe-top));
+      font-family: var(--serif);
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--c-ink);
+      opacity: 0.055;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Editorial Top Line (inside slide, moves with slide — NOT fixed!) */
+    .slide-eyebrow {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--c-line);
+      position: relative;
+      z-index: 2;
     }
 
-    .badge-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-
-    .track-badge {
-      font-size: 10.5px;
+    .eyebrow-left {
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--sky-bg);
-      color: var(--sky);
-      border: 1px solid var(--sky-border);
-      white-space: nowrap;
-    }
-
-    .track-badge.track-2 {
-      background: var(--violet-bg);
-      color: var(--violet);
-      border-color: var(--violet-border);
-    }
-
-    .chapter-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-soft);
+      letter-spacing: 0.03em;
+      color: var(--c-accent);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .slide-counter {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.35;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      word-break: keep-all;
-      padding-right: 46px;
-    }
-
-    .card-situation {
-      margin: 4px 0 0;
+    .eyebrow-page {
+      font-family: var(--serif);
       font-size: 12px;
-      line-height: 1.45;
-      color: var(--text-soft);
-      word-break: keep-all;
-      padding-right: 46px;
+      font-weight: 700;
+      color: var(--c-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
 
-    /* Card Scrollable Body (4 Core Sections) */
-    .card-body {
+    /* Editorial Headline */
+    .slide-headline-wrap {
+      margin-top: clamp(10px, 2vh, 18px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide-headline {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(20px, 5.2vw, 25px);
+      font-weight: 900;
+      line-height: 1.32;
+      letter-spacing: -0.025em;
+      color: var(--c-ink);
+      word-break: keep-all;
+    }
+
+    /* 3 Concise Editorial Sections (문장구성 / 비문교정 / 논리전개) */
+    .slide-sections {
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 10px 58px 14px 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      scrollbar-width: none;
+      justify-content: center;
+      gap: clamp(12px, 2.2vh, 20px);
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
     }
 
-    .card-body::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* 4 Core Visual Blocks */
-    .core-box {
-      border-radius: 13px;
-      padding: 10px 11px;
-      border: 1px solid var(--border);
-      background: rgba(15, 22, 34, 0.72);
-    }
-
-    .core-head {
-      display: flex;
+    .sec-label {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--c-accent);
       margin-bottom: 6px;
     }
 
-    .core-tag {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      padding: 2px 7px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    .sec-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--c-accent);
     }
 
     /* 1. 문장구성 */
-    .box-structure {
-      border-color: var(--sky-border);
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.09), rgba(15, 22, 34, 0.75));
-    }
-    .box-structure .core-tag {
-      background: var(--sky-bg);
-      color: var(--sky);
-    }
-    .formula-pill {
-      display: block;
-      padding: 7px 9px;
-      border-radius: 9px;
-      background: rgba(8, 15, 26, 0.75);
-      border: 1px dashed rgba(56, 189, 248, 0.4);
-      color: #e0f2fe;
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.45;
-      margin-bottom: 6px;
-      word-break: keep-all;
-    }
-    .core-desc {
-      margin: 0;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: #d6e2f0;
-      word-break: keep-all;
-    }
-
-    /* 2. 강조포인트 */
-    .box-emphasis {
-      border-color: var(--amber-border);
-      background: linear-gradient(145deg, rgba(251, 191, 36, 0.1), rgba(15, 22, 34, 0.75));
-    }
-    .box-emphasis .core-tag {
-      background: var(--amber-bg);
-      color: var(--amber);
-    }
-    .emphasis-headline {
-      margin: 0 0 7px;
-      font-size: 13.5px;
+    .formula-ribbon {
+      background: var(--c-accent-soft);
+      border-left: 3.5px solid var(--c-accent);
+      border-radius: 0 12px 12px 0;
+      padding: clamp(9px, 1.5vh, 13px) 14px;
+      font-size: clamp(13.5px, 3.6vw, 15px);
       font-weight: 800;
       line-height: 1.45;
-      color: #fef3c7;
+      color: var(--c-ink);
       word-break: keep-all;
     }
-    .kw-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .kw-chip {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      color: var(--amber);
-    }
 
-    /* 3. 비문교정 */
-    .box-grammar {
-      border-color: rgba(251, 113, 133, 0.28);
-      background: rgba(15, 22, 34, 0.8);
-    }
-    .box-grammar .core-tag {
-      background: var(--rose-bg);
-      color: var(--rose);
-    }
-    .diff-stack {
+    /* 2. 비문교정 */
+    .fix-grid {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
-    .diff-item {
-      border-radius: 9px;
-      padding: 7px 9px;
-      font-size: 12.5px;
-      line-height: 1.52;
-      word-break: keep-all;
-    }
-    .diff-before {
-      background: var(--rose-bg);
-      border: 1px solid var(--rose-border);
-      color: #fecdd3;
-    }
-    .diff-before .diff-text {
-      text-decoration: line-through;
-      text-decoration-color: rgba(251, 113, 133, 0.65);
-      opacity: 0.9;
-    }
-    .diff-after {
-      background: var(--emerald-bg);
-      border: 1px solid var(--emerald-border);
-      color: #d1fae5;
-      font-weight: 600;
-    }
-    .diff-label {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
-      margin-right: 5px;
-      vertical-align: 1px;
-    }
-    .diff-before .diff-label { color: var(--rose); }
-    .diff-after .diff-label { color: var(--emerald); }
-    .diff-reason {
-      margin: 2px 0 0;
-      font-size: 11.5px;
+
+    .fix-row {
+      border-radius: 12px;
+      padding: clamp(8px, 1.3vh, 11px) 13px;
+      font-size: clamp(12.5px, 3.4vw, 14px);
       line-height: 1.48;
-      color: var(--text-soft);
       word-break: keep-all;
-    }
-
-    /* 4. 논리전개 */
-    .box-logic {
-      border-color: var(--violet-border);
-      background: linear-gradient(145deg, rgba(167, 139, 250, 0.1), rgba(15, 22, 34, 0.78));
-    }
-    .box-logic .core-tag {
-      background: var(--violet-bg);
-      color: var(--violet);
-    }
-    .logic-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      position: relative;
-      padding-left: 2px;
-    }
-    .logic-step {
       display: flex;
       align-items: flex-start;
-      gap: 7px;
-      font-size: 12.5px;
-      line-height: 1.48;
-      color: #e9e4ff;
-      word-break: keep-all;
-    }
-    .logic-dot {
-      flex-shrink: 0;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: rgba(167, 139, 250, 0.22);
-      border: 1px solid var(--violet-border);
-      color: var(--violet);
-      font-size: 10.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
+      gap: 8px;
     }
 
-    /* Practice Quest Mini Footer inside body */
-    .quest-box {
-      border-radius: 11px;
-      padding: 8px 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed var(--border-strong);
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--text-soft);
-      word-break: keep-all;
+    .fix-before {
+      background: var(--c-bad-soft);
+      color: var(--c-muted);
     }
-    .quest-box strong {
-      color: var(--emerald);
+
+    .fix-before .fix-text {
+      text-decoration: line-through;
+      text-decoration-color: rgba(184, 59, 59, 0.5);
+    }
+
+    .fix-after {
+      background: var(--c-good-soft);
+      color: var(--c-ink);
+      font-weight: 700;
+    }
+
+    .fix-mark {
       font-size: 11px;
-      margin-right: 4px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    .my-note-preview {
-      border-radius: 10px;
-      padding: 7px 10px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      font-size: 12px;
-      color: #bae6fd;
-      line-height: 1.45;
-      word-break: keep-all;
-    }
+    .fix-before .fix-mark { color: var(--c-bad); }
+    .fix-after .fix-mark { color: var(--c-good); }
 
-    /* ── Right Floating Shorts Action Rail ── */
-    .shorts-rail {
-      position: absolute;
-      right: 8px;
-      bottom: 16px;
+    /* 3. 논리전개 */
+    .logic-list {
       display: flex;
       flex-direction: column;
+      gap: clamp(6px, 1vh, 9px);
+    }
+
+    .logic-row {
+      display: flex;
       align-items: center;
       gap: 10px;
-      z-index: 10;
+      font-size: clamp(12.5px, 3.4vw, 14px);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--c-ink);
+      word-break: keep-all;
     }
 
-    .rail-btn {
-      width: 44px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      background: none;
-      border: none;
-      color: var(--text-soft);
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .rail-circle {
-      width: 40px;
-      height: 40px;
+    .logic-idx {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: rgba(15, 23, 38, 0.88);
-      border: 1px solid var(--border-strong);
-      backdrop-filter: blur(8px);
+      background: var(--c-ink);
+      color: var(--c-bg);
+      font-size: 10.5px;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
-      color: #fff;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .rail-btn:active .rail-circle {
-      transform: scale(0.92);
-    }
-
-    .rail-btn.done-active .rail-circle {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #052e16;
-      font-weight: 900;
-    }
-
-    .rail-btn.playing .rail-circle {
-      background: var(--sky);
-      border-color: var(--sky);
-      color: #082f49;
-    }
-
-    .rail-btn.has-note .rail-circle {
-      border-color: var(--sky);
-      color: var(--sky);
-    }
-
-    .rail-label {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-soft);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
-    }
-
-    .rail-btn.done-active .rail-label {
-      color: var(--emerald);
-    }
-
-    /* Card Bottom Swipe Bar */
-    .card-footer {
-      flex-shrink: 0;
-      padding: 7px 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(8, 12, 19, 0.72);
+    /* Slide bottom subtle footer (moves with slide) */
+    .slide-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-muted);
+      padding-top: 8px;
+      position: relative;
+      z-index: 2;
     }
 
-    .swipe-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: var(--text-soft);
-      font-weight: 600;
-    }
-
-    .quick-nav {
-      display: flex;
-      gap: 6px;
-    }
-
-    .quick-nav button {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 7px;
-      padding: 3px 9px;
+    .slide-deck-mark {
       font-size: 11px;
       font-weight: 700;
-      cursor: pointer;
+      color: var(--c-muted);
+      letter-spacing: 0.01em;
     }
 
-    .quick-nav button:disabled {
-      opacity: 0.3;
-    }
-
-    /* Resume Banner inside feed */
-    .resume-pill {
-      position: fixed;
-      top: calc(96px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid var(--emerald-border);
-      color: var(--emerald);
-      backdrop-filter: blur(10px);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      z-index: 25;
-      pointer-events: auto;
-      cursor: pointer;
-      display: none;
-      white-space: nowrap;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .resume-pill.show {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Empty State */
-    .empty-slide {
-      height: 100%;
+    .slide-actions {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--c-line);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--c-ink);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 28px;
-      gap: 14px;
+      transition: transform 0.14s ease, background 0.18s ease;
     }
 
-    .empty-slide h2 {
-      margin: 0;
-      font-size: 20px;
-      color: var(--emerald);
+    .mini-circle-btn:active {
+      transform: scale(0.92);
     }
 
-    .empty-slide p {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--text-soft);
+    .mini-circle-btn.playing {
+      background: var(--c-accent);
+      border-color: var(--c-accent);
+      color: #fff;
     }
 
-    .btn-primary {
-      height: 40px;
-      padding: 0 18px;
-      border-radius: 11px;
-      border: none;
-      background: var(--sky);
-      color: #06131f;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
+    .mini-circle-btn.done {
+      background: var(--c-good);
+      border-color: var(--c-good);
+      color: #fff;
+      font-weight: 900;
     }
 
-    .btn-secondary {
-      height: 38px;
-      padding: 0 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-soft);
-      font-size: 13px;
+    /* Ultra-minimal floating Back button (NO top bar!) */
+    .float-back-btn {
+      position: absolute;
+      top: calc(12px + var(--safe-top));
+      left: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(28, 27, 24, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      color: #1c1b18;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(24px + var(--safe-bottom));
-      transform: translateX(-50%) translateY(14px);
-      background: rgba(15, 23, 42, 0.96);
-      border: 1px solid var(--border-strong);
-      color: #fff;
-      padding: 9px 16px;
+      bottom: calc(22px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(28, 27, 24, 0.92);
+      color: #f7f3eb;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 120;
       white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     .toast.show {
@@ -795,172 +751,130 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Bottom Sheet & Modal */
-    .sheet-backdrop {
+    /* Settings Modal (Home only) */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(28, 27, 24, 0.55);
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      padding: 20px;
       z-index: 200;
     }
 
-    .sheet-backdrop.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .sheet-backdrop.center {
-      align-items: center;
-      padding: 18px;
-    }
-
-    .sheet {
+    .modal {
       width: 100%;
-      max-width: 520px;
-      background: var(--surface);
-      border-top: 1px solid var(--border-strong);
-      border-radius: 20px 20px 0 0;
-      padding: 18px 16px calc(18px + var(--safe-bottom));
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      color: #1c1b18;
     }
 
-    .sheet-backdrop.center .sheet {
-      max-width: 420px;
-      border-radius: 18px;
-      border: 1px solid var(--border-strong);
-      padding: 18px;
-    }
-
-    .sheet h3 {
+    .modal h3 {
       margin: 0;
-      font-size: 15.5px;
-      color: var(--sky);
+      font-size: 16px;
+      font-weight: 800;
     }
 
-    .sheet p {
+    .modal p {
       margin: 0;
       font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--text-soft);
+      line-height: 1.5;
+      color: #6b655c;
     }
 
-    .sheet textarea,
-    .sheet input {
+    .modal input {
       width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 11px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 13.5px;
-      font-family: inherit;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(28, 27, 24, 0.16);
+      padding: 0 12px;
+      font-size: 12.5px;
       outline: none;
     }
 
-    .sheet textarea {
-      min-height: 88px;
-      resize: vertical;
-    }
-
-    .sheet-actions {
+    .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
     }
 
-    .timer-display {
-      text-align: center;
-      font-size: 42px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--amber);
-      padding: 6px 0;
+    .btn-ghost {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(28, 27, 24, 0.14);
+      background: #f5f2eb;
+      color: #4a453d;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ink {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      background: #1c1b18;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
-      <div class="topbar-row">
-        <div class="brand">
-          <span class="brand-title">🎬 말하기·글쓰기 <span>쇼츠</span></span>
-          <span id="syncPill" class="sync-pill">로컬</span>
+    <!-- 초기화면: 전체 목차 -> 상세 목차 트리 -->
+    <section id="homeView" class="view home-view">
+      <div class="home-top">
+        <div>
+          <div class="home-kicker">CARD NEWS SHORTS</div>
+          <h1 class="home-title">말하기 · 글쓰기<br />10장 카드뉴스</h1>
+          <p class="home-sub">목차에서 10장 세트를 고르면 쇼츠처럼 바로 넘겨봅니다.</p>
         </div>
-        <div class="top-actions">
-          <button id="resumeToggleBtn" class="hud-btn active" type="button" title="학습 완료된 카드 이후부터 보기">
-            ▶ 이어보기
-          </button>
-          <button id="refreshBtn" class="hud-btn" type="button" title="시트 새로고침">↻</button>
-          <button id="settingsBtn" class="hud-btn" type="button">⚙</button>
-        </div>
+        <button id="settingsBtn" class="home-icon-btn" type="button" title="Google Sheets 설정">⚙</button>
       </div>
 
-      <div class="controls-row" id="trackBar">
-        <button class="track-chip active" data-track="ALL" type="button">전체 코스</button>
-        <button class="track-chip" data-track="1. 유시민의 글쓰기 특강" type="button">1. 유시민 글쓰기 특강</button>
-        <button class="track-chip" data-track="2. 실전 스피치 30일" type="button">2. 실전 스피치 30일</button>
-      </div>
-
-      <div class="progress-mini">
-        <div class="progress-track">
-          <div id="progressFill" class="progress-fill"></div>
+      <div class="home-summary">
+        <div class="summary-left">
+          <span class="summary-label">전체 학습 진도</span>
+          <span id="summaryStat" class="summary-stat"><span>0</span> / 50장 완료</span>
         </div>
-        <span id="progressText" class="progress-text">학습 0 / 42</span>
+        <button id="resumeSwitch" class="resume-switch" type="button">▶ 미학습부터 이어보기</button>
       </div>
-    </header>
 
-    <button id="resumeBanner" class="resume-pill" type="button"></button>
+      <div id="treeList" class="tree-list"></div>
+    </section>
 
-    <main id="shortsFeed" class="shorts-feed" aria-label="쇼츠 학습 카드 피드"></main>
+    <!-- 쇼츠 카드뉴스 뷰어 (무프레임 · 무스크롤 · 상단고정바 없음) -->
+    <section id="shortsView" class="view shorts-view hidden" aria-label="카드뉴스 쇼츠 뷰어">
+      <button id="backHomeBtn" class="float-back-btn" type="button" aria-label="목차로 돌아가기">←</button>
+      <main id="shortsFeed" class="shorts-feed"></main>
+    </section>
   </div>
 
   <div id="toast" class="toast"></div>
 
-  <!-- 나만의 메모 바텀시트 -->
-  <div id="noteSheet" class="sheet-backdrop" role="dialog" aria-modal="true">
-    <div class="sheet">
-      <h3 id="noteSheetTitle">📝 나만의 한 마디 메모</h3>
-      <p>이 카드의 핵심을 내 업무·일상 문장으로 바꿔 적어두면 시트와 로컬에 함께 저장됩니다.</p>
-      <textarea id="noteTextarea" placeholder="예: 결론부터 1문장, 이유는 2개로 끊어 말하자!"></textarea>
-      <div class="sheet-actions">
-        <button id="closeNoteBtn" class="btn-secondary" type="button">닫기</button>
-        <button id="saveNoteBtn" class="btn-primary" type="button">메모 저장</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 60초 스피치 타이머 모달 -->
-  <div id="timerModal" class="sheet-backdrop center" role="dialog" aria-modal="true">
-    <div class="sheet">
-      <h3>⏱ 60초 소리 내어 말하기</h3>
-      <p id="timerQuestText">오늘의 핵심 문장을 소리 내어 1분간 연습해 보세요.</p>
-      <div id="timerDisplay" class="timer-display">1:00</div>
-      <div class="sheet-actions" style="justify-content: center;">
-        <button id="timerToggleBtn" class="btn-primary" type="button">▶ 시작</button>
-        <button id="timerResetBtn" class="btn-secondary" type="button">↺ 초기화</button>
-        <button id="closeTimerBtn" class="btn-secondary" type="button">닫기</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Google Sheets 연동 설정 모달 -->
-  <div id="settingsModal" class="sheet-backdrop center" role="dialog" aria-modal="true">
-    <div class="sheet">
-      <h3>Google Sheets 연동 설정 (Speaking 탭)</h3>
-      <p>
-        Apps Script 웹 앱 URL을 연결하면 학습 완료 여부와 메모가 구글 시트(<code>Speaking</code> 탭)에 실시간 동기화됩니다.
-      </p>
-      <input
-        id="apiUrlInput"
-        type="url"
-        placeholder="https://script.google.com/macros/s/.../exec"
-      />
-      <div class="sheet-actions">
-        <button id="closeSettingsBtn" class="btn-secondary" type="button">닫기</button>
-        <button id="saveUrlBtn" class="btn-primary" type="button">저장 및 동기화</button>
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Google Sheets 연동 (Speaking 탭)</h3>
+      <p>Apps Script 웹 앱 URL을 연결하면 학습 완료 기록이 시트에 자동 동기화됩니다.</p>
+      <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div class="modal-actions">
+        <button id="closeSettingsBtn" class="btn-ghost" type="button">닫기</button>
+        <button id="saveUrlBtn" class="btn-ink" type="button">저장 및 동기화</button>
       </div>
     </div>
   </div>
@@ -975,44 +889,29 @@
       const STORAGE_KEYS = {
         apiUrl: "speaking_api_url_v1",
         progress: "speaking_local_progress_v1",
-        resumeOnly: "speaking_shorts_resume_only_v2",
+        resumeOnly: "speaking_shorts_resume_only_v3",
       };
 
       const state = {
         apiUrl: localStorage.getItem(STORAGE_KEYS.apiUrl) || DEFAULT_API_URL,
         items: [],
-        track: "ALL",
-        // 기본값 true: 학습 완료된 부분 이후(미학습 카드)부터 쇼츠처럼 바로 시작
         resumeOnly: localStorage.getItem(STORAGE_KEYS.resumeOnly) !== "false",
-        // 현재 세션에서 방금 완료 체크한 ID는 읽던 카드가 갑자기 사라지지 않도록 유지
-        sessionCompletedIds: new Set(),
-        visibleItems: [],
+        collapsedBooks: new Set(["speaking30"]), // 1번 유시민 특강은 기본 펼침!
+        activeDeckId: "",
+        activeSlides: [],
         activeIndex: 0,
-        noteTargetId: "",
       };
 
       const el = {
-        syncPill: document.getElementById("syncPill"),
-        resumeToggleBtn: document.getElementById("resumeToggleBtn"),
-        refreshBtn: document.getElementById("refreshBtn"),
-        settingsBtn: document.getElementById("settingsBtn"),
-        trackBar: document.getElementById("trackBar"),
-        progressFill: document.getElementById("progressFill"),
-        progressText: document.getElementById("progressText"),
-        resumeBanner: document.getElementById("resumeBanner"),
+        homeView: document.getElementById("homeView"),
+        shortsView: document.getElementById("shortsView"),
+        summaryStat: document.getElementById("summaryStat"),
+        resumeSwitch: document.getElementById("resumeSwitch"),
+        treeList: document.getElementById("treeList"),
         shortsFeed: document.getElementById("shortsFeed"),
+        backHomeBtn: document.getElementById("backHomeBtn"),
         toast: document.getElementById("toast"),
-        noteSheet: document.getElementById("noteSheet"),
-        noteSheetTitle: document.getElementById("noteSheetTitle"),
-        noteTextarea: document.getElementById("noteTextarea"),
-        closeNoteBtn: document.getElementById("closeNoteBtn"),
-        saveNoteBtn: document.getElementById("saveNoteBtn"),
-        timerModal: document.getElementById("timerModal"),
-        timerQuestText: document.getElementById("timerQuestText"),
-        timerDisplay: document.getElementById("timerDisplay"),
-        timerToggleBtn: document.getElementById("timerToggleBtn"),
-        timerResetBtn: document.getElementById("timerResetBtn"),
-        closeTimerBtn: document.getElementById("closeTimerBtn"),
+        settingsBtn: document.getElementById("settingsBtn"),
         settingsModal: document.getElementById("settingsModal"),
         apiUrlInput: document.getElementById("apiUrlInput"),
         closeSettingsBtn: document.getElementById("closeSettingsBtn"),
@@ -1029,12 +928,7 @@
         el.toast.textContent = msg;
         el.toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2300);
-      }
-
-      function setSyncPill(text, mode = "") {
-        el.syncPill.textContent = text;
-        el.syncPill.className = "sync-pill" + (mode ? " " + mode : "");
+        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2000);
       }
 
       function escapeHtml(str) {
@@ -1061,15 +955,12 @@
           ...x,
           completed: false,
           study_date: "",
-          my_note: "",
         }));
       }
 
       function mergeProgress(baseItems, sheetItems = []) {
         const sheetMap = {};
-        sheetItems.forEach((s) => {
-          if (s && s.id) sheetMap[s.id] = s;
-        });
+        sheetItems.forEach((s) => { if (s && s.id) sheetMap[s.id] = s; });
         const localMap = loadLocalProgress();
 
         return baseItems.map((item) => {
@@ -1079,12 +970,11 @@
             ...item,
             completed: local.completed !== undefined ? Boolean(local.completed) : Boolean(remote.completed),
             study_date: local.study_date !== undefined ? local.study_date : (remote.study_date || ""),
-            my_note: local.my_note !== undefined ? local.my_note : (remote.my_note || ""),
           };
         });
       }
 
-      // ── 오디오 재생 (MP3 + 브라우저 TTS 폴백) ──
+      // ── 오디오 재생 ──
       let activeAudio = null;
       let playingId = "";
 
@@ -1092,14 +982,11 @@
         return String(id || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
       }
 
-      function updateAudioButtons() {
-        document.querySelectorAll(".audio-rail-btn").forEach((btn) => {
+      function updateAudioBtns() {
+        document.querySelectorAll(".audio-btn").forEach((btn) => {
           const isThis = btn.dataset.id === playingId;
           btn.classList.toggle("playing", isThis);
-          const icon = btn.querySelector(".rail-circle");
-          const label = btn.querySelector(".rail-label");
-          if (icon) icon.textContent = isThis ? "⏹" : "🔊";
-          if (label) label.textContent = isThis ? "정지" : "듣기";
+          btn.textContent = isThis ? "⏹" : "🔊";
         });
       }
 
@@ -1111,7 +998,7 @@
         }
         playingId = "";
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-        updateAudioButtons();
+        updateAudioBtns();
       }
 
       function toggleAudio(item) {
@@ -1121,16 +1008,13 @@
         }
         stopAudio();
         playingId = item.id;
-        updateAudioButtons();
+        updateAudioBtns();
 
         const audio = new Audio(`./audio/${idToSlug(item.id)}.mp3`);
         activeAudio = audio;
+        audio.addEventListener("ended", () => { if (activeAudio === audio) stopAudio(); });
 
-        audio.addEventListener("ended", () => {
-          if (activeAudio === audio) stopAudio();
-        });
-
-        const fallbackTTS = () => {
+        const fallback = () => {
           if (playingId !== item.id) return;
           activeAudio = null;
           if ("speechSynthesis" in window) {
@@ -1144,359 +1028,269 @@
             stopAudio();
           }
         };
-
-        audio.addEventListener("error", fallbackTTS);
-        audio.play().catch(fallbackTTS);
-      }
-
-      // ── 60초 타이머 ──
-      let timerRemaining = 60;
-      let timerInterval = null;
-
-      function updateTimerDisplay() {
-        const m = Math.floor(timerRemaining / 60);
-        const s = String(timerRemaining % 60).padStart(2, "0");
-        el.timerDisplay.textContent = `${m}:${s}`;
-        el.timerToggleBtn.textContent = timerInterval ? "⏸ 일시정지" : timerRemaining === 60 ? "▶ 시작" : "▶ 이어하기";
-      }
-
-      function stopTimer(reset = false) {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-        }
-        if (reset) timerRemaining = 60;
-        updateTimerDisplay();
-      }
-
-      function openTimerFor(item) {
-        stopTimer(true);
-        el.timerQuestText.textContent = item.quest || item.script || "오늘의 핵심 문장을 소리 내어 말해 보세요.";
-        el.timerModal.classList.add("open");
+        audio.addEventListener("error", fallback);
+        audio.play().catch(fallback);
       }
 
       // ── Google Sheets 동기화 ──
-      async function fetchItemsFromSheet() {
+      async function fetchItems() {
         const builtIn = getBuiltInItems();
-        if (!state.apiUrl) {
-          state.items = mergeProgress(builtIn);
-          setSyncPill("로컬", "offline");
-          renderAll(true);
-          return;
-        }
+        state.items = mergeProgress(builtIn);
+        renderHome();
 
-        setSyncPill("동기화...");
+        if (!state.apiUrl) return;
         try {
           const sep = state.apiUrl.includes("?") ? "&" : "?";
           const res = await fetch(`${state.apiUrl}${sep}sheet=${encodeURIComponent(SHEET_NAME)}`, {
             method: "GET",
             cache: "no-store",
           });
-          if (!res.ok) throw new Error("HTTP " + res.status);
+          if (!res.ok) return;
           const json = await res.json();
-          if (!json.ok || !Array.isArray(json.items)) throw new Error("invalid");
-          state.items = mergeProgress(builtIn, json.items);
-          setSyncPill("시트 연결", "online");
+          if (json.ok && Array.isArray(json.items)) {
+            state.items = mergeProgress(builtIn, json.items);
+            renderHome();
+          }
         } catch {
-          state.items = mergeProgress(builtIn);
-          setSyncPill("로컬 저장", "offline");
+          // 오프라인 시 로컬 데이터 그대로 사용
         }
-        renderAll(true);
       }
 
-      async function pushProgressToSheet(payload) {
+      async function pushProgress(payload) {
         if (!state.apiUrl) return;
         try {
-          const res = await fetch(state.apiUrl, {
+          await fetch(state.apiUrl, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({ ...payload, sheet: SHEET_NAME }),
           });
-          const data = await res.json();
-          if (data.ok) setSyncPill("시트 연결", "online");
         } catch {
-          setSyncPill("로컬 저장", "offline");
+          // 로컬 우선 저장 완료
         }
       }
 
-      // ── 필터 & 이어보기 계산 ──
-      function getTrackItems() {
-        if (state.track === "ALL") return state.items;
-        return state.items.filter((it) => it.track === state.track);
-      }
-
-      function computeVisibleItems() {
-        const trackItems = getTrackItems();
-        if (!state.resumeOnly) return trackItems;
-
-        // 학습된 부분 이후(미학습 카드)부터 표시 (단, 이번 세션에서 방금 체크한 카드는 유지)
-        return trackItems.filter((it) => !it.completed || state.sessionCompletedIds.has(it.id));
-      }
-
-      function renderHeader() {
-        const trackItems = getTrackItems();
-        const total = trackItems.length;
-        const doneCount = trackItems.filter((it) => it.completed).length;
-        const pct = total ? Math.round((doneCount / total) * 100) : 0;
-
-        el.progressFill.style.width = `${pct}%`;
-        el.progressText.textContent = `학습 ${doneCount} / ${total}`;
-
-        el.resumeToggleBtn.classList.toggle("active", state.resumeOnly);
-        el.resumeToggleBtn.textContent = state.resumeOnly ? "▶ 이어보기" : "📚 전체보기";
-
-        el.trackBar.querySelectorAll(".track-chip").forEach((chip) => {
-          chip.classList.toggle("active", chip.dataset.track === state.track);
+      // ── 트리 데이터 그룹핑 (전체 목차 -> 상세 목차 10장씩) ──
+      function buildTree() {
+        const bookMap = new Map();
+        state.items.forEach((item) => {
+          const bId = item.book_id || "etc";
+          if (!bookMap.has(bId)) {
+            bookMap.set(bId, {
+              book_id: bId,
+              book_title: item.book_title || "코스",
+              decks: new Map(),
+            });
+          }
+          const book = bookMap.get(bId);
+          const dId = item.deck_id || "default";
+          if (!book.decks.has(dId)) {
+            book.decks.set(dId, {
+              deck_id: dId,
+              deck_title: item.deck_title || "10장 세트",
+              deck_sub: item.deck_sub || "",
+              items: [],
+            });
+          }
+          book.decks.get(dId).items.push(item);
         });
-
-        // 이미 학습 완료된 카드를 건너뛰고 시작했음을 알려주는 배너
-        const skippedCount = trackItems.filter((it) => it.completed && !state.sessionCompletedIds.has(it.id)).length;
-        if (state.resumeOnly && skippedCount > 0 && state.visibleItems.length > 0) {
-          el.resumeBanner.textContent = `✓ 완료 ${skippedCount}장 이후부터 이어보기 · 전체 보기`;
-          el.resumeBanner.classList.add("show");
-          clearTimeout(el.resumeBanner._hideTimer);
-          el.resumeBanner._hideTimer = setTimeout(() => {
-            el.resumeBanner.classList.remove("show");
-          }, 4200);
-        } else {
-          el.resumeBanner.classList.remove("show");
-        }
+        return Array.from(bookMap.values()).map((b) => ({
+          ...b,
+          decks: Array.from(b.decks.values()),
+        }));
       }
 
-      function buildCardHtml(item, idx, total) {
-        const isTrack2 = String(item.track || "").startsWith("2.");
-        const st = item.sentence_structure || { formula: item.framework || "", detail: "" };
-        const em = item.emphasis_point || { headline: "", keywords: [] };
-        const gf = item.grammar_fix || { before: "", after: "", reason: "" };
-        const lf = Array.isArray(item.logic_flow) ? item.logic_flow : [];
-        const kwHtml = (em.keywords || []).map((k) => `<span class="kw-chip">#${escapeHtml(k)}</span>`).join("");
-        const logicHtml = lf.map((step, i) => {
-          const clean = String(step).replace(/^[①②③④⑤\d\.\)\s]+/, "").trim();
+      function renderHome() {
+        const total = state.items.length;
+        const done = state.items.filter((x) => x.completed).length;
+        el.summaryStat.innerHTML = `<span>${done}</span> / ${total}장 완료`;
+
+        el.resumeSwitch.classList.toggle("off", !state.resumeOnly);
+        el.resumeSwitch.textContent = state.resumeOnly ? "▶ 미학습부터 이어보기" : "📚 처음부터 전체보기";
+
+        const tree = buildTree();
+        el.treeList.innerHTML = tree.map((book) => {
+          const isCollapsed = state.collapsedBooks.has(book.book_id);
+          const bookTotal = book.decks.reduce((acc, d) => acc + d.items.length, 0);
+          const bookDone = book.decks.reduce((acc, d) => acc + d.items.filter((x) => x.completed).length, 0);
+
+          const decksHtml = book.decks.map((deck) => {
+            const dTotal = deck.items.length;
+            const dDone = deck.items.filter((x) => x.completed).length;
+            const firstUnstudied = deck.items.findIndex((x) => !x.completed);
+            const allDone = dDone === dTotal;
+            const nextHint = allDone
+              ? "전체 완료 · 복습"
+              : state.resumeOnly && dDone > 0
+              ? `${firstUnstudied + 1}번부터 이어보기`
+              : "10장 시작";
+
+            return `
+              <button class="deck-item" data-deck-id="${escapeHtml(deck.deck_id)}" type="button">
+                <div class="deck-info">
+                  <span class="deck-title">${escapeHtml(deck.deck_title)}</span>
+                  <span class="deck-sub">${escapeHtml(deck.deck_sub)}</span>
+                </div>
+                <div class="deck-right">
+                  <span class="deck-count ${allDone ? "done" : ""}">${dDone} / ${dTotal}장</span>
+                  <span class="deck-next-hint">${nextHint}</span>
+                </div>
+              </button>
+            `;
+          }).join("");
+
           return `
-            <div class="logic-step">
-              <span class="logic-dot">${i + 1}</span>
-              <span>${escapeHtml(clean)}</span>
-            </div>
+            <article class="book-node ${isCollapsed ? "collapsed" : ""}" data-book="${escapeHtml(book.book_id)}">
+              <button class="book-header" type="button">
+                <div class="book-title-wrap">
+                  <span class="book-tag">총 ${book.decks.length}세트 · ${bookDone}/${bookTotal}장</span>
+                  <span class="book-name">${escapeHtml(book.book_title)}</span>
+                </div>
+                <span class="book-chevron">▼</span>
+              </button>
+              <div class="deck-branch">${decksHtml}</div>
+            </article>
           `;
         }).join("");
 
-        return `
-          <section class="short-slide" data-index="${idx}" data-id="${escapeHtml(item.id)}">
-            <article class="short-card ${item.completed ? "is-done" : ""}">
-              <div class="card-header">
-                <div class="card-meta-row">
-                  <div class="badge-group">
-                    <span class="track-badge ${isTrack2 ? "track-2" : ""}">${escapeHtml(item.track || "1. 유시민 특강")}</span>
-                    <span class="chapter-label">${escapeHtml(item.chapter || item.id)}</span>
-                  </div>
-                  <span class="slide-counter">${idx + 1} / ${total}</span>
-                </div>
-                <h2 class="card-title">${escapeHtml(item.title || item.situation)}</h2>
-                ${item.situation && item.situation !== item.title
-                  ? `<p class="card-situation">${escapeHtml(item.situation)}</p>`
-                  : ""}
-              </div>
-
-              <div class="card-body">
-                <!-- 1. 문장구성 -->
-                <div class="core-box box-structure">
-                  <div class="core-head">
-                    <span class="core-tag">📐 문장구성</span>
-                  </div>
-                  <span class="formula-pill">${escapeHtml(st.formula)}</span>
-                  ${st.detail ? `<p class="core-desc">${escapeHtml(st.detail)}</p>` : ""}
-                </div>
-
-                <!-- 2. 강조포인트 -->
-                <div class="core-box box-emphasis">
-                  <div class="core-head">
-                    <span class="core-tag">✨ 강조포인트</span>
-                  </div>
-                  <p class="emphasis-headline">${escapeHtml(em.headline)}</p>
-                  ${kwHtml ? `<div class="kw-row">${kwHtml}</div>` : ""}
-                </div>
-
-                <!-- 3. 비문교정 -->
-                <div class="core-box box-grammar">
-                  <div class="core-head">
-                    <span class="core-tag">✏️ 비문교정</span>
-                  </div>
-                  <div class="diff-stack">
-                    <div class="diff-item diff-before">
-                      <span class="diff-label">❌ 비문</span>
-                      <span class="diff-text">${escapeHtml(gf.before)}</span>
-                    </div>
-                    <div class="diff-item diff-after">
-                      <span class="diff-label">✅ 교정</span>
-                      <span>${escapeHtml(gf.after)}</span>
-                    </div>
-                    ${gf.reason ? `<p class="diff-reason">💡 ${escapeHtml(gf.reason)}</p>` : ""}
-                  </div>
-                </div>
-
-                <!-- 4. 논리전개 -->
-                <div class="core-box box-logic">
-                  <div class="core-head">
-                    <span class="core-tag">🧭 논리전개</span>
-                  </div>
-                  <div class="logic-steps">${logicHtml}</div>
-                </div>
-
-                ${item.quest ? `
-                  <div class="quest-box">
-                    <strong>🔄 1분 적용</strong>${escapeHtml(item.quest)}
-                  </div>
-                ` : ""}
-
-                ${item.my_note ? `
-                  <div class="my-note-preview">📝 내 메모: ${escapeHtml(item.my_note)}</div>
-                ` : ""}
-              </div>
-
-              <!-- Shorts 스타일 우측 액션 레일 -->
-              <div class="shorts-rail">
-                <button
-                  class="rail-btn done-rail-btn ${item.completed ? "done-active" : ""}"
-                  data-id="${escapeHtml(item.id)}"
-                  type="button"
-                  aria-label="학습 완료 체크"
-                >
-                  <span class="rail-circle">${item.completed ? "✓" : "○"}</span>
-                  <span class="rail-label">${item.completed ? "완료됨" : "학습완료"}</span>
-                </button>
-
-                <button
-                  class="rail-btn audio-rail-btn ${playingId === item.id ? "playing" : ""}"
-                  data-id="${escapeHtml(item.id)}"
-                  type="button"
-                  aria-label="모범 문장 듣기"
-                >
-                  <span class="rail-circle">${playingId === item.id ? "⏹" : "🔊"}</span>
-                  <span class="rail-label">${playingId === item.id ? "정지" : "듣기"}</span>
-                </button>
-
-                <button
-                  class="rail-btn timer-rail-btn"
-                  data-id="${escapeHtml(item.id)}"
-                  type="button"
-                  aria-label="60초 타이머"
-                >
-                  <span class="rail-circle">⏱</span>
-                  <span class="rail-label">60초</span>
-                </button>
-
-                <button
-                  class="rail-btn note-rail-btn ${item.my_note ? "has-note" : ""}"
-                  data-id="${escapeHtml(item.id)}"
-                  type="button"
-                  aria-label="메모 작성"
-                >
-                  <span class="rail-circle">📝</span>
-                  <span class="rail-label">${item.my_note ? "메모됨" : "메모"}</span>
-                </button>
-              </div>
-
-              <div class="card-footer">
-                <span class="swipe-hint">
-                  ${idx < total - 1 ? "▲ 위로 넘겨 다음 카드" : "🎉 마지막 카드입니다"}
-                </span>
-                <div class="quick-nav">
-                  <button class="slide-prev-btn" type="button" ${idx === 0 ? "disabled" : ""}>↑ 이전</button>
-                  <button class="slide-next-btn" type="button" ${idx >= total - 1 ? "disabled" : ""}>↓ 다음</button>
-                </div>
-              </div>
-            </article>
-          </section>
-        `;
-      }
-
-      function scrollToSlide(index, instant = false) {
-        const slides = el.shortsFeed.querySelectorAll(".short-slide");
-        if (!slides.length) return;
-        const clamped = Math.max(0, Math.min(slides.length - 1, index));
-        state.activeIndex = clamped;
-        slides[clamped].scrollIntoView({ behavior: instant ? "auto" : "smooth", block: "start" });
-      }
-
-      function renderFeed(autoJumpToUnstudied = false) {
-        state.visibleItems = computeVisibleItems();
-
-        if (!state.visibleItems.length) {
-          el.shortsFeed.innerHTML = `
-            <div class="empty-slide">
-              <h2>🎉 모든 카드를 학습 완료했습니다!</h2>
-              <p>
-                선택한 코스의 모든 카드를 마쳤어요.<br />
-                <strong>전체보기</strong>로 전환하면 처음부터 다시 복습할 수 있습니다.
-              </p>
-              <button id="showAllFromEmptyBtn" class="btn-primary" type="button">📚 전체 카드 다시 보기</button>
-            </div>
-          `;
-          document.getElementById("showAllFromEmptyBtn").addEventListener("click", () => {
-            state.resumeOnly = false;
-            localStorage.setItem(STORAGE_KEYS.resumeOnly, "false");
-            state.sessionCompletedIds.clear();
-            renderAll(true);
+        el.treeList.querySelectorAll(".book-header").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const node = btn.closest(".book-node");
+            const bId = node.dataset.book;
+            if (state.collapsedBooks.has(bId)) state.collapsedBooks.delete(bId);
+            else state.collapsedBooks.add(bId);
+            node.classList.toggle("collapsed");
           });
-          return;
-        }
-
-        el.shortsFeed.innerHTML = state.visibleItems
-          .map((item, idx) => buildCardHtml(item, idx, state.visibleItems.length))
-          .join("");
-
-        // Bind card action buttons
-        el.shortsFeed.querySelectorAll(".done-rail-btn").forEach((btn) => {
-          btn.addEventListener("click", () => toggleComplete(btn.dataset.id));
         });
 
-        el.shortsFeed.querySelectorAll(".audio-rail-btn").forEach((btn) => {
+        el.treeList.querySelectorAll(".deck-item").forEach((btn) => {
+          btn.addEventListener("click", () => openDeck(btn.dataset.deckId));
+        });
+      }
+
+      // ── 쇼츠 카드뉴스 뷰어 열기 (10장 단위, 학습된 부분 이후부터!) ──
+      let slideObserver = null;
+
+      function openDeck(deckId) {
+        const allDeckItems = state.items.filter((x) => x.deck_id === deckId);
+        if (!allDeckItems.length) return;
+
+        // 각 카드에 1~10 고유 순번 부여
+        const numbered = allDeckItems.map((item, i) => ({
+          ...item,
+          cardNum: i + 1,
+          deckTotal: allDeckItems.length,
+        }));
+
+        // 이어보기 ON이면 학습 완료된 카드 이후(미학습 카드)만 구성 (모두 완료했으면 전체 복습)
+        let slides = numbered;
+        if (state.resumeOnly) {
+          const unstudied = numbered.filter((x) => !x.completed);
+          if (unstudied.length > 0) slides = unstudied;
+        }
+
+        state.activeDeckId = deckId;
+        state.activeSlides = slides;
+        state.activeIndex = 0;
+
+        el.shortsFeed.innerHTML = slides.map((item, idx) => {
+          const themeClass = `theme-${item.theme || "cream"}`;
+          const numStr = String(item.cardNum).padStart(2, "0");
+          const totalStr = String(item.deckTotal).padStart(2, "0");
+          const gf = item.grammar_fix || { before: "", after: "" };
+          const logic = Array.isArray(item.logic_flow) ? item.logic_flow.slice(0, 3) : [];
+
+          return `
+            <section class="short-slide ${themeClass}" data-index="${idx}" data-id="${escapeHtml(item.id)}">
+              <div class="deco-blob"></div>
+              <div class="deco-num">${numStr}</div>
+
+              <div>
+                <div class="slide-eyebrow">
+                  <span class="eyebrow-left">${escapeHtml(item.chapter)}</span>
+                  <span class="eyebrow-page">${numStr} / ${totalStr}</span>
+                </div>
+                <div class="slide-headline-wrap">
+                  <h2 class="slide-headline">${escapeHtml(item.title)}</h2>
+                </div>
+              </div>
+
+              <div class="slide-sections">
+                <!-- 1. 문장구성 -->
+                <div>
+                  <div class="sec-label">문장구성</div>
+                  <div class="formula-ribbon">${escapeHtml(item.sentence_structure)}</div>
+                </div>
+
+                <!-- 2. 비문교정 -->
+                <div>
+                  <div class="sec-label">비문교정</div>
+                  <div class="fix-grid">
+                    <div class="fix-row fix-before">
+                      <span class="fix-mark">✕</span>
+                      <span class="fix-text">${escapeHtml(gf.before)}</span>
+                    </div>
+                    <div class="fix-row fix-after">
+                      <span class="fix-mark">✓</span>
+                      <span>${escapeHtml(gf.after)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. 논리전개 -->
+                <div>
+                  <div class="sec-label">논리전개</div>
+                  <div class="logic-list">
+                    ${logic.map((step, sIdx) => `
+                      <div class="logic-row">
+                        <span class="logic-idx">${sIdx + 1}</span>
+                        <span>${escapeHtml(step)}</span>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <div class="slide-bottom">
+                <span class="slide-deck-mark">${escapeHtml(item.deck_title)}</span>
+                <div class="slide-actions">
+                  <button
+                    class="mini-circle-btn audio-btn"
+                    data-id="${escapeHtml(item.id)}"
+                    type="button"
+                    aria-label="음성 듣기"
+                  >🔊</button>
+                  <button
+                    class="mini-circle-btn done-btn ${item.completed ? "done" : ""}"
+                    data-id="${escapeHtml(item.id)}"
+                    type="button"
+                    aria-label="학습 완료"
+                  >${item.completed ? "✓" : "○"}</button>
+                </div>
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        // Bind minimal actions
+        el.shortsFeed.querySelectorAll(".audio-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const item = state.items.find((x) => x.id === btn.dataset.id);
             if (item) toggleAudio(item);
           });
         });
 
-        el.shortsFeed.querySelectorAll(".timer-rail-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const item = state.items.find((x) => x.id === btn.dataset.id);
-            if (item) openTimerFor(item);
-          });
+        el.shortsFeed.querySelectorAll(".done-btn").forEach((btn) => {
+          btn.addEventListener("click", () => toggleComplete(btn.dataset.id, btn));
         });
 
-        el.shortsFeed.querySelectorAll(".note-rail-btn").forEach((btn) => {
-          btn.addEventListener("click", () => openNoteSheet(btn.dataset.id));
-        });
-
-        el.shortsFeed.querySelectorAll(".slide-prev-btn").forEach((btn) => {
-          btn.addEventListener("click", () => scrollToSlide(state.activeIndex - 1));
-        });
-
-        el.shortsFeed.querySelectorAll(".slide-next-btn").forEach((btn) => {
-          btn.addEventListener("click", () => scrollToSlide(state.activeIndex + 1));
-        });
-
-        // Observe which slide is currently snapped
-        setupSlideObserver();
-
-        if (autoJumpToUnstudied) {
-          // 전체보기 모드에서도 첫 진입 시 미학습 카드 위치로 자동 스크롤!
-          const firstUnstudiedIdx = state.visibleItems.findIndex((it) => !it.completed);
-          const targetIdx = firstUnstudiedIdx >= 0 ? firstUnstudiedIdx : 0;
-          requestAnimationFrame(() => scrollToSlide(targetIdx, true));
-        }
-      }
-
-      let slideObserver = null;
-      function setupSlideObserver() {
         if (slideObserver) slideObserver.disconnect();
         slideObserver = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-                const newIdx = Number(entry.target.dataset.index || 0);
-                if (newIdx !== state.activeIndex) {
-                  state.activeIndex = newIdx;
+                const idx = Number(entry.target.dataset.index || 0);
+                if (idx !== state.activeIndex) {
+                  state.activeIndex = idx;
                   stopAudio();
                 }
               }
@@ -1505,91 +1299,47 @@
           { root: el.shortsFeed, threshold: 0.6 }
         );
         el.shortsFeed.querySelectorAll(".short-slide").forEach((s) => slideObserver.observe(s));
+
+        // Switch views
+        el.shortsFeed.scrollTop = 0;
+        el.homeView.classList.add("hidden");
+        el.shortsView.classList.remove("hidden");
+
+        if (state.resumeOnly && slides.length < allDeckItems.length) {
+          showToast(`${slides[0].cardNum}번 카드부터 이어봅니다`);
+        }
       }
 
-      function toggleComplete(id) {
+      function closeDeck() {
+        stopAudio();
+        el.shortsView.classList.add("hidden");
+        el.homeView.classList.remove("hidden");
+        renderHome();
+      }
+
+      function toggleComplete(id, btnEl) {
         const item = state.items.find((x) => x.id === id);
         if (!item) return;
-
         const nextDone = !item.completed;
         const nextDate = nextDone ? todayIso() : "";
         item.completed = nextDone;
         item.study_date = nextDate;
 
-        if (nextDone) {
-          state.sessionCompletedIds.add(id);
-        } else {
-          state.sessionCompletedIds.delete(id);
-        }
-
         saveLocalProgress(id, { completed: nextDone, study_date: nextDate });
-        pushProgressToSheet({ id, completed: nextDone, study_date: nextDate });
+        pushProgress({ id, completed: nextDone, study_date: nextDate });
 
-        // 현재 카드 DOM만 부드럽게 업데이트 (스크롤 위치 유지)
-        const slide = el.shortsFeed.querySelector(`.short-slide[data-id="${CSS.escape(id)}"]`);
-        if (slide) {
-          slide.querySelector(".short-card")?.classList.toggle("is-done", nextDone);
-          const btn = slide.querySelector(".done-rail-btn");
-          if (btn) {
-            btn.classList.toggle("done-active", nextDone);
-            btn.querySelector(".rail-circle").textContent = nextDone ? "✓" : "○";
-            btn.querySelector(".rail-label").textContent = nextDone ? "완료됨" : "학습완료";
-          }
-        }
-
-        renderHeader();
-        if (nextDone) {
-          showToast("✓ 학습 완료! 위로 넘겨 다음 카드를 보세요");
-        } else {
-          showToast("학습 완료가 해제되었습니다");
-        }
-      }
-
-      function openNoteSheet(id) {
-        const item = state.items.find((x) => x.id === id);
-        if (!item) return;
-        state.noteTargetId = id;
-        el.noteSheetTitle.textContent = `📝 ${item.id} · 나만의 메모`;
-        el.noteTextarea.value = item.my_note || "";
-        el.noteSheet.classList.add("open");
-        setTimeout(() => el.noteTextarea.focus(), 120);
-      }
-
-      function renderAll(autoJump = false) {
-        renderFeed(autoJump);
-        renderHeader();
+        btnEl.classList.toggle("done", nextDone);
+        btnEl.textContent = nextDone ? "✓" : "○";
+        showToast(nextDone ? "✓ 학습 완료 저장" : "학습 완료 해제");
       }
 
       // ── 이벤트 바인딩 ──
-      el.trackBar.addEventListener("click", (e) => {
-        const chip = e.target.closest(".track-chip");
-        if (!chip) return;
-        state.track = chip.dataset.track;
-        state.sessionCompletedIds.clear();
-        stopAudio();
-        renderAll(true);
-      });
+      el.backHomeBtn.addEventListener("click", closeDeck);
 
-      el.resumeToggleBtn.addEventListener("click", () => {
+      el.resumeSwitch.addEventListener("click", () => {
         state.resumeOnly = !state.resumeOnly;
         localStorage.setItem(STORAGE_KEYS.resumeOnly, String(state.resumeOnly));
-        state.sessionCompletedIds.clear();
-        stopAudio();
-        renderAll(true);
-        showToast(state.resumeOnly ? "학습 완료된 카드 이후부터 표시합니다" : "완료된 카드를 포함해 전체 표시합니다");
-      });
-
-      el.resumeBanner.addEventListener("click", () => {
-        state.resumeOnly = false;
-        localStorage.setItem(STORAGE_KEYS.resumeOnly, "false");
-        state.sessionCompletedIds.clear();
-        renderAll(false);
-        scrollToSlide(0, true);
-      });
-
-      el.refreshBtn.addEventListener("click", () => {
-        state.sessionCompletedIds.clear();
-        fetchItemsFromSheet();
+        renderHome();
       });
 
       el.settingsBtn.addEventListener("click", () => {
@@ -1601,60 +1351,28 @@
         state.apiUrl = el.apiUrlInput.value.trim();
         localStorage.setItem(STORAGE_KEYS.apiUrl, state.apiUrl);
         el.settingsModal.classList.remove("open");
-        fetchItemsFromSheet();
+        fetchItems();
+        showToast("시트 설정이 저장되었습니다");
       });
 
-      el.closeNoteBtn.addEventListener("click", () => el.noteSheet.classList.remove("open"));
-      el.saveNoteBtn.addEventListener("click", () => {
-        const item = state.items.find((x) => x.id === state.noteTargetId);
-        if (!item) return;
-        const note = el.noteTextarea.value.trim();
-        item.my_note = note;
-        saveLocalProgress(item.id, { my_note: note });
-        pushProgressToSheet({ id: item.id, my_note: note });
-        el.noteSheet.classList.remove("open");
-        const keepIdx = state.activeIndex;
-        renderFeed(false);
-        scrollToSlide(keepIdx, true);
-        showToast("메모가 저장되었습니다");
-      });
-
-      el.timerToggleBtn.addEventListener("click", () => {
-        if (timerInterval) {
-          stopTimer(false);
-          return;
-        }
-        if (timerRemaining <= 0) timerRemaining = 60;
-        timerInterval = setInterval(() => {
-          timerRemaining -= 1;
-          updateTimerDisplay();
-          if (timerRemaining <= 0) {
-            stopTimer(false);
-            showToast("🎉 60초 연습 완료!");
-          }
-        }, 1000);
-        updateTimerDisplay();
-      });
-      el.timerResetBtn.addEventListener("click", () => stopTimer(true));
-      el.closeTimerBtn.addEventListener("click", () => {
-        stopTimer(false);
-        el.timerModal.classList.remove("open");
-      });
-
-      // 데스크톱 키보드 ↑/↓ 쇼츠 넘김 지원
+      // 데스크톱 키보드 ↑/↓ 스와이프 + ESC로 목차 복귀
       window.addEventListener("keydown", (e) => {
-        if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+        if (el.shortsView.classList.contains("hidden")) return;
+        const slides = el.shortsFeed.querySelectorAll(".short-slide");
         if (e.key === "ArrowDown" || e.key === "PageDown") {
           e.preventDefault();
-          scrollToSlide(state.activeIndex + 1);
+          const next = Math.min(slides.length - 1, state.activeIndex + 1);
+          slides[next]?.scrollIntoView({ behavior: "smooth", block: "start" });
         } else if (e.key === "ArrowUp" || e.key === "PageUp") {
           e.preventDefault();
-          scrollToSlide(state.activeIndex - 1);
+          const prev = Math.max(0, state.activeIndex - 1);
+          slides[prev]?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (e.key === "Escape") {
+          closeDeck();
         }
       });
 
-      // 시작!
-      fetchItemsFromSheet();
+      fetchItems();
     })();
   </script>
 </body>
