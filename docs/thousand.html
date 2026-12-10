@@ -1046,28 +1046,23 @@
         }
       }
 
-      // ── 트리 구성: 2구(8자) 단위 덱 -> 5세트(40자) 단위 권 ──
+      // ── 트리 구성: 시트 행 기준 10자 단위 자동 목차 -> 10세트(100자) 단위 권 ──
       function buildTree() {
-        const DECK_SIZE = 8; // 2구(4자 × 2) = 8자
-        const DECKS_PER_VOL = 5; // 40자(10구) = 1권
+        const DECK_SIZE = 10;     // 시트 10행(10자)마다 자동으로 1세트 생성
+        const DECKS_PER_VOL = 10; // 10세트(100자)마다 1권으로 자동 그룹핑
 
         const decks = [];
         for (let i = 0; i < state.items.length; i += DECK_SIZE) {
           const chunk = state.items.slice(i, i + DECK_SIZE);
-          const startGu = Math.floor(i / 4) + 1;
-          const endGu = Math.floor((i + chunk.length - 1) / 4) + 1;
-          const phrases = [];
-          const readings = [];
-          for (let j = 0; j < chunk.length; j += 4) {
-            const p = parsePhrase(chunk[j].phrase_context, chunk[j].hanja);
-            if (p.four) phrases.push(p.four);
-            if (p.reading) readings.push(p.reading);
-          }
+          const startNum = i + 1;
+          const endNum = i + chunk.length;
+          const hanjaPreview = chunk.map((x) => x.hanja).join(" ");
+          const firstItem = chunk[0];
+          const lastItem = chunk[chunk.length - 1];
           decks.push({
             deckId: `th-d-${decks.length + 1}`,
-            guRange: `${startGu}~${endGu}구`,
-            hanjaTitle: phrases.join(" · "),
-            subTitle: `${startGu}~${endGu}구 · ${readings.join(" · ")}`,
+            hanjaTitle: `${String(startNum).padStart(2, "0")}~${String(endNum).padStart(2, "0")}자 · ${firstItem.hanja}~${lastItem.hanja}`,
+            subTitle: hanjaPreview,
             items: chunk,
           });
         }
@@ -1082,7 +1077,7 @@
           const endNum = startNum + vDecks.reduce((a, d) => a + d.items.length, 0) - 1;
           vols.push({
             volId: `vol-${vols.length + 1}`,
-            volTitle: `${vols.length + 1}권 · ${firstItem.hanja}~${lastItem.hanja} (${startNum}~${endNum}자)`,
+            volTitle: `${vols.length + 1}권 · ${startNum}~${endNum}자 (${firstItem.hanja}~${lastItem.hanja})`,
             decks: vDecks,
           });
         }
