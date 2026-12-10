@@ -1014,7 +1014,7 @@
         playingId = item.id;
         updateAudioBtns();
 
-        const audio = new Audio(`./audio/${idToSlug(item.id)}.mp3`);
+        const audio = new Audio(`./audio/${idToSlug(item.id)}.mp3?v=2`);
         activeAudio = audio;
         audio.addEventListener("ended", () => { if (activeAudio === audio) stopAudio(); });
 
