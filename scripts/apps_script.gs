@@ -148,6 +148,8 @@ function updateFields_(sheet, headers, id, payload) {
   const updated = {};
   headers.forEach((h, idx) => {
     if (h === 'id' || h === 'request_id') return;
+    // 'action'은 명령어(action:"update")와 카드 컬럼이 겹치므로 명령 모드에서는 건드리지 않는다
+    if (h === 'action' && payload.action === 'update') return;
     if (!Object.prototype.hasOwnProperty.call(payload, h)) return;
     const v = h === 'completed' ? normalizeBoolean_(payload[h]) : String(payload[h] || '');
     sheet.getRange(row, idx + 1).setValue(v);

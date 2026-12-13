@@ -235,6 +235,32 @@ def _parse_json_text(text: str):
     return json.loads(text)
 
 
+def _post_with_retry(url: str, **kwargs):
+    """429/5xx 일시 오류는 백오프로 재시도. 실패 시 키가 든 URL 없이 상태/본문만 알린다."""
+    import requests
+
+    timeout = kwargs.pop("timeout", 240)
+    last_exc = None
+    for attempt in range(4):
+        try:
+            resp = requests.post(url, timeout=timeout, **kwargs)
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+                wait = 5 * (attempt + 1) * 2
+                print(f"  [재시도] AI 서버 응답 {resp.status_code}, {wait}초 후 재시도 ({attempt + 1}/3)")
+                time.sleep(wait)
+                continue
+            if resp.status_code >= 400:
+                raise RuntimeError(f"AI API 오류 HTTP {resp.status_code}: {resp.text[:300]}")
+            return resp
+        except requests.RequestException as e:
+            last_exc = e
+            if attempt < 3:
+                wait = 5 * (attempt + 1) * 2
+                print(f"  [재시도] 네트워크 오류, {wait}초 후 재시도 ({attempt + 1}/3)")
+                time.sleep(wait)
+    raise RuntimeError(f"AI API 호출 실패 (재시도 초과): {last_exc}")
+
+
 def llm_call(prompt: str, provider: str, model: str | None) -> dict:
     import requests  # yt / sheet 전송과 공용 (없으면 안내)
 
@@ -242,7 +268,7 @@ def llm_call(prompt: str, provider: str, model: str | None) -> dict:
         key = os.getenv("OPENAI_API_KEY")
         if not key:
             raise RuntimeError("OPENAI_API_KEY가 없습니다. .env 또는 환경변수를 설정하세요.")
-        resp = requests.post(
+        resp = _post_with_retry(
             "https://api.openai.com/v1/chat/completions",
             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
             json={
@@ -253,7 +279,6 @@ def llm_call(prompt: str, provider: str, model: str | None) -> dict:
             },
             timeout=240,
         )
-        resp.raise_for_status()
         return _parse_json_text(resp.json()["choices"][0]["message"]["content"])
 
     # 기본: Gemini
@@ -263,7 +288,7 @@ def llm_call(prompt: str, provider: str, model: str | None) -> dict:
             "GEMINI_API_KEY(또는 OPENAI_API_KEY)가 없습니다. .env 파일에 키를 넣어주세요.\n"
             "자막만 확인할 때는 --transcript-only, AI 없이 가져오기만 할 때는 --from-cards-json 을 쓰세요.")
     model = model or os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
-    resp = requests.post(
+    resp = _post_with_retry(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         params={"key": key},
         json={
@@ -272,7 +297,6 @@ def llm_call(prompt: str, provider: str, model: str | None) -> dict:
         },
         timeout=240,
     )
-    resp.raise_for_status()
     parts = resp.json()["candidates"][0]["content"]["parts"]
     return _parse_json_text("".join(p.get("text", "") for p in parts))
 
@@ -289,6 +313,7 @@ SUMMARY_RULES = """규칙:
     "action":"오늘 바로 적용할 것(없으면 빈 문자열)","timestamp_sec":123}
 - key_points는 2~3개, 각 30자 이내. 카드마다 근거 구간 시작 초(timestamp_sec, 정수)를 자막 [mm:ss] 표기 기준으로 표기
 - 마지막 카드는 action 타입으로 마무리 (내 삶에 적용할 행동 1개)
+- 모든 카드의 title은 필수이며 빈 문자열 금지 (헤드라인이 없으면 카드가 깨짐)
 - 기억할 만한 문장이 있으면 quote 타입 카드 1개 포함. 비교/대조가 있으면 contrast 타입 사용
 - 없는 내용은 지어내지 말 것. 인용은 자막 문장을 그대로 복사할 것"""
 
@@ -380,7 +405,7 @@ def build_rows(video_id: str, meta: dict, ai: dict, transcript_text: str,
         ctype = c.get("card_type") if c.get("card_type") in CARD_TYPES and c.get("card_type") != "cover" else "concept"
         row = base(no, ctype, THEMES[i % len(THEMES)])
         row["chapter"] = clip(c.get("chapter", ""), 30)
-        row["title"] = clip(c.get("title", ""), 40)
+        row["title"] = clip(c.get("title") or c.get("chapter") or c.get("one_line") or "핵심", 40)
         row["one_line"] = clip(c.get("one_line", ""), 70)
         pts = [clip(x, 30) for x in (c.get("key_points") or [])][:3]
         row["key_points"] = "\n".join(p for p in pts if p)
