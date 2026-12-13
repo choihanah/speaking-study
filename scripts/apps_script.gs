@@ -98,9 +98,14 @@ function ensureSheet_(name, headers) {
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
     return sheet;
   }
-  if (sheet.getLastRow() === 0) {
+  // 기존 탭이 있어도 1행 헤더가 없으면(빈 탭 등) 헤더를 채운다.
+  // 1행에 이미 데이터가 있으면 덮어쓰지 않고 행을 삽입해 헤더 행을 위에 만든다.
+  const firstRow = sheet.getRange(1, 1, 1, headers.length).getValues()[0].map((h) => String(h).trim());
+  if (firstRow[0] !== headers[0]) {
+    if (firstRow.some((v) => v !== '')) sheet.insertRowBefore(1);
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
   }
+  SpreadsheetApp.flush();
   return sheet;
 }
 
@@ -197,7 +202,7 @@ function doGet(e) {
           obj[key] = cell === null || cell === undefined ? '' : String(cell);
         }
       }
-      if (obj.id && obj.id.trim() !== '') {
+      if ((obj.id && String(obj.id).trim() !== '') || (obj.request_id && String(obj.request_id).trim() !== '')) {
         items.push(obj);
       }
     }
@@ -247,6 +252,7 @@ function doPost(e) {
       const requestId = 'REQ-' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMddHHmmss') +
         '-' + Math.floor(Math.random() * 100000);
       inboxSheet.appendRow([requestId, url, m ? m[1] : '', String(payload.cards || 7), 'pending', '', now, '']);
+      SpreadsheetApp.flush();
       return jsonResponse_({ ok: true, request_id: requestId, status: 'pending' });
     }
     if (action_ === 'upsert') {
