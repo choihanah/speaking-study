@@ -60,3 +60,4 @@ python scripts/youtube_to_sheet.py "https://youtu.be/..." --transcript-only
 - 자막 원문은 시트에 저장하지 않고, 요약 카드(기본 표지 포함 7장, 최대 10장)만 저장합니다.
 - 긴 영상은 구간 청크 요약 → 최종 선별(2단계)로 처리합니다.
 - 시연 샘플: 블랙스완 「예기치 못한 무지의 미덕」 (`docs/youtube-demo.html`, `output/4OPydtgtxxM_cards.json`)
+- 서버 확인/복구 방법: [`YOUTUBE_MANUAL.md`](./YOUTUBE_MANUAL.md) 참고, 또는 `python scripts/check_servers.py` 실행
