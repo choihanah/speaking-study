@@ -54,7 +54,7 @@
 
   /* ===== Deck (카드뉴스 쇼츠 뷰어) ===== */
   .shorts-view{background:#f7f3eb;overflow:hidden}
-  .shorts-feed{width:100%;height:100%;overflow-y:auto;scroll-snap-type:y proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;touch-action:pan-y}
+  .shorts-feed{width:100%;height:100%;overflow:hidden;position:relative;touch-action:pan-y}
   .home-view{cursor:grab}
   .progress-track{position:absolute;top:calc(6px + var(--safe-top));left:64px;right:64px;height:4px;border-radius:999px;background:rgba(28,27,24,.12);z-index:31;overflow:hidden}
   .progress-bar{height:100%;width:12.5%;background:#c8553d;border-radius:999px;transition:width .25s ease}
@@ -66,7 +66,7 @@
   .swipe-hint{text-align:center;font-size:12px;font-weight:800;color:var(--c-muted);letter-spacing:.04em;animation:hintBounce 1.6s ease-in-out infinite}
   @keyframes hintBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
   .shorts-feed::-webkit-scrollbar{display:none}
-  .short-slide{width:100%;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:calc(54px + var(--safe-top)) 24px calc(26px + var(--safe-bottom))}
+  .short-slide{width:100%;height:100%;position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:calc(54px + var(--safe-top)) 24px calc(26px + var(--safe-bottom));transform:translateY(calc(var(--off,0)*100%));transition:transform .38s cubic-bezier(.45,0,.2,1);will-change:transform}
   .theme-cream{--c-bg:#f8f3ea;--c-ink:#1c1a17;--c-muted:#70695f;--c-accent:#d4553c;--c-accent-soft:rgba(212,85,60,.11);--c-good:#1f6f54;--c-good-soft:rgba(31,111,84,.1);--c-bad:#b83b3b;--c-bad-soft:rgba(184,59,59,.08);--c-blob:rgba(212,85,60,.08);--c-line:rgba(28,26,23,.13);background:var(--c-bg);color:var(--c-ink)}
   .theme-sage{--c-bg:#eef4ef;--c-ink:#14241c;--c-muted:#586c61;--c-accent:#227355;--c-accent-soft:rgba(34,115,85,.11);--c-good:#1b654a;--c-good-soft:rgba(27,101,74,.11);--c-bad:#bd4444;--c-bad-soft:rgba(189,68,68,.08);--c-blob:rgba(34,115,85,.09);--c-line:rgba(20,36,28,.13);background:var(--c-bg);color:var(--c-ink)}
   .theme-sand{--c-bg:#f2eee6;--c-ink:#162038;--c-muted:#5e6678;--c-accent:#2a56b8;--c-accent-soft:rgba(42,86,184,.1);--c-good:#1f6f54;--c-good-soft:rgba(31,111,84,.1);--c-bad:#c04343;--c-bad-soft:rgba(192,67,67,.08);--c-blob:rgba(42,86,184,.08);--c-line:rgba(22,32,56,.13);background:var(--c-bg);color:var(--c-ink)}
@@ -277,6 +277,7 @@
   const saveDone = (m) => localStorage.setItem(doneKey, JSON.stringify(m));
 
   function renderFeed(){
+    currentIndex = 0;
     const done = loadDone();
     const total = CARDS.length;
     el.feed.innerHTML = CARDS.map((c, idx) => {
@@ -301,7 +302,7 @@
           ${c.action ? `<div><div class="sec-label">오늘의 적용</div><div class="formula-ribbon">✎ ${esc(c.action)}</div></div>` : ""}</div>`;
       }
       const id = "card" + (idx+1);
-      return `<section class="short-slide theme-${c.theme} ${c.type==="cover"?"is-cover":""}" data-index="${idx}">
+      return `<section class="short-slide theme-${c.theme} ${c.type==="cover"?"is-cover":""}" style="--off:${idx}" data-index="${idx}">
         <div class="deco-blob"></div><div class="deco-num">${num}</div>
         <div><div class="slide-eyebrow"><span class="eyebrow-left">${esc(c.chapter)}</span><span class="eyebrow-page">${num} / ${tot}</span></div>
         <div class="slide-headline-wrap"><h2 class="slide-headline">${esc(c.title)}</h2></div></div>
@@ -379,14 +380,15 @@
 
   // 카드 이동 버튼 + 진행 표시
   const prevBtn = $("prevBtn"), nextBtn = $("nextBtn"), counter = $("pageCounter"), bar = $("progressBar");
+  let currentIndex = 0;
   function currentCard(){
-    const h = el.feed.clientHeight || 1;
-    return Math.max(0, Math.min(CARDS.length-1, Math.round(el.feed.scrollTop / h)));
+    return Math.max(0, Math.min(CARDS.length-1, currentIndex||0));
   }
   function goCard(i){
     const idx = Math.max(0, Math.min(CARDS.length-1, i));
-    const slides = el.feed.querySelectorAll(".short-slide");
-    slides[idx]?.scrollIntoView({behavior:"smooth", block:"start"});
+    currentIndex = idx;
+    el.feed.querySelectorAll(".short-slide").forEach((s,j)=>s.style.setProperty("--off", String(j-idx)));
+    syncNav();
   }
   function syncNav(){
     const i = currentCard();
@@ -397,8 +399,29 @@
   }
   prevBtn.addEventListener("click", ()=>goCard(currentCard()-1));
   nextBtn.addEventListener("click", ()=>goCard(currentCard()+1));
-  let navRaf = null;
-  el.feed.addEventListener("scroll", ()=>{ if(navRaf) return; navRaf = requestAnimationFrame(()=>{ navRaf=null; syncNav(); }); }, {passive:true});
+  let swipeStartY=null, swipeMoved=false, navLock=false;
+  function navStep(dir){
+    if (navLock) return;
+    const before = currentCard();
+    goCard(before + dir);
+    if (currentCard() !== before){ navLock=true; setTimeout(()=>{navLock=false;}, 400); }
+  }
+  el.feed.addEventListener("pointerdown", (e)=>{
+    if (e.target.closest("a,button")) return;
+    swipeStartY = e.clientY; swipeMoved = false;
+  });
+  el.feed.addEventListener("pointerup", (e)=>{
+    if (swipeStartY === null) return;
+    const dy = swipeStartY - e.clientY; swipeStartY = null;
+    if (Math.abs(dy) > 45){ swipeMoved = true; navStep(dy > 0 ? 1 : -1); }
+  });
+  el.feed.addEventListener("pointercancel", ()=>{ swipeStartY = null; });
+  el.feed.addEventListener("click", (e)=>{ if (swipeMoved){ e.preventDefault(); e.stopPropagation(); swipeMoved = false; } }, true);
+  el.feed.addEventListener("wheel", (e)=>{
+    if (Math.abs(e.deltaY) < 10) return;
+    e.preventDefault();
+    navStep(e.deltaY > 0 ? 1 : -1);
+  }, {passive:false});
 
   // 마우스 드래그 스크롤 (미리보기/PC에서 휠이 안 먹을 때 대비)
   function enableDragScroll(container){
@@ -420,7 +443,6 @@
     container.addEventListener("click", (e)=>{ if (moved){ e.preventDefault(); e.stopPropagation(); moved=false; } }, true);
   }
   enableDragScroll(el.home);
-  enableDragScroll(el.feed);
 
   // 휠 스크롤 직접 처리 (임베드 미리보기에서 내부 스크롤이 안 먹는 경우 대비)
   function enableWheelScroll(container){
@@ -433,7 +455,7 @@
     }, {passive:false});
   }
   enableWheelScroll(el.home);
-  enableWheelScroll(el.feed);
+  // 휠은 위 navStep이 담당
 
   renderQueue();
 

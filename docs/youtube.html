@@ -51,9 +51,9 @@
   .empty-node{background:#fff;border:1px dashed rgba(28,27,24,.18);border-radius:18px;padding:18px 16px;text-align:center;font-size:12.5px;line-height:1.55;color:#8c857a;word-break:keep-all}
 
   .shorts-view{background:#f7f3eb;overflow:hidden}
-  .shorts-feed{width:100%;height:100%;overflow-y:auto;scroll-snap-type:y proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;touch-action:pan-y}
+  .shorts-feed{width:100%;height:100%;overflow:hidden;position:relative;touch-action:pan-y}
   .shorts-feed::-webkit-scrollbar{display:none}
-  .short-slide{width:100%;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:calc(54px + var(--safe-top)) 24px calc(26px + var(--safe-bottom))}
+  .short-slide{width:100%;height:100%;position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:calc(54px + var(--safe-top)) 24px calc(26px + var(--safe-bottom));transform:translateY(calc(var(--off,0)*100%));transition:transform .38s cubic-bezier(.45,0,.2,1);will-change:transform}
   .theme-cream{--c-bg:#f8f3ea;--c-ink:#1c1a17;--c-muted:#70695f;--c-accent:#d4553c;--c-accent-soft:rgba(212,85,60,.11);--c-good:#1f6f54;--c-good-soft:rgba(31,111,84,.1);--c-bad:#b83b3b;--c-bad-soft:rgba(184,59,59,.08);--c-blob:rgba(212,85,60,.08);--c-line:rgba(28,26,23,.13);background:var(--c-bg);color:var(--c-ink)}
   .theme-sage{--c-bg:#eef4ef;--c-ink:#14241c;--c-muted:#586c61;--c-accent:#227355;--c-accent-soft:rgba(34,115,85,.11);--c-good:#1b654a;--c-good-soft:rgba(27,101,74,.11);--c-bad:#bd4444;--c-bad-soft:rgba(189,68,68,.08);--c-blob:rgba(34,115,85,.09);--c-line:rgba(20,36,28,.13);background:var(--c-bg);color:var(--c-ink)}
   .theme-sand{--c-bg:#f2eee6;--c-ink:#162038;--c-muted:#5e6678;--c-accent:#2a56b8;--c-accent-soft:rgba(42,86,184,.1);--c-good:#1f6f54;--c-good-soft:rgba(31,111,84,.1);--c-bad:#c04343;--c-bad-soft:rgba(192,67,67,.08);--c-blob:rgba(42,86,184,.08);--c-line:rgba(22,32,56,.13);background:var(--c-bg);color:var(--c-ink)}
@@ -186,7 +186,7 @@
 
   const state = {
     apiUrl: localStorage.getItem("yt_api_url_v1") || DEFAULT_API_URL,
-    rows: [], decks: [], activeDeck: null,
+    rows: [], decks: [], activeDeck: null, currentIndex: 0,
   };
 
   let toastTimer = null;
@@ -288,13 +288,14 @@
   }
 
   function renderFeed(deck){
+    state.currentIndex = 0;
     const total = deck.cards.length;
     el.feed.innerHTML = deck.cards.map((c,idx)=>{
       const num=String(idx+1).padStart(2,"0"), tot=String(total).padStart(2,"0");
       const theme = ["cream","sage","sand","lavender"].includes(c.theme) ? c.theme : "cream";
       const thumb = c.type==="cover" ? `<img class="cover-thumb" src="https://i.ytimg.com/vi/${esc(deck.video_id)}/hqdefault.jpg" alt="" />` : "";
       const tsLink = c.sec>0 ? `<a class="ts-link" href="${esc(deck.source_url||("https://www.youtube.com/watch?v="+deck.video_id))}${(deck.source_url||"").includes("?")?"&":"?"}t=${c.sec}s" target="_blank" rel="noopener">▶ ${fmt(c.sec)}</a>` : "";
-      return `<section class="short-slide theme-${theme}" data-index="${idx}">
+      return `<section class="short-slide theme-${theme}" style="--off:${idx}" data-index="${idx}">
         <div class="deco-blob"></div><div class="deco-num">${num}</div>
         <div><div class="slide-eyebrow"><span class="eyebrow-left">${esc(c.chapter)}</span><span class="eyebrow-page">${num} / ${tot}</span></div>
         <div class="slide-headline-wrap"><h2 class="slide-headline">${esc(c.title)}</h2></div>${thumb}</div>
@@ -339,14 +340,15 @@
   function currentCard(){
     const n = state.activeDeck ? state.activeDeck.cards.length : 0;
     if (!n) return 0;
-    const h = el.feed.clientHeight || 1;
-    return Math.max(0, Math.min(n-1, Math.round(el.feed.scrollTop/h)));
+    return Math.max(0, Math.min(n-1, state.currentIndex||0));
   }
   function goCard(i){
     const n = state.activeDeck ? state.activeDeck.cards.length : 0;
     if (!n) return;
     const idx = Math.max(0, Math.min(n-1, i));
-    el.feed.querySelectorAll(".short-slide")[idx]?.scrollIntoView({behavior:"smooth",block:"start"});
+    state.currentIndex = idx;
+    el.feed.querySelectorAll(".short-slide").forEach((s,j)=>s.style.setProperty("--off", String(j-idx)));
+    syncNav();
   }
   function syncNav(){
     const n = state.activeDeck ? state.activeDeck.cards.length : 0;
@@ -358,8 +360,30 @@
   }
   prevBtn.addEventListener("click", ()=>goCard(currentCard()-1));
   nextBtn.addEventListener("click", ()=>goCard(currentCard()+1));
-  let navRaf=null;
-  el.feed.addEventListener("scroll", ()=>{ if(navRaf) return; navRaf=requestAnimationFrame(()=>{navRaf=null;syncNav();}); }, {passive:true});
+  // 쇼츠식 한 장씩 넘기기: 휠/스와이프/드래그 모두 정확히 +/-1장
+  let swipeStartY=null, swipeMoved=false, navLock=false;
+  function navStep(dir){
+    if (navLock) return;
+    const before = currentCard();
+    goCard(before + dir);
+    if (currentCard() !== before){ navLock=true; setTimeout(()=>{navLock=false;}, 400); }
+  }
+  el.feed.addEventListener("pointerdown", (e)=>{
+    if (e.target.closest("a,button")) return;
+    swipeStartY = e.clientY; swipeMoved = false;
+  });
+  el.feed.addEventListener("pointerup", (e)=>{
+    if (swipeStartY === null) return;
+    const dy = swipeStartY - e.clientY; swipeStartY = null;
+    if (Math.abs(dy) > 45){ swipeMoved = true; navStep(dy > 0 ? 1 : -1); }
+  });
+  el.feed.addEventListener("pointercancel", ()=>{ swipeStartY = null; });
+  el.feed.addEventListener("click", (e)=>{ if (swipeMoved){ e.preventDefault(); e.stopPropagation(); swipeMoved = false; } }, true);
+  el.feed.addEventListener("wheel", (e)=>{
+    if (Math.abs(e.deltaY) < 10) return;
+    e.preventDefault();
+    navStep(e.deltaY > 0 ? 1 : -1);
+  }, {passive:false});
   window.addEventListener("keydown", (e)=>{
     if (el.deck.classList.contains("hidden")) return;
     if (e.key==="ArrowDown"||e.key==="PageDown"){ e.preventDefault(); goCard(currentCard()+1); }
@@ -384,8 +408,8 @@
       if(next!==container.scrollTop){ e.preventDefault(); container.scrollTop=next; }
     },{passive:false});
   }
-  enableDragScroll(el.home); enableDragScroll(el.feed);
-  enableWheelScroll(el.home); enableWheelScroll(el.feed);
+  enableDragScroll(el.home);
+  enableWheelScroll(el.home);
 
   // 인박스 대기열
   const loadQ=()=>{ try{return JSON.parse(localStorage.getItem("yt_queue_v1")||"[]");}catch{return[];} };
