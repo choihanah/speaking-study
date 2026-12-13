@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f3eb" />
+<title>YouTube 카드 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+    --sans:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+    --serif:"Noto Serif KR",Georgia,serif}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#e9e4db;color:#1c1b18;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  .app{width:100%;max-width:480px;height:100dvh;margin:0 auto;position:relative;overflow:hidden;background:#f7f3eb;box-shadow:0 0 40px rgba(28,27,24,.08)}
+  .view{position:absolute;inset:0;width:100%;height:100%;transition:opacity .22s ease,transform .25s ease}
+  .view.hidden{opacity:0;pointer-events:none;transform:translateY(10px)}
+
+  .home-view{background:#f7f3eb;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:calc(14px + var(--safe-top)) 18px calc(16px + var(--safe-bottom));display:flex;flex-direction:column;gap:10px;cursor:grab;scrollbar-width:thin;scrollbar-color:#c9c0ae transparent}
+  .home-view::-webkit-scrollbar{width:6px}.home-view::-webkit-scrollbar-thumb{background:#c9c0ae;border-radius:999px}
+  .home-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .kicker{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c8553d;margin-bottom:6px}
+  .home-title{margin:0;font-family:var(--serif);font-size:21px;font-weight:900;line-height:1.25;letter-spacing:-.02em}
+  .home-sub{margin:4px 0 0;font-size:12px;line-height:1.45;color:#6b655c;word-break:keep-all}
+  .home-icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(28,27,24,.12);background:rgba(255,255,255,.72);color:#3d3933;font-size:15px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .inbox-card{background:#fff;border:1px solid rgba(28,27,24,.08);border-radius:18px;padding:12px;box-shadow:0 6px 18px rgba(28,27,24,.04);display:flex;flex-direction:column;gap:8px}
+  .inbox-card h3{margin:0;font-size:15px;font-weight:800}
+  .inbox-card p{margin:0;font-size:12px;line-height:1.5;color:#7c756b;word-break:keep-all}
+  .inbox-row{display:flex;gap:8px}
+  .inbox-row input{flex:1;min-width:0;height:40px;border-radius:12px;border:1px solid rgba(28,27,24,.16);padding:0 12px;font-size:13px;outline:none;background:#fbf9f5}
+  .inbox-row select{height:40px;border-radius:12px;border:1px solid rgba(28,27,24,.16);padding:0 8px;font-size:12.5px;background:#fbf9f5;outline:none}
+  .btn-add{height:40px;padding:0 16px;border-radius:12px;border:none;background:#1c1b18;color:#fff;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .btn-add:active{transform:scale(.97)}
+  .queue-list{display:flex;flex-direction:column;gap:7px}
+  .queue-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f9f6f0;border:1px solid rgba(28,27,24,.08);border-radius:12px;padding:10px 12px}
+  .queue-item .q-url{font-size:12px;font-weight:700;color:#3d3933;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .queue-badge{flex-shrink:0;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(200,85,61,.12);color:#c8553d;border:1px solid rgba(200,85,61,.3)}
+  .queue-empty{font-size:12px;color:#99917f;text-align:center;padding:2px 0}
+
+  .deck-node{background:#fff;border:1px solid rgba(28,27,24,.08);border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(28,27,24,.04)}
+  .deck-thumb{width:100%;height:96px;object-fit:cover;object-position:center 35%;display:block;background:#ddd6c9}
+  .deck-body{padding:11px 14px 13px;display:flex;flex-direction:column;gap:7px}
+  .deck-tag{font-size:11px;font-weight:800;color:#c8553d}
+  .deck-name{font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+  .deck-meta{font-size:12px;color:#7c756b}
+  .deck-start{height:42px;border-radius:999px;border:none;background:#1c1b18;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+  .deck-start:active{transform:scale(.98)}
+  .demo-note{font-size:11px;line-height:1.45;color:#8c857a;word-break:keep-all;background:rgba(28,27,24,.04);border-radius:12px;padding:8px 10px;margin:0}
+  .empty-node{background:#fff;border:1px dashed rgba(28,27,24,.18);border-radius:18px;padding:18px 16px;text-align:center;font-size:12.5px;line-height:1.55;color:#8c857a;word-break:keep-all}
+
+  .shorts-view{background:#f7f3eb;overflow:hidden}
+  .shorts-feed{width:100%;height:100%;overflow-y:auto;scroll-snap-type:y proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;touch-action:pan-y}
+  .shorts-feed::-webkit-scrollbar{display:none}
+  .short-slide{width:100%;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:calc(54px + var(--safe-top)) 24px calc(26px + var(--safe-bottom))}
+  .theme-cream{--c-bg:#f8f3ea;--c-ink:#1c1a17;--c-muted:#70695f;--c-accent:#d4553c;--c-accent-soft:rgba(212,85,60,.11);--c-good:#1f6f54;--c-good-soft:rgba(31,111,84,.1);--c-bad:#b83b3b;--c-bad-soft:rgba(184,59,59,.08);--c-blob:rgba(212,85,60,.08);--c-line:rgba(28,26,23,.13);background:var(--c-bg);color:var(--c-ink)}
+  .theme-sage{--c-bg:#eef4ef;--c-ink:#14241c;--c-muted:#586c61;--c-accent:#227355;--c-accent-soft:rgba(34,115,85,.11);--c-good:#1b654a;--c-good-soft:rgba(27,101,74,.11);--c-bad:#bd4444;--c-bad-soft:rgba(189,68,68,.08);--c-blob:rgba(34,115,85,.09);--c-line:rgba(20,36,28,.13);background:var(--c-bg);color:var(--c-ink)}
+  .theme-sand{--c-bg:#f2eee6;--c-ink:#162038;--c-muted:#5e6678;--c-accent:#2a56b8;--c-accent-soft:rgba(42,86,184,.1);--c-good:#1f6f54;--c-good-soft:rgba(31,111,84,.1);--c-bad:#c04343;--c-bad-soft:rgba(192,67,67,.08);--c-blob:rgba(42,86,184,.08);--c-line:rgba(22,32,56,.13);background:var(--c-bg);color:var(--c-ink)}
+  .theme-lavender{--c-bg:#f3eff8;--c-ink:#1e182e;--c-muted:#68607c;--c-accent:#6846d4;--c-accent-soft:rgba(104,70,212,.1);--c-good:#1f6f54;--c-good-soft:rgba(31,111,84,.1);--c-bad:#bf4153;--c-bad-soft:rgba(191,65,83,.08);--c-blob:rgba(104,70,212,.08);--c-line:rgba(30,24,46,.13);background:var(--c-bg);color:var(--c-ink)}
+  .deco-blob{position:absolute;width:240px;height:240px;border-radius:50%;background:var(--c-blob);top:-70px;right:-70px;pointer-events:none}
+  .deco-num{position:absolute;right:20px;top:calc(18px + var(--safe-top));font-family:var(--serif);font-size:74px;font-weight:900;line-height:1;color:var(--c-ink);opacity:.055;pointer-events:none;user-select:none}
+  .slide-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1.5px solid var(--c-line);position:relative;z-index:2}
+  .eyebrow-left{font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--c-accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eyebrow-page{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--c-muted);font-variant-numeric:tabular-nums;flex-shrink:0}
+  .slide-headline-wrap{margin-top:clamp(10px,2vh,18px);position:relative;z-index:2}
+  .slide-headline{margin:0;font-family:var(--serif);font-size:clamp(21px,5.4vw,26px);font-weight:900;line-height:1.32;letter-spacing:-.025em;color:var(--c-ink);word-break:keep-all}
+  .cover-thumb{width:100%;height:clamp(140px,24vh,200px);object-fit:cover;border-radius:16px;margin-top:14px;border:1px solid var(--c-line);position:relative;z-index:2;background:#ddd6c9}
+  .slide-sections{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2vh,20px);position:relative;z-index:2;overflow:hidden}
+  .sec-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--c-accent);margin-bottom:6px}
+  .sec-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c-accent)}
+  .formula-ribbon{background:var(--c-accent-soft);border-left:3.5px solid var(--c-accent);border-radius:0 12px 12px 0;padding:clamp(9px,1.5vh,13px) 14px;font-size:clamp(13.5px,3.6vw,15px);font-weight:800;line-height:1.45;color:var(--c-ink);word-break:keep-all}
+  .fix-grid{display:flex;flex-direction:column;gap:7px}
+  .fix-row{border-radius:12px;padding:clamp(8px,1.3vh,11px) 13px;font-size:clamp(12.5px,3.4vw,14px);line-height:1.48;word-break:keep-all;display:flex;align-items:flex-start;gap:8px}
+  .fix-before{background:var(--c-bad-soft);color:var(--c-muted)}
+  .fix-after{background:var(--c-good-soft);color:var(--c-ink);font-weight:700}
+  .fix-mark{font-size:11px;font-weight:900;flex-shrink:0;margin-top:2px}
+  .fix-before .fix-mark{color:var(--c-bad)}.fix-after .fix-mark{color:var(--c-good)}
+  .logic-list{display:flex;flex-direction:column;gap:clamp(6px,1vh,9px)}
+  .logic-row{display:flex;align-items:center;gap:10px;font-size:clamp(12.5px,3.4vw,14px);font-weight:600;line-height:1.4;color:var(--c-ink);word-break:keep-all}
+  .logic-idx{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--c-ink);color:var(--c-bg);font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .quote-box{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .quote-mark{font-family:var(--serif);font-size:56px;line-height:.5;color:var(--c-accent);opacity:.5}
+  .quote-text{font-family:var(--serif);font-size:clamp(22px,6vw,28px);font-weight:900;line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+  .quote-sub{font-size:13px;line-height:1.55;color:var(--c-muted);word-break:keep-all}
+  .slide-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:8px;position:relative;z-index:2;gap:10px}
+  .slide-deck-mark{font-size:11px;font-weight:700;color:var(--c-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slide-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .ts-link{display:inline-flex;align-items:center;height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--c-line);background:rgba(255,255,255,.72);color:var(--c-ink);font-size:12px;font-weight:800;text-decoration:none;font-variant-numeric:tabular-nums}
+  .mini-circle-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--c-line);background:rgba(255,255,255,.72);color:var(--c-ink);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .mini-circle-btn:active{transform:scale(.92)}
+  .mini-circle-btn.done{background:var(--c-good);border-color:var(--c-good);color:#fff;font-weight:900}
+  .float-back-btn{position:absolute;top:calc(12px + var(--safe-top));left:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(28,27,24,.12);background:rgba(255,255,255,.72);backdrop-filter:blur(8px);color:#1c1b18;font-size:16px;font-weight:700;cursor:pointer;z-index:30;display:flex;align-items:center;justify-content:center}
+  .progress-track{position:absolute;top:calc(6px + var(--safe-top));left:64px;right:64px;height:4px;border-radius:999px;background:rgba(28,27,24,.12);z-index:31;overflow:hidden}
+  .progress-bar{height:100%;width:12.5%;background:#c8553d;border-radius:999px;transition:width .25s ease}
+  .deck-nav{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .deck-nav button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(28,27,24,.14);background:rgba(255,255,255,.88);backdrop-filter:blur(6px);color:#1c1b18;font-size:19px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(28,27,24,.14)}
+  .deck-nav button:active{transform:scale(.92)}
+  .deck-nav button:disabled{opacity:.35}
+  .deck-nav .page-counter{font-size:11px;font-weight:800;background:rgba(28,27,24,.82);color:#f7f3eb;padding:4px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .swipe-hint{text-align:center;font-size:12px;font-weight:800;color:var(--c-muted);letter-spacing:.04em;animation:hintBounce 1.6s ease-in-out infinite}
+  @keyframes hintBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  .toast{position:fixed;left:50%;bottom:calc(22px + var(--safe-bottom));transform:translateX(-50%) translateY(12px);background:rgba(28,27,24,.92);color:#f7f3eb;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:120;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(28,27,24,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:200}
+  .modal-backdrop.open{display:flex}
+  .modal{width:100%;max-width:400px;background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;color:#1c1b18}
+  .modal h3{margin:0;font-size:16px;font-weight:800}
+  .modal p{margin:0;font-size:12.5px;line-height:1.5;color:#6b655c;word-break:keep-all}
+  .modal input{width:100%;height:40px;border-radius:10px;border:1px solid rgba(28,27,24,.16);padding:0 12px;font-size:12.5px;outline:none}
+  .modal-actions{display:flex;justify-content:flex-end;gap:8px}
+  .btn-ghost{height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(28,27,24,.14);background:#f5f2eb;color:#4a453d;font-size:12.5px;font-weight:700;cursor:pointer}
+  .btn-ink{height:36px;padding:0 16px;border-radius:10px;border:none;background:#1c1b18;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <section id="homeView" class="view home-view">
+    <div class="home-top">
+      <div>
+        <div class="kicker">YOUTUBE CARD NOTES</div>
+        <h1 class="home-title">유튜브, 카드로<br />기억하기</h1>
+        <p class="home-sub">폰으로 본 영상 링크를 넣으면, 나중에 카드로 정리해 드립니다.</p>
+      </div>
+      <button id="settingsBtn" class="home-icon-btn" type="button" title="Google Sheets 설정">⚙</button>
+    </div>
+
+    <div class="inbox-card">
+      <h3>＋ 새 영상 추가</h3>
+      <p>유튜브 링크를 붙여넣으면 처리 대기열에 쌓입니다. PC에서 처리 후 카드가 도착합니다.</p>
+      <div class="inbox-row">
+        <input id="urlInput" type="url" inputmode="url" placeholder="https://youtu.be/..." />
+        <select id="cardsSelect" aria-label="카드 수">
+          <option value="5">5장</option>
+          <option value="7" selected>7장</option>
+          <option value="10">10장</option>
+        </select>
+      </div>
+      <button id="addBtn" class="btn-add" type="button">대기열에 추가</button>
+      <div id="queueList" class="queue-list"></div>
+    </div>
+
+    <div id="deckList" style="display:flex;flex-direction:column;gap:12px"></div>
+    <p class="demo-note">카드 데이터는 기존 구글 시트의 YouTubeNotes 탭에서 불러옵니다. 탭이 아직 없으면 내장 샘플 1건으로 표시됩니다.</p>
+  </section>
+
+  <section id="deckView" class="view shorts-view hidden" aria-label="유튜브 카드 뷰어">
+    <button id="backBtn" class="float-back-btn" type="button" aria-label="목록으로">←</button>
+    <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+    <main id="feed" class="shorts-feed"></main>
+    <div class="deck-nav">
+      <button id="prevBtn" type="button" aria-label="이전 카드">⌃</button>
+      <span id="pageCounter" class="page-counter">1 / 8</span>
+      <button id="nextBtn" type="button" aria-label="다음 카드">⌄</button>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>Google Sheets 연동 (YouTubeNotes)</h3>
+    <p>기본값은 기존 말하기 앱과 같은 Apps Script URL입니다. 다르면 해당 URL(…/exec)을 입력하세요.</p>
+    <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+    <div class="modal-actions">
+      <button id="closeSettingsBtn" class="btn-ghost" type="button">닫기</button>
+      <button id="saveUrlBtn" class="btn-ink" type="button">저장 및 동기화</button>
+    </div>
+  </div>
+</div>
+
+<script src="./youtube_data.js"></script>
+<script>
+(() => {
+  const SHEET_NAME = "YouTubeNotes";
+  // 기존 배포 URL 재사용 (말하기 앱과 동일한 Apps Script 통합본)
+  const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbxlkUwdXRIM_22FoYciH-4XVSn1G7u9nDb9UGCz24Yi1MPhMeRTrRcd9CVzXH6HgK8Xgw/exec";
+  const $ = (id) => document.getElementById(id);
+  const el = {home:$("homeView"), deck:$("deckView"), feed:$("feed"), toast:$("toast"),
+    urlInput:$("urlInput"), cardsSelect:$("cardsSelect"), addBtn:$("addBtn"), queueList:$("queueList"),
+    deckList:$("deckList"), settingsBtn:$("settingsBtn"), settingsModal:$("settingsModal"),
+    apiUrlInput:$("apiUrlInput"), closeSettingsBtn:$("closeSettingsBtn"), saveUrlBtn:$("saveUrlBtn")};
+  const esc = (s) => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const fmt = (sec) => String(Math.floor(sec/60)).padStart(2,"0") + ":" + String(sec%60).padStart(2,"0");
+
+  const state = {
+    apiUrl: localStorage.getItem("yt_api_url_v1") || DEFAULT_API_URL,
+    rows: [], decks: [], activeDeck: null,
+  };
+
+  let toastTimer = null;
+  function showToast(msg){ el.toast.textContent=msg; el.toast.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.toast.classList.remove("show"),2200); }
+
+  // 로컬 진도 (오프라인 우선, 시트와 병합)
+  const loadLocalDone = () => { try{return JSON.parse(localStorage.getItem("yt_local_done_v1")||"{}");}catch{return{};} };
+  const saveLocalDone = (id, done, date) => { const m=loadLocalDone(); m[id]={completed:done,study_date:date}; localStorage.setItem("yt_local_done_v1",JSON.stringify(m)); };
+  function mergeProgress(rows){
+    const local = loadLocalDone();
+    return rows.map((r)=>{ const l=local[r.id]; return l ? {...r, completed:Boolean(l.completed), study_date:l.study_date||""} : r; });
+  }
+
+  function rowToCard(r){
+    return { id:r.id, type:r.card_type||"concept", theme:r.theme||"cream", chapter:r.chapter||"",
+      title:r.title||"", one_line:r.one_line||"",
+      points:String(r.key_points||"").split("\n").map((s)=>s.trim()).filter(Boolean),
+      quote:r.quote||"", before:r.before||"", after:r.after||"", action:r.action||"",
+      sec:parseInt(r.timestamp,10)||0, completed:Boolean(r.completed) };
+  }
+  function groupRows(rows){
+    const map = new Map();
+    rows.forEach((r)=>{
+      if (!r.video_id) return;
+      if (!map.has(r.video_id)) map.set(r.video_id,{video_id:r.video_id,title:r.video_title||"제목 없음",channel:r.channel||"",topic:r.topic||"",source_url:r.source_url||"",rows:[]});
+      map.get(r.video_id).rows.push(r);
+    });
+    return Array.from(map.values()).map((d)=>{
+      d.rows.sort((a,b)=>(parseInt(a.card_no,10)||0)-(parseInt(b.card_no,10)||0));
+      d.cards = d.rows.map(rowToCard);
+      d.doneCount = d.cards.filter((c)=>c.completed).length;
+      return d;
+    });
+  }
+  function isPublished(r){ const s=String(r.status||"").trim().toLowerCase(); return s!=="draft"; }
+
+  function renderHome(){
+    state.decks = groupRows(state.rows);
+    if (!state.decks.length){
+      el.deckList.innerHTML = `<div class="empty-node">아직 카드가 없습니다.<br/>위에서 유튜브 링크를 추가해 보세요.</div>`;
+      return;
+    }
+    el.deckList.innerHTML = state.decks.map((d)=>`
+      <article class="deck-node">
+        <img class="deck-thumb" src="https://i.ytimg.com/vi/${esc(d.video_id)}/hqdefault.jpg" alt="" />
+        <div class="deck-body">
+          <span class="deck-tag">${esc([d.channel,d.topic].filter(Boolean).join(" · ")||"유튜브 노트")}</span>
+          <span class="deck-name">${esc(d.title)}</span>
+          <span class="deck-meta">카드 ${d.cards.length}장 · 완료 ${d.doneCount}/${d.cards.length}</span>
+          <button class="deck-start open-deck-btn" type="button" data-video="${esc(d.video_id)}">▶ ${d.cards.length}장 카드 시작하기</button>
+        </div>
+      </article>`).join("");
+    el.deckList.querySelectorAll(".open-deck-btn").forEach((b)=>b.addEventListener("click",()=>openDeck(b.dataset.video)));
+  }
+
+  async function loadData(){
+    const seed = (window.YT_SEED_ROWS||[]).filter(isPublished);
+    state.rows = mergeProgress(seed);
+    renderHome();
+    if (!state.apiUrl) return;
+    try{
+      const sep = state.apiUrl.includes("?") ? "&" : "?";
+      const res = await fetch(`${state.apiUrl}${sep}sheet=${encodeURIComponent(SHEET_NAME)}`,{method:"GET",cache:"no-store"});
+      if (!res.ok) return;
+      const json = await res.json();
+      if (json.ok && Array.isArray(json.items) && json.items.length){
+        const published = json.items.filter((r)=>isPublished(r) && r.video_id);
+        if (published.length){ state.rows = mergeProgress(published); renderHome(); }
+      }
+    }catch{ /* 오프라인/미연결 시 내장 데이터 유지 */ }
+  }
+
+  async function pushUpdate(payload){
+    if (!state.apiUrl) return;
+    try{ await fetch(state.apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,sheet:SHEET_NAME,action:"update"})}); }catch{}
+  }
+
+  function slideBody(c){
+    if (c.type==="cover"){
+      return `<div class="slide-sections"><div><div class="sec-label">한 줄 결론</div><div class="formula-ribbon">${esc(c.one_line)}</div></div>
+        ${c.points.length?`<div><div class="sec-label">이 영상에서는</div><div class="logic-list">${c.points.map((p,i)=>`<div class="logic-row"><span class="logic-idx">${i+1}</span><span>${esc(p)}</span></div>`).join("")}</div></div>`:""}
+        <div class="swipe-hint">아래로 스와이프 또는 ⌄ 버튼 ⌄</div></div>`;
+    }
+    if (c.type==="quote"){
+      return `<div class="slide-sections"><div class="quote-box"><div class="quote-mark">“</div><p class="quote-text">${esc(c.quote)}</p>${c.one_line?`<p class="quote-sub">${esc(c.one_line)}</p>`:""}</div></div>`;
+    }
+    if (c.type==="contrast"){
+      return `<div class="slide-sections">
+        <div><div class="sec-label">흔한 마음 vs 핵심</div><div class="fix-grid">
+          ${c.before?`<div class="fix-row fix-before"><span class="fix-mark">✕</span><span>${esc(c.before)}</span></div>`:""}
+          ${c.after?`<div class="fix-row fix-after"><span class="fix-mark">✓</span><span>${esc(c.after)}</span></div>`:""}
+        </div></div>
+        ${c.one_line?`<div><div class="sec-label">핵심</div><div class="formula-ribbon">${esc(c.one_line)}</div></div>`:""}</div>`;
+    }
+    return `<div class="slide-sections">
+      ${c.one_line?`<div><div class="sec-label">${c.type==="action"?"핵심 요약":"핵심 한 줄"}</div><div class="formula-ribbon">${esc(c.one_line)}</div></div>`:""}
+      ${c.points.length?`<div><div class="sec-label">${c.type==="action"?"마음에 새길 것":"세 가지 포인트"}</div><div class="logic-list">${c.points.map((p,i)=>`<div class="logic-row"><span class="logic-idx">${i+1}</span><span>${esc(p)}</span></div>`).join("")}</div></div>`:""}
+      ${c.action?`<div><div class="sec-label">오늘의 적용</div><div class="formula-ribbon">✎ ${esc(c.action)}</div></div>`:""}</div>`;
+  }
+
+  function renderFeed(deck){
+    const total = deck.cards.length;
+    el.feed.innerHTML = deck.cards.map((c,idx)=>{
+      const num=String(idx+1).padStart(2,"0"), tot=String(total).padStart(2,"0");
+      const theme = ["cream","sage","sand","lavender"].includes(c.theme) ? c.theme : "cream";
+      const thumb = c.type==="cover" ? `<img class="cover-thumb" src="https://i.ytimg.com/vi/${esc(deck.video_id)}/hqdefault.jpg" alt="" />` : "";
+      const tsLink = c.sec>0 ? `<a class="ts-link" href="${esc(deck.source_url||("https://www.youtube.com/watch?v="+deck.video_id))}${(deck.source_url||"").includes("?")?"&":"?"}t=${c.sec}s" target="_blank" rel="noopener">▶ ${fmt(c.sec)}</a>` : "";
+      return `<section class="short-slide theme-${theme}" data-index="${idx}">
+        <div class="deco-blob"></div><div class="deco-num">${num}</div>
+        <div><div class="slide-eyebrow"><span class="eyebrow-left">${esc(c.chapter)}</span><span class="eyebrow-page">${num} / ${tot}</span></div>
+        <div class="slide-headline-wrap"><h2 class="slide-headline">${esc(c.title)}</h2></div>${thumb}</div>
+        ${slideBody(c)}
+        <div class="slide-bottom"><span class="slide-deck-mark">${esc(deck.title)}</span>
+          <div class="slide-actions">${tsLink}
+            <button class="mini-circle-btn done-btn ${c.completed?"done":""}" data-id="${esc(c.id)}" type="button" aria-label="완료">${c.completed?"✓":"○"}</button>
+          </div></div>
+      </section>`;
+    }).join("");
+    el.feed.querySelectorAll(".done-btn").forEach((btn)=>btn.addEventListener("click",()=>toggleDone(btn)));
+  }
+
+  function openDeck(videoId){
+    const deck = state.decks.find((d)=>d.video_id===videoId) || state.decks[0];
+    if (!deck) return;
+    state.activeDeck = deck;
+    renderFeed(deck);
+    el.feed.scrollTop = 0;
+    el.home.classList.add("hidden");
+    el.deck.classList.remove("hidden");
+    syncNav();
+  }
+  function closeDeck(){ el.deck.classList.add("hidden"); el.home.classList.remove("hidden"); renderHome(); }
+  $("backBtn").addEventListener("click", closeDeck);
+
+  function toggleDone(btn){
+    const id = btn.dataset.id;
+    const row = state.rows.find((r)=>r.id===id);
+    if (!row) return;
+    const next = !row.completed;
+    const date = next ? new Date().toISOString().slice(0,10) : "";
+    row.completed = next; row.study_date = date;
+    saveLocalDone(id, next, date);
+    pushUpdate({id, completed:next, study_date:date});
+    btn.classList.toggle("done", next); btn.textContent = next ? "✓" : "○";
+    showToast(next ? "✓ 카드 완료 저장" : "완료 해제");
+  }
+
+  // 카드 이동 버튼 + 진행 표시
+  const prevBtn=$("prevBtn"), nextBtn=$("nextBtn"), counter=$("pageCounter"), bar=$("progressBar");
+  function currentCard(){
+    const n = state.activeDeck ? state.activeDeck.cards.length : 0;
+    if (!n) return 0;
+    const h = el.feed.clientHeight || 1;
+    return Math.max(0, Math.min(n-1, Math.round(el.feed.scrollTop/h)));
+  }
+  function goCard(i){
+    const n = state.activeDeck ? state.activeDeck.cards.length : 0;
+    if (!n) return;
+    const idx = Math.max(0, Math.min(n-1, i));
+    el.feed.querySelectorAll(".short-slide")[idx]?.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function syncNav(){
+    const n = state.activeDeck ? state.activeDeck.cards.length : 0;
+    if (!n) return;
+    const i = currentCard();
+    counter.textContent = (i+1) + " / " + n;
+    bar.style.width = ((i+1)/n*100) + "%";
+    prevBtn.disabled = i===0; nextBtn.disabled = i===n-1;
+  }
+  prevBtn.addEventListener("click", ()=>goCard(currentCard()-1));
+  nextBtn.addEventListener("click", ()=>goCard(currentCard()+1));
+  let navRaf=null;
+  el.feed.addEventListener("scroll", ()=>{ if(navRaf) return; navRaf=requestAnimationFrame(()=>{navRaf=null;syncNav();}); }, {passive:true});
+  window.addEventListener("keydown", (e)=>{
+    if (el.deck.classList.contains("hidden")) return;
+    if (e.key==="ArrowDown"||e.key==="PageDown"){ e.preventDefault(); goCard(currentCard()+1); }
+    else if (e.key==="ArrowUp"||e.key==="PageUp"){ e.preventDefault(); goCard(currentCard()-1); }
+    else if (e.key==="Escape"){ closeDeck(); }
+  });
+
+  // 마우스 드래그/휠 스크롤 (미리보기·PC 호환)
+  function enableDragScroll(container){
+    let startY=0,startScroll=0,dragging=false,moved=false;
+    container.addEventListener("pointerdown",(e)=>{ if(e.pointerType!=="mouse"||e.button!==0) return; dragging=true; moved=false; startY=e.clientY; startScroll=container.scrollTop; });
+    container.addEventListener("pointermove",(e)=>{ if(!dragging) return; const dy=e.clientY-startY; if(Math.abs(dy)>6) moved=true; if(moved) container.scrollTop=startScroll-dy; });
+    const end=()=>{dragging=false;};
+    container.addEventListener("pointerup",end); container.addEventListener("pointercancel",end); container.addEventListener("pointerleave",end);
+    container.addEventListener("click",(e)=>{ if(moved){e.preventDefault();e.stopPropagation();moved=false;} },true);
+  }
+  function enableWheelScroll(container){
+    container.addEventListener("wheel",(e)=>{
+      if (Math.abs(e.deltaY)<Math.abs(e.deltaX)) return;
+      const max=container.scrollHeight-container.clientHeight; if(max<=0) return;
+      const next=Math.min(max,Math.max(0,container.scrollTop+e.deltaY));
+      if(next!==container.scrollTop){ e.preventDefault(); container.scrollTop=next; }
+    },{passive:false});
+  }
+  enableDragScroll(el.home); enableDragScroll(el.feed);
+  enableWheelScroll(el.home); enableWheelScroll(el.feed);
+
+  // 인박스 대기열
+  const loadQ=()=>{ try{return JSON.parse(localStorage.getItem("yt_queue_v1")||"[]");}catch{return[];} };
+  function renderQueue(){
+    const q=loadQ();
+    el.queueList.innerHTML = q.length
+      ? q.map((x)=>`<div class="queue-item"><span class="q-url">${esc(x.url)}</span><span class="queue-badge">처리 대기 · ${esc(x.cards)}장</span></div>`).join("")
+      : `<div class="queue-empty">아직 이 기기에 대기 중인 영상이 없습니다</div>`;
+  }
+  el.addBtn.addEventListener("click", async ()=>{
+    const url=el.urlInput.value.trim();
+    if(!url){ showToast("유튜브 링크를 붙여넣어 주세요"); el.urlInput.focus(); return; }
+    if(!/(youtube\.com|youtu\.be)/.test(url)){ showToast("유튜브 링크가 아닌 것 같아요"); return; }
+    if (state.apiUrl){
+      try{
+        const res=await fetch(state.apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"queue",sheet:"Inbox",url,cards:el.cardsSelect.value})});
+        const json=await res.json().catch(()=>({}));
+        if(json.ok){ el.urlInput.value=""; showToast("대기열에 추가했어요 — PC에서 처리 후 카드가 도착합니다"); return; }
+        throw new Error(json.error||"queue failed");
+      }catch{ /* 아래 로컬 저장으로 폴백 */ }
+    }
+    const q=loadQ(); q.unshift({url,cards:el.cardsSelect.value,at:Date.now()});
+    localStorage.setItem("yt_queue_v1",JSON.stringify(q));
+    el.urlInput.value=""; renderQueue();
+    showToast(state.apiUrl ? "시트 연결 실패 — 이 기기에만 저장했어요" : "이 기기에만 저장했어요 (⚙에서 시트 연결 시 PC 대기열로 전송)");
+  });
+  el.urlInput.addEventListener("keydown",(e)=>{ if(e.key==="Enter"){ e.preventDefault(); el.addBtn.click(); }});
+
+  // 설정 모달
+  el.settingsBtn.addEventListener("click",()=>{ el.apiUrlInput.value=state.apiUrl; el.settingsModal.classList.add("open"); });
+  el.closeSettingsBtn.addEventListener("click",()=>el.settingsModal.classList.remove("open"));
+  el.settingsModal.addEventListener("click",(e)=>{ if(e.target===el.settingsModal) el.settingsModal.classList.remove("open"); });
+  el.saveUrlBtn.addEventListener("click",()=>{
+    state.apiUrl=el.apiUrlInput.value.trim();
+    localStorage.setItem("yt_api_url_v1",state.apiUrl);
+    el.settingsModal.classList.remove("open");
+    loadData();
+    showToast("시트 설정이 저장되었습니다");
+  });
+
+  renderQueue();
+  loadData();
+
+  // 딥링크: ?open=1&video=ID
+  const _p=new URLSearchParams(location.search);
+  if(_p.get("open")){ const v=_p.get("video"); setTimeout(()=>{ if(state.decks.length) openDeck(v||state.decks[0].video_id); },400); }
+})();
+</script>
+</body>
+</html>

@@ -29,3 +29,34 @@ speaking-study/
     ├── lessons_data.js        # 오프라인 내장 30강 데이터
     └── audio/                 # 30개 한국어 모범 음성 MP3
 ```
+
+---
+
+## ▶ YouTube 카드 노트 (기존 시트 탭 추가)
+
+폰으로 본 유튜브 영상을 카드뉴스로 정리해 보는 기능입니다. 기존 스프레드시트에 **`YouTubeNotes` 탭**을 추가해 쓰고, 기존 Apps Script 배포 URL을 그대로 재사용합니다. (탭/인박스는 스크립트가 자동 생성)
+
+### 흐름
+폰 `youtube.html`에서 URL 추가(Inbox 탭 `pending`) → PC에서 스크립트 실행 → 자막 추출 → AI 요약(카드 JSON) → 검증 → 기존 시트 `YouTubeNotes` 탭에 행 적재 → 폰 새로고침 시 카드 표시
+
+### 최초 1회 설정 (2~3분)
+1. 기존 Apps Script 프로젝트에서 `scripts/apps_script.gs` **통합본**으로 교체 후 **[배포] → [배포 관리] → 수정(새 버전)** 배포 (새 배포 아님 → 기존 URL 유지)
+2. `.env.example`을 `.env`로 복사해 `GEMINI_API_KEY`(또는 `OPENAI_API_KEY`)만 입력 (`YT_SHEET_API_URL`은 기본값=기존 URL이라 생략 가능)
+3. (선택) 시트에 `YouTubeNotes` 탭을 미리 만들고 `output/youtube_sheets.csv` 가져오기 — 안 해도 스크립트가 생성함
+
+### PC에서 실행
+```powershell
+# URL 하나로 바로 처리
+python scripts/youtube_to_sheet.py "https://youtu.be/4OPydtgtxxM" --cards 7
+
+# 폰 인박스 대기열 일괄 처리
+python scripts/youtube_to_sheet.py --pending
+
+# 미리보기만 / 자막만 테스트
+python scripts/youtube_to_sheet.py "https://youtu.be/..." --dry-run
+python scripts/youtube_to_sheet.py "https://youtu.be/..." --transcript-only
+```
+
+- 자막 원문은 시트에 저장하지 않고, 요약 카드(기본 표지 포함 7장, 최대 10장)만 저장합니다.
+- 긴 영상은 구간 청크 요약 → 최종 선별(2단계)로 처리합니다.
+- 시연 샘플: 블랙스완 「예기치 못한 무지의 미덕」 (`docs/youtube-demo.html`, `output/4OPydtgtxxM_cards.json`)

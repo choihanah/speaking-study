@@ -1,0 +1,91 @@
+{
+  "topic": "철학 에세이",
+  "conclusion": "특별해지고 싶은 마음의 끝에서, 우리는 왜 스스로를 파괴하게 될까?",
+  "source_url": "https://www.youtube.com/watch?v=4OPydtgtxxM",
+  "cards": [
+    {
+      "card_type": "concept",
+      "chapter": "어릴 적의 나",
+      "title": "서툴러도 괜찮았던 시절",
+      "one_line": "미성숙해도 존중받을 수 있는 유일한 시기였다",
+      "key_points": ["실수를 해도 다시 해볼 기회가 얼마든지 있었다", "눈을 뜬 순간부터 모두가 나를 알아봐 줬다", "그래서 무엇이든 될 수 있다고 생각했다"],
+      "quote": "",
+      "before": "",
+      "after": "",
+      "action": "",
+      "timestamp_sec": 18
+    },
+    {
+      "card_type": "concept",
+      "chapter": "특별함의 강박",
+      "title": "“나를 사랑하라”는 말의 함정",
+      "one_line": "내가 나를 특별하게 여길 때야말로 진정한 특별함이다?",
+      "key_points": ["보잘것없다고 느끼는 사람에겐 오히려 도움이 되지 않는다", "미디어는 이 말을 팔며 스스로의 존재를 특별하게 만든다", "내 존재는 타인의 시선으로 만들어지는 걸까?"],
+      "quote": "",
+      "before": "",
+      "after": "",
+      "action": "",
+      "timestamp_sec": 72
+    },
+    {
+      "card_type": "contrast",
+      "chapter": "라이벌이 생기는 순간",
+      "title": "좋아하는 일이 ‘잘해야 하는 일’이 될 때",
+      "one_line": "즐겁게 하던 일에 가능성을 보는 순간, 희극과 비극 사이 줄타기가 시작된다",
+      "key_points": [],
+      "quote": "",
+      "before": "“저 사람만 없어지면 다 괜찮을 텐데…” — 도와주던 동료가 라이벌이 된다",
+      "after": "경쟁자는 어느 집단에 있든, 내 마음속에서 생겨난다",
+      "action": "",
+      "timestamp_sec": 207
+    },
+    {
+      "card_type": "concept",
+      "chapter": "자기파괴와 성장",
+      "title": "나를 혹사시키면, 성장도 함께 온다",
+      "one_line": "특별한 무언가를 내놓기 위해 나를 파괴해야 하는 아이러니",
+      "key_points": ["혹사로 얻는 성장에는 자신감과 자존감이 생긴다", "그러나 그 과정엔 폭력성과 가학성이 반드시 따른다", "기회는 딱 한 번뿐이라 불안과 고통으로 가득 찬다"],
+      "quote": "",
+      "before": "",
+      "after": "",
+      "action": "",
+      "timestamp_sec": 484
+    },
+    {
+      "card_type": "quote",
+      "chapter": "근본적인 욕망",
+      "title": "우리가 진짜 원하는 것",
+      "one_line": "돈과 명예, 쾌락과 성취감보다 더 근본적인 것",
+      "key_points": [],
+      "quote": "내가 세상 속에서 사랑받는 존재라고 느끼는 것",
+      "before": "",
+      "after": "",
+      "action": "",
+      "timestamp_sec": 649
+    },
+    {
+      "card_type": "concept",
+      "chapter": "세 편의 영화",
+      "title": "불가능을 깨달을 때, 룰을 깬다",
+      "one_line": "원하는 결과를 얻지 못할 거라는 과정 속에서, 결국 이루어낸다",
+      "key_points": ["니나는 이전의 자신을 죽여 진정한 흑조가 된다", "네이먼은 함정을 깨부수고 최고의 연주에 닿는다", "리건은 현실에 굴복하며 ‘무지의 미덕’을 얻는다"],
+      "quote": "",
+      "before": "",
+      "after": "",
+      "action": "",
+      "timestamp_sec": 699
+    },
+    {
+      "card_type": "action",
+      "chapter": "결과보다 과정",
+      "title": "계획대로 안 될 걸 알면서, 계획을 세워라",
+      "one_line": "과정을 소홀히 여긴다면 결과를 기대하며 계획할 수 없다",
+      "key_points": ["수많은 변칙을 알면서도 굳건히 원칙을 세우고 헤쳐 나갈 것", "끝내 되지 못할 무언가가 될 수 없음을 깨달을 때 비로소 룰을 깬다"],
+      "quote": "",
+      "before": "",
+      "after": "",
+      "action": "오늘의 계획 하나를 적고, 틀어질 변수 1개를 미리 써 보기",
+      "timestamp_sec": 772
+    }
+  ]
+}
