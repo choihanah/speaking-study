@@ -385,7 +385,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(52px + var(--safe-top)) 22px calc(22px + var(--safe-bottom));
+      padding: calc(48px + var(--safe-top)) 20px calc(18px + var(--safe-bottom));
     }
 
     /* Oriental Canva Paper Palettes */
@@ -505,24 +505,24 @@
     .hanja-hero {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-top: clamp(10px, 1.8vh, 16px);
+      gap: 14px;
+      margin-top: clamp(8px, 1.3vh, 13px);
       position: relative;
       z-index: 2;
     }
 
     .hanja-seal {
       flex-shrink: 0;
-      width: clamp(86px, 23vw, 104px);
-      height: clamp(86px, 23vw, 104px);
-      border-radius: 22px;
+      width: clamp(72px, 19vw, 88px);
+      height: clamp(72px, 19vw, 88px);
+      border-radius: 18px;
       background: var(--c-card);
       border: 1.5px solid var(--c-accent-border);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--serif);
-      font-size: clamp(54px, 14.5vw, 66px);
+      font-size: clamp(46px, 12.5vw, 56px);
       font-weight: 900;
       line-height: 1;
       color: var(--c-ink);
@@ -574,14 +574,14 @@
       text-underline-offset: 3px;
     }
 
-    /* Core Body: 한자 쪼개기 + 쉬운 한 줄 해석 */
+    /* Core Body: 한자 쪼개기 + 쉬운 해석 + 자주 쓰는 단어 */
     .slide-body {
       flex: 1;
       min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: clamp(10px, 2vh, 16px);
+      gap: clamp(7px, 1.2vh, 12px);
       position: relative;
       z-index: 2;
       overflow: hidden;
@@ -591,17 +591,17 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
       letter-spacing: 0.08em;
       color: var(--c-accent);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .sec-label::before {
       content: "";
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--c-accent);
     }
@@ -611,8 +611,8 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 5px;
+      margin-bottom: 5px;
     }
 
     .eq-chip {
@@ -658,32 +658,32 @@
     .parts-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .part-row {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      padding: clamp(7px, 1.1vh, 9px) 11px;
-      border-radius: 11px;
+      gap: 8px;
+      padding: clamp(5px, 0.9vh, 8px) 10px;
+      border-radius: 10px;
       background: var(--c-card);
       border: 1px solid var(--c-line);
-      font-size: clamp(12px, 3.2vw, 13.5px);
-      line-height: 1.44;
+      font-size: clamp(11.5px, 3vw, 13px);
+      line-height: 1.38;
       word-break: keep-all;
     }
 
     .part-glyph {
       flex-shrink: 0;
-      min-width: 28px;
-      height: 28px;
-      padding: 0 5px;
-      border-radius: 8px;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 4px;
+      border-radius: 7px;
       background: var(--c-accent-soft);
       color: var(--c-accent);
       font-family: var(--serif);
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -704,13 +704,46 @@
     .def-box {
       background: var(--c-accent-soft);
       border-left: 3.5px solid var(--c-accent);
-      border-radius: 0 14px 14px 0;
-      padding: clamp(10px, 1.6vh, 14px) 14px;
-      font-size: clamp(13px, 3.6vw, 15px);
+      border-radius: 0 12px 12px 0;
+      padding: clamp(8px, 1.2vh, 11px) 12px;
+      font-size: clamp(12.5px, 3.3vw, 14px);
       font-weight: 700;
-      line-height: 1.55;
+      line-height: 1.46;
       color: var(--c-ink);
       word-break: keep-all;
+    }
+
+    /* Common Words (자주 쓰는 단어) */
+    .words-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .word-row {
+      padding: clamp(5px, 0.85vh, 7px) 10px;
+      border-radius: 10px;
+      background: var(--c-card);
+      border: 1px solid var(--c-line);
+      font-size: clamp(11.5px, 3vw, 12.5px);
+      line-height: 1.38;
+      color: var(--c-ink);
+      word-break: keep-all;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .word-term {
+      font-weight: 900;
+      color: var(--c-accent);
+      margin-right: 5px;
+    }
+
+    .word-desc {
+      color: var(--c-muted);
+      font-weight: 500;
     }
 
     /* Bottom Phrase & Minimal Actions */
@@ -1154,6 +1187,26 @@
         });
       }
 
+      function parseCommonWords(text) {
+        return String(text || "")
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .slice(0, 3)
+          .map((ln) => {
+            const clean = ln.replace(/^[•\-*]\s*/, "").trim();
+            const sep = clean.match(/\s*[—–\-:]\s+/);
+            if (sep) {
+              const idx = clean.indexOf(sep[0]);
+              return {
+                term: clean.slice(0, idx).trim(),
+                desc: clean.slice(idx + sep[0].length).trim(),
+              };
+            }
+            return { term: clean, desc: "" };
+          });
+      }
+
       // ── 쇼츠 카드뉴스 뷰어 열기 ──
       let slideObserver = null;
 
@@ -1179,6 +1232,7 @@
           const totalStr = String(item.deckTotal).padStart(2, "0");
           const parsed = parseBreakdown(item.breakdown);
           const phrase = parsePhrase(item.phrase_context, item.hanja);
+          const commonWords = parseCommonWords(item.common_words);
 
           // Equation chips: [一 한 일] + [大 큰 대] = 天
           const eqChips = parsed.parts.map((p, pIdx) => {
@@ -1192,6 +1246,12 @@
               <span class="part-text">
                 ${p.label ? `<strong>${escapeHtml(p.label)}</strong>` : ""}${escapeHtml(p.desc)}
               </span>
+            </div>
+          `).join("");
+
+          const wordsHtml = commonWords.map((w) => `
+            <div class="word-row">
+              <span class="word-term">${escapeHtml(w.term)}</span>${w.desc ? `<span class="word-desc">${escapeHtml(w.desc)}</span>` : ""}
             </div>
           `).join("");
 
@@ -1235,6 +1295,14 @@
                   <div class="sec-label">쉬운 해석</div>
                   <div class="def-box">${escapeHtml(item.one_line_def)}</div>
                 </div>
+
+                <!-- 3. 자주 쓰는 단어 -->
+                ${wordsHtml ? `
+                  <div>
+                    <div class="sec-label">자주 쓰는 단어</div>
+                    <div class="words-list">${wordsHtml}</div>
+                  </div>
+                ` : ""}
               </div>
 
               <div class="slide-bottom">

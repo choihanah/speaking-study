@@ -36,6 +36,7 @@ def main() -> int:
                     "completed": normalize_bool(row.get("completed", "")),
                     "study_date": str(row.get("study_date", "")).strip(),
                     "my_note": str(row.get("my_note", "")).strip(),
+                    "common_words": str(row.get("common_words", "")).strip(),
                 }
             )
 
