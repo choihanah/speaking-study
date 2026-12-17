@@ -1,0 +1,117 @@
+﻿{
+  "source": {
+    "videoId": "8tWziln9cTE",
+    "url": "https://youtu.be/8tWziln9cTE",
+    "title": "침착맨 x 한석준 말하기 특강 (자동자막 기반)"
+  },
+  "cards": [
+    {
+      "id": "8tWziln9cTE-001",
+      "tag": "완충 표현",
+      "ko": "기분 나빠하지 말고 들어.",
+      "en": "Don't take this the wrong way, but...",
+      "literal": "직역 느낌: 이걸 나쁘게 받아들이지 마, 근데...",
+      "breakdown": [
+        {"chunk": "Don't take this...", "mean": "이걸 ~하게 받아들이지 마. take는 여기서 '받아들이다' 뜻."},
+        {"chunk": "the wrong way", "mean": "나쁜 쪽으로 / 틀린 뜻으로. way는 '방식'."},
+        {"chunk": "but...", "mean": "근데... 이제 진짜 하려는 말이 나온다는 신호."}
+      ],
+      "tip": "이 말은 상대를 배려하려고 하지만, 듣는 사람은 '아, 안 좋은 말이 오겠구나' 하고 긴장할 수 있어요."
+    },
+    {
+      "id": "8tWziln9cTE-002",
+      "tag": "상황 표현",
+      "ko": "무례한 사람하고 대화하는 거, 우리도 피하고 싶죠.",
+      "en": "We'd all rather avoid dealing with rude people.",
+      "literal": "직역 느낌: 우리 모두는 무례한 사람들을 상대하는 걸 차라리 피하고 싶어.",
+      "breakdown": [
+        {"chunk": "We'd all rather", "mean": "우리 모두 차라리 ~하고 싶어. would rather = '차라리 ~하는 게 낫다/좋다'."},
+        {"chunk": "avoid", "mean": "피하다."},
+        {"chunk": "dealing with", "mean": "~을 상대하다 / ~이랑 엮이다. deal with는 '다루다, 상대하다'."},
+        {"chunk": "rude people", "mean": "무례한 사람들. rude = 버릇없는, 무례한."}
+      ],
+      "tip": "avoid 뒤에는 동사에 -ing를 붙여요. avoid dealing with처럼요."
+    },
+    {
+      "id": "8tWziln9cTE-003",
+      "tag": "공감/현실",
+      "ko": "세상에 무례한 사람이 없었으면 좋겠지만, 실제로는 굉장히 많죠.",
+      "en": "It would be nice if there were no rude people, but in reality, there are plenty.",
+      "literal": "직역 느낌: 무례한 사람이 없다면 좋겠지만, 실제로는 많아.",
+      "breakdown": [
+        {"chunk": "It would be nice if...", "mean": "...라면 좋을 텐데. 바라는 마음을 말할 때."},
+        {"chunk": "there were no...", "mean": "...가 하나도 없다면. 지금은 actually 있다는 느낌."},
+        {"chunk": "but in reality,", "mean": "하지만 실제로는. 현실로 돌아올 때."},
+        {"chunk": "there are plenty", "mean": "많이 있어. plenty = 충분히 많음."}
+      ],
+      "tip": "'바람 + 현실' 구조라서 한국어 말투랑 잘 맞아요."
+    },
+    {
+      "id": "8tWziln9cTE-004",
+      "tag": "인터뷰 인사",
+      "ko": "아유, 불러주셔서 감사합니다.",
+      "en": "Thanks so much for having me.",
+      "literal": "직역 느낌: 나를 초대해 줘서 정말 고마워요.",
+      "breakdown": [
+        {"chunk": "Thanks so much", "mean": "정말 고마워요. so much를 붙이면 감사가 더 커져요."},
+        {"chunk": "for having me", "mean": "나를 불러줘서 / 나를 초대해 줘서. have = 초대하다, 맞이하다."}
+      ],
+      "tip": "방송, 인터뷰, 파티에서 자주 써요. having me가 inviting me보다 더 구어체."
+    },
+    {
+      "id": "8tWziln9cTE-005",
+      "tag": "칭찬 표현",
+      "ko": "계속 듣고 싶어지는 말하기의 전문가죠.",
+      "en": "You're the kind of speaker people just want to keep listening to.",
+      "literal": "직역 느낌: 당신은 사람들이 계속 듣고 싶어지는 그런 말하는 사람이에요.",
+      "breakdown": [
+        {"chunk": "You're the kind of...", "mean": "너는 ~한 종류의 사람이야 = 너는 정말 ~한 사람이야."},
+        {"chunk": "speaker", "mean": "말하는 사람 / 발표자."},
+        {"chunk": "people just want to...", "mean": "사람들이 그냥 막 ~하고 싶어지는. just가 느낌을 자연스럽게."},
+        {"chunk": "keep listening to", "mean": "계속 듣다. keep + -ing = 계속 ~하다."}
+      ],
+      "tip": "칭찬을 느낌으로 풀어 말하면 더 자연스럽고 따뜻해요."
+    },
+    {
+      "id": "8tWziln9cTE-006",
+      "tag": "대화 리액션",
+      "ko": "별 내용도 아닌데 이야기가 술술 이어지더라고요.",
+      "en": "It wasn't anything special, but the conversation just flowed.",
+      "literal": "직역 느낌: 별거 아니었는데, 대화가 그냥 흘러갔어요.",
+      "breakdown": [
+        {"chunk": "It wasn't anything special,", "mean": "그게 뭐 대단한 건 아니었는데. anything special = 특별한 것."},
+        {"chunk": "but", "mean": "그런데 / 하지만."},
+        {"chunk": "the conversation", "mean": "대화가."},
+        {"chunk": "just flowed", "mean": "그냥 술술 흘렀어. flow = 물처럼 자연스럽게 이어지다."}
+      ],
+      "tip": "대화가 끊기지 않고 잘 이어졌을 때 flowed를 쓰면 딱 맞아요."
+    },
+    {
+      "id": "8tWziln9cTE-007",
+      "tag": "동의/리액션",
+      "ko": "그렇게도 볼 수 있죠.",
+      "en": "I can see why you'd think that.",
+      "literal": "직역 느낌: 왜 그렇게 생각하는지 알겠어요.",
+      "breakdown": [
+        {"chunk": "I can see", "mean": "나는 이해할 수 있어 / 알겠어. '이해한다' 느낌."},
+        {"chunk": "why", "mean": "왜."},
+        {"chunk": "you'd think that", "mean": "네가 그렇게 생각할지. you'd = you would의 줄임말."}
+      ],
+      "tip": "100% 동의는 아니지만 상대 말이 이해된다고 부드럽게 받아칠 때 좋아요."
+    },
+    {
+      "id": "8tWziln9cTE-008",
+      "tag": "초대/소개",
+      "ko": "오늘은 말하기의 전문가를 모셨습니다.",
+      "en": "Today, we're joined by an expert on communication.",
+      "literal": "직역 느낌: 오늘은 소통 전문가가 우리와 함께합니다.",
+      "breakdown": [
+        {"chunk": "Today,", "mean": "오늘은."},
+        {"chunk": "we're joined by", "mean": "~가 우리와 함께했어요 / 함께합니다. 방송 소개에서 자주 쓰는 표현."},
+        {"chunk": "an expert on", "mean": "~의 전문가. expert on = ~에 대해 잘 아는 사람."},
+        {"chunk": "communication", "mean": "소통 / 의사소통."}
+      ],
+      "tip": "방송이나 행사에서 게스트를 소개할 때 invited보다 we're joined by가 더 자연스러워요."
+    }
+  ]
+}
