@@ -160,27 +160,67 @@
 
 
     /* table of contents */
-    .toc-inner{margin:auto 0; width:100%;}
-    .toc-kicker{
-      font-size:11px; font-weight:800; letter-spacing:.16em; color:#101318;
-      background:var(--lime); display:inline-block; padding:7px 10px; border-radius:999px; margin-bottom:18px;
+    .toc-slide .card{overflow:hidden;}
+    .toc-inner{height:100%; width:100%; display:flex; flex-direction:column; gap:14px;}
+    .toc-cover{
+      flex:0 0 auto;
+      position:relative; overflow:hidden;
+      background:var(--lime);
       border:1px solid var(--border);
+      border-radius:18px;
+      padding:18px 18px 16px;
+    }
+    .toc-cover::after{
+      content:""; position:absolute; width:180px; height:180px; border-radius:50%;
+      right:-70px; top:-90px; border:1px solid rgba(16,19,24,.12);
+    }
+    .toc-meta{
+      position:relative; z-index:1;
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      font-family:var(--font-head); font-size:10px; font-weight:800; letter-spacing:.12em;
+      color:#101318; margin-bottom:12px;
     }
     .toc-title{
-      font-family:var(--font-head); font-size:clamp(34px, 9vw, 52px); line-height:1.05;
-      letter-spacing:-.04em; font-weight:900; margin:0 0 16px; color:#101318;
+      position:relative; z-index:1;
+      font-family:var(--font-head); font-size:clamp(28px, 8vw, 44px);
+      line-height:1.02; letter-spacing:-.04em; font-weight:900;
+      margin:0 0 8px; color:#101318; max-width:82%;
     }
-    .toc-desc{font-size:14px; color:var(--muted); margin:0 0 22px; line-height:1.6;}
-    .toc-list{display:flex; flex-direction:column; border-top:1px solid var(--border);}
+    .toc-sub{
+      position:relative; z-index:1;
+      font-size:13px; font-weight:600; color:#3f452c; margin:0;
+      word-break:keep-all;
+    }
+    .toc-body{flex:1; min-height:0; display:flex; flex-direction:column;}
+    .toc-list-head{
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      font-size:10px; font-weight:800; letter-spacing:.14em; color:var(--muted);
+      padding:0 2px 8px;
+    }
+    .toc-grid{
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+      overflow-y:auto; -webkit-overflow-scrolling:touch; padding-right:2px;
+    }
     .toc-item{
-      appearance:none; width:100%; background:transparent; border:none; border-bottom:1px solid var(--border);
-      display:flex; align-items:center; gap:10px; padding:12px 2px; cursor:pointer; text-align:left;
+      appearance:none; min-width:0; min-height:50px;
+      background:#f7f8fa; border:1px solid var(--border); border-radius:14px;
+      display:grid; grid-template-columns:20px 8px minmax(0,1fr) auto;
+      align-items:center; gap:7px;
+      padding:9px 9px; cursor:pointer; text-align:left;
       font:inherit; color:inherit;
+      transition:transform .12s ease, background .12s ease;
     }
-    .toc-item:active{background:#f5f6f8;}
-    .toc-dot{width:9px; height:9px; border-radius:50%; flex:0 0 auto;}
-    .toc-name{font-size:15px; font-weight:600; color:#22252b; flex:1;}
-    .toc-count{font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums;}
+    .toc-item:active{transform:scale(.98); background:#f0f2f5;}
+    .toc-index{font-family:var(--font-head); font-size:10px; font-weight:800; color:#a0a4ad;}
+    .toc-dot{width:8px; height:8px; border-radius:50%; flex:0 0 auto;}
+    .toc-name{
+      font-size:13px; font-weight:700; color:#22252b;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .toc-count{font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums;}
+    .toc-foot{
+      margin:0; padding-top:2px; font-size:10px; color:#9498a1; letter-spacing:.02em;
+    }
 
     @media (max-width:640px){
       .slide{padding:calc(env(safe-area-inset-top) + 50px) 10px calc(env(safe-area-inset-bottom) + 10px);}
@@ -196,6 +236,16 @@
       .chunk-mean{font-size:13.5px; padding-top:0;}
       .side-progress{right:5px;}
       .deck::after,.deck::before{border-radius:20px;}
+      .toc-inner{gap:10px;}
+      .toc-cover{padding:15px 15px 14px; border-radius:15px;}
+      .toc-title{font-size:clamp(25px, 7.5vw, 34px); max-width:88%;}
+      .toc-sub{font-size:12px;}
+      .toc-grid{gap:6px;}
+      .toc-item{min-height:46px; grid-template-columns:18px 7px minmax(0,1fr) auto; gap:6px; padding:8px 7px; border-radius:12px;}
+      .toc-name{font-size:12px;}
+      .toc-count{font-size:9px;}
+      .toc-index{font-size:9px;}
+      .toc-foot{font-size:9px;}
     }
   </style>
 </head>
@@ -325,11 +375,12 @@
         if (!ch) { ch = { name: c.chapter, color: c.color, start: i, count: 0 }; chapters.push(ch); }
         ch.count++;
       });
-      const tocItems = chapters.map(ch => `
+      const tocItems = chapters.map((ch, i) => `
         <button type="button" class="toc-item" data-start="${ch.start}">
+          <span class="toc-index">${String(i + 1).padStart(2, '0')}</span>
           <span class="toc-dot" style="background:${ch.color}"></span>
           <span class="toc-name">${escapeHtml(ch.name)}</span>
-          <span class="toc-count">${ch.count}장</span>
+          <span class="toc-count">${ch.count}</span>
         </button>
       `).join('');
 
@@ -338,11 +389,16 @@
           <div class="deck">
             <article class="card">
               <div class="toc-inner">
-                <div class="toc-kicker">BRIEF CARDS · 목차</div>
-                <h1 class="toc-title">말하기,<br>영어로 익히기</h1>
-                <p class="toc-desc">아래 장을 누르면 그 카드로 바로 이동해요.</p>
-                <div class="toc-list">${tocItems}</div>
-                <p class="speak-hint" aria-hidden="true">좌우로 스와이프해서 카드를 넘겨보세요</p>
+                <div class="toc-cover">
+                  <div class="toc-meta"><span>SPEAKING STUDY</span><span>${CARDS.length} CARDS</span></div>
+                  <h1 class="toc-title">Speak it<br>out loud.</h1>
+                  <p class="toc-sub">장 선택, 그리고 바로 말하기 연습</p>
+                </div>
+                <div class="toc-body">
+                  <div class="toc-list-head"><span>CONTENTS</span><span>${chapters.length} CHAPTERS</span></div>
+                  <div class="toc-grid">${tocItems}</div>
+                </div>
+                <p class="toc-foot">좌우로 스와이프 · 영어를 눌러 듣기</p>
               </div>
             </article>
           </div>
