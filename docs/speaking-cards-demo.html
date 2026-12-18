@@ -47,23 +47,27 @@
     .brand-dot{width:9px; height:9px; border-radius:50%; background:var(--section);}
     .counter{padding:8px 12px; font-size:12px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums;}
 
-    /* shorts-like vertical feed */
+    /* card-news horizontal feed */
     .feed{
-      height:100dvh; overflow-y:auto;
-      scroll-snap-type:y mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch;
+      height:100dvh; overflow-x:auto; overflow-y:hidden;
+      display:flex; flex-wrap:nowrap;
+      scroll-snap-type:x mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
     }
+    .feed::-webkit-scrollbar{display:none;}
     .slide{
-      height:100dvh; scroll-snap-align:start; scroll-snap-stop:always;
+      flex:0 0 100vw; width:100vw; height:100dvh;
+      scroll-snap-align:start; scroll-snap-stop:always;
       display:flex; align-items:stretch; justify-content:center;
       padding:calc(env(safe-area-inset-top) + 54px) 14px calc(env(safe-area-inset-bottom) + 14px);
       position:relative;
     }
     .deck{width:min(760px,100%); height:100%; position:relative;}
     .deck::after,.deck::before{
-      content:""; position:absolute; left:8px; right:8px; bottom:-7px; height:40px;
+      content:""; position:absolute; top:8px; bottom:8px; right:-8px; width:40px;
       background:var(--surface); border:1px solid var(--border); border-radius:24px; z-index:0; opacity:.7;
     }
-    .deck::before{left:16px; right:16px; bottom:-13px; opacity:.4;}
+    .deck::before{top:16px; bottom:16px; right:-14px; opacity:.4;}
     .card{
       position:relative; z-index:1;
       height:100%; background:var(--surface);
@@ -191,6 +195,7 @@
       .chunk{font-size:15px; width:max-content; max-width:100%;}
       .chunk-mean{font-size:13.5px; padding-top:0;}
       .side-progress{right:5px;}
+      .deck::after,.deck::before{border-radius:20px;}
     }
   </style>
 </head>
@@ -324,7 +329,7 @@
         <button type="button" class="toc-item" data-start="${ch.start}">
           <span class="toc-dot" style="background:${ch.color}"></span>
           <span class="toc-name">${escapeHtml(ch.name)}</span>
-          <span class="toc-count">${ch.count}</span>
+          <span class="toc-count">${ch.count}장</span>
         </button>
       `).join('');
 
@@ -337,7 +342,7 @@
                 <h1 class="toc-title">말하기,<br>영어로 익히기</h1>
                 <p class="toc-desc">아래 장을 누르면 그 카드로 바로 이동해요.</p>
                 <div class="toc-list">${tocItems}</div>
-                <p class="speak-hint" aria-hidden="true">아래로 스와이프해서 카드를 넘겨보세요</p>
+                <p class="speak-hint" aria-hidden="true">좌우로 스와이프해서 카드를 넘겨보세요</p>
               </div>
             </article>
           </div>
@@ -453,7 +458,7 @@
         btn.addEventListener('click', () => {
           const slides = Array.from(feed.querySelectorAll('.slide'));
           const target = slides[Number(btn.dataset.start) + 1];
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
         });
       });
     }
@@ -486,7 +491,7 @@
             }
           }
         });
-      }, { root: feed, threshold: 0.6 });
+      }, { root: feed, threshold: 0.55 });
       slides.forEach(s => io.observe(s));
     }
 
