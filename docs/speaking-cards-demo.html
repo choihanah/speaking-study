@@ -3,154 +3,187 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Speaking Card Demo</title>
+  <title>Speaking Card Demo · Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#f5f5f8;
-      --paper:#ffffff;
-      --ink:#16161d;
-      --muted:#7c7d8c;
-      --line:#ebebf1;
-      --accent:#2f49f5;
-      --accent-soft:#eef1ff;
-      --shadow:0 1px 2px rgba(16,19,24,.04), 0 8px 24px rgba(16,19,24,.04);
+      --bg:#eef0f3;
+      --surface:#ffffff;
+      --text:#101318;
+      --muted:#6a7180;
+      --accent:#101318;
+      --lime:#d4ff4f;
+      --border:#e3e6eb;
+      --section:#2f49f5;
+      --font-head:"Bricolage Grotesque","Pretendard",system-ui,sans-serif;
+      --font-body:"Onest","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
     }
     *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
     html,body{height:100%; margin:0;}
     body{
-      font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,sans-serif;
+      font-family:var(--font-body);
       background:var(--bg);
-      color:var(--ink);
+      color:var(--text);
       overflow:hidden;
     }
     .app{height:100dvh; position:relative;}
+
+    /* top bar */
     .topbar{
-      position:fixed; top:0; left:0; right:0; z-index:20;
-      padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;
+      position:fixed; z-index:30; top:0; left:0; right:0;
+      padding:calc(env(safe-area-inset-top) + 12px) 18px 10px;
       display:flex; align-items:center; justify-content:space-between; gap:12px;
       pointer-events:none;
     }
+    .brand,.counter{
+      pointer-events:auto;
+      background:rgba(238,240,243,.82);
+      backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+      border-radius:999px;
+    }
     .brand{
-      font-size:11px; font-weight:700; letter-spacing:.14em; color:#4b4d5a;
-      background:rgba(245,245,248,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-      padding:8px 10px; border-radius:999px; pointer-events:auto;
+      display:flex; align-items:center; gap:8px;
+      padding:8px 12px; font-family:var(--font-head); font-size:12px; font-weight:800; letter-spacing:.04em;
     }
-    .counter{
-      font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums;
-      background:rgba(245,245,248,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-      padding:8px 10px; border-radius:999px; pointer-events:auto;
-    }
+    .brand-dot{width:9px; height:9px; border-radius:50%; background:var(--section);}
+    .counter{padding:8px 12px; font-size:12px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums;}
+
+    /* shorts-like vertical feed */
     .feed{
-      height:100dvh;
-      overflow-y:auto;
-      scroll-snap-type:y mandatory;
-      scroll-behavior:smooth;
-      -webkit-overflow-scrolling:touch;
+      height:100dvh; overflow-y:auto;
+      scroll-snap-type:y mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch;
     }
     .slide{
-      height:100dvh;
-      scroll-snap-align:start;
-      scroll-snap-stop:always;
-      display:flex;
-      align-items:stretch;
-      justify-content:center;
-      padding:calc(env(safe-area-inset-top) + 56px) 14px calc(env(safe-area-inset-bottom) + 14px);
-    }
-    .card{
-      width:min(760px, 100%);
-      height:100%;
-      background:var(--paper);
-      border:1px solid var(--line);
-      border-radius:28px;
-      box-shadow:var(--shadow);
-      padding:28px 24px 24px;
-      display:flex;
-      flex-direction:column;
-      overflow-y:auto;
-      -webkit-overflow-scrolling:touch;
+      height:100dvh; scroll-snap-align:start; scroll-snap-stop:always;
+      display:flex; align-items:stretch; justify-content:center;
+      padding:calc(env(safe-area-inset-top) + 54px) 14px calc(env(safe-area-inset-bottom) + 14px);
       position:relative;
     }
-    .card-inner{margin:auto 0; width:100%;}
-    .ko{
-      font-size:22px; line-height:1.8; letter-spacing:-.01em; word-break:keep-all;
-      margin:0 0 28px; color:#2b2c33;
+    .deck{width:min(760px,100%); height:100%; position:relative;}
+    .deck::after,.deck::before{
+      content:""; position:absolute; left:8px; right:8px; bottom:-7px; height:40px;
+      background:var(--surface); border:1px solid var(--border); border-radius:24px; z-index:0; opacity:.7;
     }
-    .en{
-      font-size:34px; line-height:1.4; letter-spacing:-.02em; word-break:break-word;
-      margin:0 0 10px; color:#16161d; font-weight:650;
-      font-family:"Georgia","Iowan Old Style","Times New Roman",serif;
-      cursor:pointer; border-radius:12px; padding:2px 0;
-      transition:background .15s ease, color .15s ease;
+    .deck::before{left:16px; right:16px; bottom:-13px; opacity:.4;}
+    .card{
+      position:relative; z-index:1;
+      height:100%; background:var(--surface);
+      border:1px solid var(--border); border-radius:26px;
+      box-shadow:0 1px 2px rgba(16,19,24,.04), 0 12px 32px rgba(16,19,24,.06);
+      overflow-y:auto; -webkit-overflow-scrolling:touch;
+      display:flex; flex-direction:column;
     }
-    .en:hover{background:#f7f7fb;}
-    .en:active{background:#f0f2ff;}
-    .en.playing{background:#eef1ff; color:#2437c9;}
+
+    /* image band area */
+    .hero{
+      flex:0 0 clamp(150px, 26dvh, 240px);
+      background:var(--lime);
+      position:relative; overflow:hidden;
+      border-bottom:1px solid var(--border);
+    }
+    .hero::after{
+      content:""; position:absolute; width:220px; height:220px; border-radius:50%;
+      right:-80px; top:-90px; border:1px solid rgba(16,19,24,.12);
+    }
+    .hero-inner{
+      position:relative; z-index:1; height:100%;
+      padding:22px 22px 20px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .word-ring{
+      align-self:flex-start;
+      display:flex; align-items:center; gap:8px;
+      font-size:11px; font-weight:700; color:#101318;
+      background:rgba(255,255,255,.65); padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(16,19,24,.1);
+    }
+    .ring{
+      width:14px; height:14px; border-radius:50%;
+      border:3px solid #101318; border-right-color:transparent; transform:rotate(-25deg);
+    }
+    .hero h1{
+      font-family:var(--font-head); font-size:clamp(28px, 7.4vw, 40px);
+      line-height:1.1; letter-spacing:-.035em; font-weight:800;
+      margin:0; word-break:keep-all; color:#101318;
+      max-width:90%;
+    }
+
+    .body{padding:22px 22px 26px; flex:1;}
+    .summary{
+      font-size:16px; line-height:1.75; color:#30343c; word-break:keep-all;
+      margin:0 0 22px; font-weight:500;
+    }
+
+    /* clickable english chunks */
+    .section-head{
+      display:flex; align-items:center; gap:8px;
+      font-size:12px; font-weight:700; color:var(--muted); margin:0 0 14px;
+    }
+    .section-head::before{content:""; width:18px; height:2px; background:var(--section); border-radius:2px;}
+    .breakdown{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px 14px;}
+    .breakdown li{
+      display:grid; grid-template-columns:minmax(120px,max-content) 1fr;
+      gap:10px 14px; align-items:start;
+      padding:11px 0; border-top:1px solid var(--border);
+    }
+    .breakdown li:last-child{border-bottom:1px solid var(--border);}
+    .chunk{
+      appearance:none; text-align:left;
+      font-family:var(--font-head); font-size:16px; font-weight:700; line-height:1.35;
+      color:#101318; background:#f4f6f8; border:1px solid var(--border);
+      padding:8px 11px; border-radius:999px; cursor:pointer;
+      transition:all .15s ease; user-select:none; word-break:break-word;
+    }
+    .chunk:hover{background:#eef0f3;}
+    .chunk:active{transform:scale(.97);}
+    .chunk.playing{background:var(--lime); border-color:#b9e23c; box-shadow:0 0 0 3px rgba(212,255,79,.28);}
+    .chunk-mean{font-size:14px; line-height:1.8; color:#4c525d; word-break:keep-all; padding-top:2px;}
+    .chunk-mean strong{color:#101318; font-weight:700;}
     .speak-hint{
-      font-size:12px; color:#8a8b97; margin:0 0 30px; display:flex; align-items:center; gap:6px;
+      margin:18px 0 0; font-size:12px; color:#8a909b;
+      display:flex; align-items:center; gap:6px;
     }
     .speak-hint svg{width:14px; height:14px; flex:0 0 auto;}
-    .divider{height:1px; background:var(--line); margin:0 0 22px;}
-    .section-title{
-      font-size:12px; font-weight:700; color:#6f7080; margin:0 0 16px; letter-spacing:.02em;
-    }
-    .breakdown{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px;}
-    .breakdown li{
-      display:grid; grid-template-columns:minmax(120px, max-content) 1fr; gap:10px 16px;
-      align-items:start;
-    }
-    .chunk{
-      appearance:none;
-      font-family:"Georgia","Iowan Old Style","Times New Roman",serif;
-      font-size:18px; line-height:1.45; color:#2f49f5; font-weight:700;
-      background:var(--accent-soft); padding:8px 12px; border-radius:10px; display:inline-block;
-      word-break:break-word; cursor:pointer; border:1px solid #e3e7ff;
-      transition:all .15s ease; user-select:none; text-align:left;
-    }
-    .chunk:hover{background:#e8ecff;}
-    .chunk:active{transform:scale(.98);}
-    .chunk.playing{background:#dfe6ff; border-color:#c7d2ff; box-shadow:0 0 0 2px rgba(47,73,245,.08);}
-    .chunk-mean{font-size:15px; line-height:1.85; color:#4f505a; word-break:keep-all; padding-top:4px;}
-    .chunk-mean strong{color:#1f2026; font-weight:700;}
+
     .side-progress{
-      position:fixed; right:10px; top:50%; transform:translateY(-50%); z-index:20;
-      display:flex; flex-direction:column; gap:6px; align-items:center;
-      pointer-events:none;
+      position:fixed; right:9px; top:50%; transform:translateY(-50%); z-index:30;
+      display:flex; flex-direction:column; gap:6px; align-items:center; pointer-events:none;
     }
-    .side-dot{
-      width:4px; height:4px; border-radius:999px; background:#d6d7de; transition:all .2s ease;
-    }
-    .side-dot.active{height:18px; background:#2f49f5;}
+    .side-dot{width:4px; height:4px; border-radius:999px; background:#ccd1d8; transition:all .2s ease;}
+    .side-dot.active{height:18px; background:#101318;}
+
     @media (max-width:640px){
-      .slide{padding:calc(env(safe-area-inset-top) + 52px) 10px calc(env(safe-area-inset-bottom) + 10px);}
-      .card{padding:24px 18px 22px; border-radius:24px;}
-      .ko{font-size:19px; line-height:1.8; margin-bottom:24px;}
-      .en{font-size:30px; line-height:1.38;}
-      .breakdown li{grid-template-columns:1fr; gap:6px;}
-      .chunk{font-size:17px;}
-      .chunk-mean{font-size:14px; line-height:1.8; padding-top:0;}
-      .side-progress{right:6px;}
-    }
-    @media (min-width:900px){
-      .slide{padding-left:24px; padding-right:24px;}
-      .card{padding:40px 40px 32px;}
+      .slide{padding:calc(env(safe-area-inset-top) + 50px) 10px calc(env(safe-area-inset-bottom) + 10px);}
+      .card{border-radius:22px;}
+      .deck::after,.deck::before{border-radius:20px;}
+      .hero{flex-basis:clamp(140px, 25dvh, 210px);}
+      .hero-inner{padding:18px 18px 16px;}
+      .hero h1{font-size:clamp(26px, 7vw, 34px); max-width:96%;}
+      .body{padding:18px 18px 24px;}
+      .summary{font-size:15px; line-height:1.75;}
+      .breakdown li{grid-template-columns:1fr; gap:6px; padding:10px 0;}
+      .chunk{font-size:15px; width:max-content; max-width:100%;}
+      .chunk-mean{font-size:13.5px; padding-top:0;}
+      .side-progress{right:5px;}
     }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="topbar">
-      <div class="brand">SPEAKING CARD</div>
+      <div class="brand"><span class="brand-dot"></span>BRIEF CARDS</div>
       <div class="counter" id="counter">1 / 8</div>
     </div>
-
     <div class="feed" id="feed"></div>
     <div class="side-progress" id="sideProgress" aria-hidden="true"></div>
   </div>
   <script>
     const CARDS = [
       {
-        ko: "기분 나빠하지 말고 들어.",
         en: "Don't take this the wrong way, but...",
+        ko: "기분 나빠하지 말고 들어.",
         breakdown: [
           { chunk: "Don't take this...", mean: "<strong>이걸 ~하게 받아들이지 마</strong>. take는 여기서 '받아들이다' 뜻이에요." },
           { chunk: "the wrong way", mean: "<strong>나쁜 쪽으로 / 틀린 뜻으로</strong>. way는 '방식'이라는 뜻이에요." },
@@ -158,8 +191,8 @@
         ]
       },
       {
-        ko: "무례한 사람하고 대화하는 거, 우리도 피하고 싶죠.",
         en: "We'd all rather avoid dealing with rude people.",
+        ko: "무례한 사람하고 대화하는 거, 우리도 피하고 싶죠.",
         breakdown: [
           { chunk: "We'd all rather", mean: "<strong>우리 모두 차라리 ~하고 싶어</strong>. would rather = '차라리 ~하는 게 낫다/좋다'." },
           { chunk: "avoid", mean: "<strong>피하다</strong>." },
@@ -168,8 +201,8 @@
         ]
       },
       {
-        ko: "세상에 무례한 사람이 없었으면 좋겠지만, 실제로는 굉장히 많죠.",
         en: "It would be nice if there were no rude people, but in reality, there are plenty.",
+        ko: "세상에 무례한 사람이 없었으면 좋겠지만, 실제로는 굉장히 많죠.",
         breakdown: [
           { chunk: "It would be nice if...", mean: "<strong>...라면 좋을 텐데</strong>. 바라는 마음을 말할 때 써요." },
           { chunk: "there were no...", mean: "<strong>...가 하나도 없다면</strong>. 지금은 actually 있다는 느낌을 담아요." },
@@ -178,16 +211,16 @@
         ]
       },
       {
-        ko: "아유, 불러주셔서 감사합니다.",
         en: "Thanks so much for having me.",
+        ko: "아유, 불러주셔서 감사합니다.",
         breakdown: [
           { chunk: "Thanks so much", mean: "<strong>정말 고마워요</strong>. so much를 붙이면 감사가 더 커져요." },
           { chunk: "for having me", mean: "<strong>나를 불러줘서 / 나를 초대해 줘서</strong>. have는 여기서 '초대하다, 맞이하다' 뜻이에요." }
         ]
       },
       {
-        ko: "계속 듣고 싶어지는 말하기의 전문가죠.",
         en: "You're the kind of speaker people just want to keep listening to.",
+        ko: "계속 듣고 싶어지는 말하기의 전문가죠.",
         breakdown: [
           { chunk: "You're the kind of...", mean: "<strong>너는 ~한 종류의 사람이야</strong> = 너는 정말 ~한 사람이야." },
           { chunk: "speaker", mean: "<strong>말하는 사람 / 발표자</strong>." },
@@ -196,8 +229,8 @@
         ]
       },
       {
-        ko: "별 내용도 아닌데 이야기가 술술 이어지더라고요.",
         en: "It wasn't anything special, but the conversation just flowed.",
+        ko: "별 내용도 아닌데 이야기가 술술 이어지더라고요.",
         breakdown: [
           { chunk: "It wasn't anything special,", mean: "<strong>그게 뭐 대단한 건 아니었는데</strong>. anything special = 특별한 것." },
           { chunk: "but", mean: "<strong>그런데 / 하지만</strong>." },
@@ -206,8 +239,8 @@
         ]
       },
       {
-        ko: "그렇게도 볼 수 있죠.",
         en: "I can see why you'd think that.",
+        ko: "그렇게도 볼 수 있죠.",
         breakdown: [
           { chunk: "I can see", mean: "<strong>나는 이해할 수 있어 / 알겠어</strong>. 눈으로 본다보다 '이해한다' 느낌." },
           { chunk: "why", mean: "<strong>왜</strong>." },
@@ -215,8 +248,8 @@
         ]
       },
       {
-        ko: "오늘은 말하기의 전문가를 모셨습니다.",
         en: "Today, we're joined by an expert on communication.",
+        ko: "오늘은 말하기의 전문가를 모셨습니다.",
         breakdown: [
           { chunk: "Today,", mean: "<strong>오늘은</strong>." },
           { chunk: "we're joined by", mean: "<strong>~가 우리와 함께했어요 / 함께합니다</strong>. 방송 소개에서 자주 쓰는 표현." },
@@ -234,11 +267,11 @@
     const sideProgress = document.getElementById('sideProgress');
 
     function escapeHtml(s) {
-      return String(s)
-        .replace(/&/g,'&amp;')
-        .replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;')
-        .replace(/"/g,'&quot;');
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function wordCount(s) {
+      return s.trim().split(/\s+/).length;
     }
 
     function build() {
@@ -250,21 +283,28 @@
           </li>
         `).join('');
 
+        const count = wordCount(card.en);
         return `
           <section class="slide">
-            <article class="card">
-              <div class="card-inner">
-                <p class="ko">${escapeHtml(card.ko)}</p>
-                <p class="en speakable" data-speak="${escapeHtml(card.en)}" role="button" tabindex="0" aria-label="영어 문장 듣기">${escapeHtml(card.en)}</p>
-                <p class="speak-hint" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18.5 5.5a8 8 0 0 1 0 13"/></svg>
-                  영어를 누르면 들려줘요
-                </p>
-                <div class="divider"></div>
-                <div class="section-title">영어 쪼개보기</div>
-                <ul class="breakdown">${breakdown}</ul>
-              </div>
-            </article>
+            <div class="deck">
+              <article class="card">
+                <div class="hero">
+                  <div class="hero-inner">
+                    <div class="word-ring"><span class="ring"></span>${count} WORDS</div>
+                    <h1 class="speakable" data-speak="${escapeHtml(card.en)}" role="button" tabindex="0" aria-label="영어 문장 듣기">${escapeHtml(card.en)}</h1>
+                  </div>
+                </div>
+                <div class="body">
+                  <p class="summary">${escapeHtml(card.ko)}</p>
+                  <div class="section-head">영어 쪼개보기</div>
+                  <ul class="breakdown">${breakdown}</ul>
+                  <p class="speak-hint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18.5 5.5a8 8 0 0 1 0 13"/></svg>
+                    영어를 누르면 들려줘요
+                  </p>
+                </div>
+              </article>
+            </div>
           </section>
         `;
       }).join('');
@@ -294,7 +334,6 @@
       else if (lang.startsWith('en-gb')) score += 24;
       else if (lang.startsWith('en')) score += 18;
       else return -999;
-
       if (name.includes('natural')) score += 50;
       if (name.includes('online')) score += 20;
       if (name.includes('google')) score += 35;
