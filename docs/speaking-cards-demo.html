@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Speaking Card Demo · Brief</title>
+  <title>Speaking Card Demo · Pastel Flashcards</title>
   <style>
     :root{
-      --bg:#eef0f3;
-      --surface:#ffffff;
-      --text:#101318;
-      --muted:#6a7180;
-      --accent:#101318;
-      --lime:#d4ff4f;
-      --border:#e3e6eb;
-      --section:#2f49f5;
-      --font-head:"Arial Black","Arial","Pretendard",system-ui,sans-serif;
+      --bg:#fff7ef;
+      --surface:#fffdf9;
+      --text:#34333f;
+      --muted:#8c8a99;
+      --border:#efe3d7;
+      --accent:#ffcf5c;
+      --accent-deep:#e9a92e;
+      --tone:#ffcf5c;
+      --soft:#fff1c9;
+      --font-head:"Trebuchet MS","Arial Rounded MT Bold","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
       --font-body:"Pretendard","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif;
     }
     *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
@@ -36,23 +37,33 @@
     }
     .brand,.counter{
       pointer-events:auto;
-      background:rgba(238,240,243,.82);
+      background:rgba(255,253,249,.88);
       backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+      border:1px solid var(--border);
       border-radius:999px;
+      box-shadow:0 6px 18px rgba(120,90,60,.08);
     }
     .brand{
       display:flex; align-items:center; gap:8px;
-      padding:8px 12px; font-family:var(--font-head); font-size:12px; font-weight:800; letter-spacing:.04em;
+      padding:8px 12px; font-family:var(--font-head); font-size:11px; font-weight:800; letter-spacing:.08em;
+      color:#6d6877;
     }
-    .brand-dot{width:9px; height:9px; border-radius:50%; background:var(--section);}
-    .counter{padding:8px 12px; font-size:12px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums;}
+    .brand-dot{
+      width:10px; height:10px; border-radius:50%;
+      background:linear-gradient(135deg,#ffcf5c,#ffb7b2);
+      box-shadow:0 0 0 3px rgba(255,207,92,.2);
+    }
+    .counter{padding:8px 12px; font-size:12px; font-weight:700; color:#7c7686; font-variant-numeric:tabular-nums;}
 
-    /* card-news horizontal feed */
+    /* pastel flashcard horizontal feed */
     .feed{
       height:100dvh; overflow-x:auto; overflow-y:hidden;
       display:flex; flex-wrap:nowrap;
       scroll-snap-type:x mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch;
       scrollbar-width:none;
+      background:
+        radial-gradient(circle at 12% 8%, #fff0d6 0, transparent 26%),
+        radial-gradient(circle at 88% 92%, #e9e2ff 0, transparent 24%);
     }
     .feed::-webkit-scrollbar{display:none;}
     .slide{
@@ -64,89 +75,113 @@
     }
     .deck{width:min(760px,100%); height:100%; position:relative;}
     .deck::after,.deck::before{
-      content:""; position:absolute; top:8px; bottom:8px; right:-8px; width:40px;
-      background:var(--surface); border:1px solid var(--border); border-radius:24px; z-index:0; opacity:.7;
+      content:""; position:absolute; top:10px; bottom:10px; right:-8px; width:38px;
+      border:2px solid #f3e5d7; border-radius:28px; z-index:0;
     }
-    .deck::before{top:16px; bottom:16px; right:-14px; opacity:.4;}
+    .deck::after{background:#ffe6c9; opacity:.85;}
+    .deck::before{top:18px; bottom:18px; right:-15px; background:#ffd7d7; opacity:.6;}
     .card{
       position:relative; z-index:1;
       height:100%; background:var(--surface);
-      border:1px solid var(--border); border-radius:26px;
-      box-shadow:0 1px 2px rgba(16,19,24,.04), 0 12px 32px rgba(16,19,24,.06);
+      border:2px solid #f3e5d7; border-radius:30px;
+      box-shadow:0 2px 0 rgba(120,90,60,.04), 0 18px 44px rgba(120,90,60,.12);
       overflow-y:auto; -webkit-overflow-scrolling:touch;
       display:flex; flex-direction:column;
     }
 
-    /* image band area */
+    /* pastel sentence band */
     .hero{
-      flex:0 0 clamp(150px, 26dvh, 240px);
-      background:var(--lime);
+      flex:0 0 clamp(160px, 28dvh, 250px);
+      background:var(--soft);
       position:relative; overflow:hidden;
-      border-bottom:1px solid var(--border);
+      border-bottom:2px solid var(--border);
+    }
+    .hero::before{
+      content:""; position:absolute; inset:0;
+      background-image:radial-gradient(rgba(255,255,255,.75) 1.4px, transparent 1.5px);
+      background-size:18px 18px; opacity:.6;
     }
     .hero::after{
-      content:""; position:absolute; width:220px; height:220px; border-radius:50%;
-      right:-80px; top:-90px; border:1px solid rgba(16,19,24,.12);
+      content:"✦"; position:absolute; right:18px; top:56px;
+      font-size:36px; color:rgba(52,51,63,.16);
     }
     .hero-inner{
       position:relative; z-index:1; height:100%;
-      padding:22px 22px 20px;
-      display:flex; flex-direction:column; justify-content:space-between;
+      padding:20px 22px 18px;
+      display:flex; flex-direction:column; justify-content:space-between; gap:14px;
     }
     .word-ring{
-      align-self:flex-start;
+      align-self:flex-start; max-width:100%;
       display:flex; align-items:center; gap:8px;
-      font-size:11px; font-weight:700; color:#101318;
-      background:rgba(255,255,255,.65); padding:6px 10px; border-radius:999px;
-      border:1px solid rgba(16,19,24,.1);
+      font-size:10px; font-weight:800; letter-spacing:.1em; color:#6c6878;
+      background:rgba(255,255,255,.8); padding:7px 11px; border-radius:999px;
+      border:1.5px solid rgba(52,51,63,.1);
+      box-shadow:0 4px 10px rgba(120,90,60,.06);
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     }
     .ring{
-      width:14px; height:14px; border-radius:50%;
-      border:3px solid #101318; border-right-color:transparent; transform:rotate(-25deg);
+      width:13px; height:13px; border-radius:50%; flex:0 0 auto;
+      border:3px solid var(--accent-deep); border-right-color:transparent; transform:rotate(-25deg);
     }
     .hero h1{
-      font-family:var(--font-head); font-size:clamp(27px, 7vw, 38px);
-      line-height:1.16; letter-spacing:-.02em; font-weight:900;
-      margin:0; word-break:keep-all; color:#101318;
-      max-width:96%;
-      text-shadow:0 1px 0 rgba(255,255,255,.35);
+      font-family:var(--font-head); font-size:clamp(24px, 6.6vw, 36px);
+      line-height:1.22; letter-spacing:-.015em; font-weight:800;
+      margin:0; word-break:keep-all; color:#34333f;
+      max-width:100%; cursor:pointer;
       -webkit-font-smoothing:antialiased;
       -moz-osx-font-smoothing:grayscale;
     }
+    .hero h1:active{transform:scale(.995);}
+    .hero h1.playing{
+      color:#b07b12;
+      text-shadow:0 2px 0 rgba(255,255,255,.7);
+    }
 
-    .body{padding:22px 22px 26px; flex:1;}
+    .body{padding:20px 22px 26px; flex:1; background:var(--surface);}
     .summary{
-      font-size:16px; line-height:1.75; color:#30343c; word-break:keep-all;
-      margin:0 0 22px; font-weight:500;
+      position:relative;
+      font-size:15px; line-height:1.8; color:#4a4856; word-break:keep-all;
+      background:#fff8ee; border:1.5px dashed #f0d8bd; border-radius:16px;
+      padding:12px 14px 12px 26px;
+      margin:0 0 18px; font-weight:500;
+    }
+    .summary::before{
+      content:"“"; position:absolute; left:9px; top:-7px;
+      font-family:Georgia,serif; font-size:28px; color:#e9b96f;
     }
 
     /* clickable english chunks */
     .section-head{
-      display:flex; align-items:center; gap:8px;
-      font-size:12px; font-weight:700; color:var(--muted); margin:0 0 14px;
+      display:inline-flex; align-items:center; gap:7px;
+      font-size:11px; font-weight:800; color:#8a8496; margin:0 0 12px;
     }
-    .section-head::before{content:""; width:18px; height:2px; background:var(--section); border-radius:2px;}
-    .breakdown{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px 14px;}
+    .section-head::before{content:"✦"; font-size:12px; color:var(--accent-deep);}
+    .breakdown{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr; gap:8px;}
     .breakdown li{
-      display:grid; grid-template-columns:minmax(120px,max-content) 1fr;
-      gap:10px 14px; align-items:start;
-      padding:11px 0; border-top:1px solid var(--border);
+      display:grid; grid-template-columns:minmax(110px,max-content) 1fr;
+      gap:10px; align-items:center;
+      padding:10px 12px; border-left:4px solid var(--chip,var(--accent));
+      border-radius:16px; background:var(--chip-soft,#fff5e2);
     }
-    .breakdown li:last-child{border-bottom:1px solid var(--border);}
     .chunk{
       appearance:none; text-align:left;
-      font-family:var(--font-head); font-size:16px; font-weight:700; line-height:1.35;
-      color:#101318; background:#f4f6f8; border:1px solid var(--border);
-      padding:8px 11px; border-radius:999px; cursor:pointer;
-      transition:all .15s ease; user-select:none; word-break:break-word;
+      font-family:var(--font-head); font-size:14px; font-weight:800; line-height:1.35;
+      color:#34333f; background:#fff; border:1.5px solid var(--chip,var(--accent));
+      padding:7px 10px; border-radius:999px; cursor:pointer;
+      transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+      user-select:none; word-break:break-word;
+      box-shadow:0 2px 0 rgba(120,90,60,.04);
     }
-    .chunk:hover{background:#eef0f3;}
     .chunk:active{transform:scale(.97);}
-    .chunk.playing{background:var(--lime); border-color:#b9e23c; box-shadow:0 0 0 3px rgba(212,255,79,.28);}
-    .chunk-mean{font-size:14px; line-height:1.8; color:#4c525d; word-break:keep-all; padding-top:2px;}
-    .chunk-mean strong{color:#101318; font-weight:700;}
+    .chunk.playing{
+      background:var(--chip,var(--accent));
+      box-shadow:0 0 0 4px rgba(255,207,92,.28);
+      transform:scale(.98);
+    }
+    .chunk-mean{font-size:13px; line-height:1.6; color:#5d5a69; word-break:keep-all;}
+    .chunk-mean strong{color:#34333f; font-weight:800;}
     .speak-hint{
-      margin:18px 0 0; font-size:12px; color:#8a909b;
+      margin:14px 0 0; font-size:11px; color:#a09aa7;
       display:flex; align-items:center; gap:6px;
     }
     .speak-hint svg{width:14px; height:14px; flex:0 0 auto;}
@@ -155,46 +190,50 @@
       position:fixed; right:9px; top:50%; transform:translateY(-50%); z-index:30;
       display:flex; flex-direction:column; gap:6px; align-items:center; pointer-events:none;
     }
-    .side-dot{width:4px; height:4px; border-radius:999px; background:#ccd1d8; transition:all .2s ease;}
-    .side-dot.active{height:18px; background:#101318;}
-
+    .side-dot{width:4px; height:4px; border-radius:999px; background:#eadfd4; transition:all .2s ease;}
+    .side-dot.active{height:18px; background:var(--accent-deep);}
 
     /* table of contents */
     .toc-slide .card{overflow:hidden;}
-    .toc-inner{height:100%; width:100%; display:flex; flex-direction:column; gap:14px;}
+    .toc-inner{height:100%; width:100%; display:flex; flex-direction:column; gap:12px;}
     .toc-cover{
       flex:0 0 auto;
       position:relative; overflow:hidden;
-      background:var(--lime);
-      border:1px solid var(--border);
-      border-radius:18px;
+      background:linear-gradient(135deg,#fff0c9 0%,#ffd9d2 55%,#dcd2ff 100%);
+      border:2px solid #f3e5d7;
+      border-radius:22px;
       padding:18px 18px 16px;
     }
+    .toc-cover::before{
+      content:""; position:absolute; inset:0;
+      background-image:radial-gradient(rgba(255,255,255,.7) 1.3px, transparent 1.4px);
+      background-size:16px 16px; opacity:.55;
+    }
     .toc-cover::after{
-      content:""; position:absolute; width:180px; height:180px; border-radius:50%;
-      right:-70px; top:-90px; border:1px solid rgba(16,19,24,.12);
+      content:"✦"; position:absolute; right:18px; top:46px;
+      font-size:38px; color:rgba(52,51,63,.16);
     }
     .toc-meta{
       position:relative; z-index:1;
       display:flex; justify-content:space-between; align-items:center; gap:10px;
       font-family:var(--font-head); font-size:10px; font-weight:800; letter-spacing:.12em;
-      color:#101318; margin-bottom:12px;
+      color:#6c6878; margin-bottom:12px;
     }
     .toc-title{
       position:relative; z-index:1;
-      font-family:var(--font-head); font-size:clamp(28px, 8vw, 44px);
-      line-height:1.02; letter-spacing:-.04em; font-weight:900;
-      margin:0 0 8px; color:#101318; max-width:82%;
+      font-family:var(--font-head); font-size:clamp(28px, 8vw, 42px);
+      line-height:1.08; letter-spacing:-.025em; font-weight:800;
+      margin:0 0 8px; color:#34333f; max-width:90%;
     }
     .toc-sub{
       position:relative; z-index:1;
-      font-size:13px; font-weight:600; color:#3f452c; margin:0;
+      font-size:12.5px; font-weight:600; color:#6d6877; margin:0;
       word-break:keep-all;
     }
     .toc-body{flex:1; min-height:0; display:flex; flex-direction:column;}
     .toc-list-head{
       display:flex; align-items:center; justify-content:space-between; gap:8px;
-      font-size:10px; font-weight:800; letter-spacing:.14em; color:var(--muted);
+      font-size:10px; font-weight:800; letter-spacing:.12em; color:#a09aa7;
       padding:0 2px 8px;
     }
     .toc-grid{
@@ -202,49 +241,57 @@
       overflow-y:auto; -webkit-overflow-scrolling:touch; padding-right:2px;
     }
     .toc-item{
-      appearance:none; min-width:0; min-height:50px;
-      background:#f7f8fa; border:1px solid var(--border); border-radius:14px;
-      display:grid; grid-template-columns:20px 8px minmax(0,1fr) auto;
-      align-items:center; gap:7px;
-      padding:9px 9px; cursor:pointer; text-align:left;
+      appearance:none; min-width:0; min-height:54px;
+      background:var(--tile,#fff7e6); border:1.5px solid var(--tile-border,#f0dcbf);
+      border-radius:16px;
+      display:grid; grid-template-columns:26px minmax(0,1fr) auto;
+      align-items:center; gap:8px;
+      padding:8px 9px; cursor:pointer; text-align:left;
       font:inherit; color:inherit;
-      transition:transform .12s ease, background .12s ease;
+      transition:transform .12s ease, box-shadow .12s ease;
     }
-    .toc-item:active{transform:scale(.98); background:#f0f2f5;}
-    .toc-index{font-family:var(--font-head); font-size:10px; font-weight:800; color:#a0a4ad;}
-    .toc-dot{width:8px; height:8px; border-radius:50%; flex:0 0 auto;}
+    .toc-item:active{transform:scale(.98); box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);}
+    .toc-index{
+      width:24px; height:24px; border-radius:50%;
+      display:grid; place-items:center;
+      background:#fff; border:1.5px solid var(--tile-border,#f0dcbf);
+      font-family:var(--font-head); font-size:10px; font-weight:800; color:#7c7686;
+    }
     .toc-name{
-      font-size:13px; font-weight:700; color:#22252b;
+      font-size:12.5px; font-weight:800; color:#3f3d4a;
       white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     }
-    .toc-count{font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums;}
+    .toc-count{
+      background:#fff; border-radius:999px; padding:3px 7px;
+      font-size:10px; font-weight:800; color:#7c7686; font-variant-numeric:tabular-nums;
+    }
     .toc-foot{
-      margin:0; padding-top:2px; font-size:10px; color:#9498a1; letter-spacing:.02em;
+      margin:0; padding-top:2px; font-size:10px; color:#aaa3ad; letter-spacing:.02em;
     }
 
     @media (max-width:640px){
       .slide{padding:calc(env(safe-area-inset-top) + 50px) 10px calc(env(safe-area-inset-bottom) + 10px);}
-      .card{border-radius:22px;}
-      .deck::after,.deck::before{border-radius:20px;}
-      .hero{flex-basis:clamp(140px, 25dvh, 210px);}
-      .hero-inner{padding:18px 18px 16px;}
-      .hero h1{font-size:clamp(26px, 7vw, 34px); max-width:96%;}
-      .body{padding:18px 18px 24px;}
-      .summary{font-size:15px; line-height:1.75;}
-      .breakdown li{grid-template-columns:1fr; gap:6px; padding:10px 0;}
-      .chunk{font-size:15px; width:max-content; max-width:100%;}
-      .chunk-mean{font-size:13.5px; padding-top:0;}
+      .card{border-radius:24px;}
+      .deck::after,.deck::before{border-radius:22px;}
+      .hero{flex-basis:clamp(145px, 25dvh, 205px);}
+      .hero-inner{padding:16px 16px 14px;}
+      .hero h1{font-size:clamp(22px, 6.2vw, 30px); max-width:100%;}
+      .word-ring{font-size:9px; padding:6px 9px;}
+      .body{padding:16px 16px 22px;}
+      .summary{font-size:14px; padding:10px 12px 10px 24px;}
+      .breakdown li{grid-template-columns:1fr; gap:6px; padding:9px 10px; border-radius:14px;}
+      .chunk{font-size:13px; width:max-content; max-width:100%;}
+      .chunk-mean{font-size:12.5px;}
       .side-progress{right:5px;}
-      .deck::after,.deck::before{border-radius:20px;}
-      .toc-inner{gap:10px;}
-      .toc-cover{padding:15px 15px 14px; border-radius:15px;}
-      .toc-title{font-size:clamp(25px, 7.5vw, 34px); max-width:88%;}
-      .toc-sub{font-size:12px;}
+      .toc-inner{gap:9px;}
+      .toc-cover{padding:14px; border-radius:18px;}
+      .toc-title{font-size:clamp(24px, 7vw, 32px); max-width:92%;}
+      .toc-sub{font-size:11.5px;}
       .toc-grid{gap:6px;}
-      .toc-item{min-height:46px; grid-template-columns:18px 7px minmax(0,1fr) auto; gap:6px; padding:8px 7px; border-radius:12px;}
-      .toc-name{font-size:12px;}
-      .toc-count{font-size:9px;}
-      .toc-index{font-size:9px;}
+      .toc-item{min-height:44px; grid-template-columns:22px minmax(0,1fr) auto; gap:6px; padding:7px 7px; border-radius:13px;}
+      .toc-index{width:21px; height:21px; font-size:9px;}
+      .toc-name{font-size:11.5px;}
+      .toc-count{font-size:9px; padding:2px 6px;}
       .toc-foot{font-size:9px;}
     }
   </style>
@@ -252,8 +299,8 @@
 <body>
   <div class="app">
     <div class="topbar">
-      <div class="brand"><span class="brand-dot"></span>BRIEF CARDS</div>
-      <div class="counter" id="counter">1 / 8</div>
+      <div class="brand"><span class="brand-dot"></span>PASTEL FLASHCARDS</div>
+      <div class="counter" id="counter">0 / 90</div>
     </div>
     <div class="feed" id="feed"></div>
     <div class="side-progress" id="sideProgress" aria-hidden="true"></div>
@@ -277,12 +324,12 @@
       { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 592, ko: "자, 호감을 얻는 말하기 방법.", en: "Now, how to speak in a way that makes people like you.", breakdown: [{ chunk: "Now", mean: "자, 이제." }, { chunk: "gain", mean: "얻다, 얻어내다." }, { chunk: "like you", mean: "너를 좋아하다." }, { chunk: "in a way that", mean: "~하는 방식으로." }] },
       { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 608, ko: "얘랑 일할까? 나를 안 뽑아서.", en: "Would I want to work with this person? That's why I didn't hire them.", breakdown: [{ chunk: "work with", mean: "함께 일하다." }, { chunk: "hire", mean: "채용하다." }, { chunk: "That's why", mean: "그래서." }, { chunk: "Would I", mean: "내가 ~할까요." }] },
       { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 672, ko: "1은 능력, 3은 능력과 인간관계, 6은 인간관계가 더 중요해요.", en: "In a 1-to-3-to-6 ratio, ability comes first, then ability and relationships, and at six, relationships matter more.", breakdown: [{ chunk: "ratio", mean: "비율." }, { chunk: "ability", mean: "능력." }, { chunk: "relationships", mean: "인간관계." }, { chunk: "matter more", mean: "더 중요하다." }] },
-      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 696, ko: "손님이 편안하게 먹을 수 있는 식당.", en: "A restaurant where customers can eat comfortably.", breakdown: [{ chunk: "work together", mean: "함께 일하다." }, { chunk: "It'd be great", mean: "정말 좋을 것 같아요." }, { chunk: "if we could", mean: "우리가 ~할 수 있다면." }, { chunk: "too", mean: "너무, 매우." }] },
-      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 712, ko: "나는 안 될 때가 많아요. 해 봤는데 안 됐으니까.", en: "I often say 'I can't.' Because I've tried and it didn't work.", breakdown: [{ chunk: "part", mean: "부분." }, { chunk: "quite", mean: "꽤, 상당히." }, { chunk: "important", mean: "중요한." }, { chunk: "Wouldn't", mean: "~하지 않을까요?" }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 696, ko: "손님이 편안하게 먹을 수 있는 식당.", en: "A restaurant where customers can eat comfortably.", breakdown: [{ chunk: "customers", mean: "손님들, 고객들." }, { chunk: "comfortably", mean: "편안하게." }, { chunk: "eat", mean: "먹다." }, { chunk: "where", mean: "~하는 곳." }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 712, ko: "나는 안 될 때가 많아요. 해 봤는데 안 됐으니까.", en: "I often say 'I can't.' Because I've tried and it didn't work.", breakdown: [{ chunk: "often", mean: "자주." }, { chunk: "tried", mean: "시도해 봤다." }, { chunk: "didn't work", mean: "되지 않았다, 안 통했다." }, { chunk: "Because", mean: "왜냐하면." }] },
       { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 736, ko: "일은 같이 할 수 있으면 너무 좋죠.", en: "It'd be great if we could work together.", breakdown: [{ chunk: "work together", mean: "함께 일하다." }, { chunk: "It'd be great", mean: "정말 좋을 것 같아요." }, { chunk: "if we could", mean: "우리가 ~할 수 있다면." }, { chunk: "too", mean: "너무, 매우." }] },
       { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 784, ko: "그 부분이 정말 만만치 않게 중요하지 않을까요?", en: "Wouldn't that part be quite important?", breakdown: [{ chunk: "part", mean: "부분." }, { chunk: "quite", mean: "꽤, 상당히." }, { chunk: "important", mean: "중요한." }, { chunk: "Wouldn't", mean: "~하지 않을까요?" }] },
       { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 800, ko: "친구 만났는데 누가 얘기하는 걸 굳이 끊을 필요가 있습니까?", en: "When you meet a friend, do you really need to cut in while they're talking?", breakdown: [{ chunk: "cut in", mean: "말을 끊다, 끼어들다." }, { chunk: "while", mean: "~하는 동안." }, { chunk: "really need to", mean: "정말 ~해야 하나요." }, { chunk: "friend", mean: "친구." }] },
-      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 896, ko: "이런 식으로 상담을 할 수 있습니다. 잘 이해할 수 있게끔.", en: "You can give advice this way, so the person understands clearly.", breakdown: [{ chunk: "emphasize", mean: "강조하다." }, { chunk: "Second", mean: "두 번째." }, { chunk: "speak slowly", mean: "천천히 말하다." }, { chunk: "point", mean: "포인트, 요점." }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 896, ko: "이런 식으로 상담을 할 수 있습니다. 잘 이해할 수 있게끔.", en: "You can give advice this way, so the person understands clearly.", breakdown: [{ chunk: "give advice", mean: "조언하다." }, { chunk: "this way", mean: "이런 식으로." }, { chunk: "so that", mean: "~하도록." }, { chunk: "understand clearly", mean: "명확하게 이해하다." }] },
       { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 912, ko: "거기서 시행착오를 겪고 아, 이게 무례한 영역이구나 해요.", en: "Through trial and error, you realize, 'Ah, this is the rude zone.'", breakdown: [{ chunk: "trial and error", mean: "시행착오." }, { chunk: "go through", mean: "겪다." }, { chunk: "realize", mean: "깨닫다." }, { chunk: "rude zone", mean: "무례한 영역." }] },
       { chapter: "천천히 말하기", color: "#0f9f9a", line: 960, ko: "말 잘하는 사람은 유머러스하게 자기 혼자 이끌어 가는 사람이라고 떠올리는데.", en: "We tend to think a good speaker is someone humorous who leads the conversation alone.", breakdown: [{ chunk: "tend to", mean: "~하는 경향이 있다." }, { chunk: "humorous", mean: "유머러스한." }, { chunk: "lead", mean: "이끌다." }, { chunk: "conversation", mean: "대화." }] },
       { chapter: "천천히 말하기", color: "#0f9f9a", line: 976, ko: "어떤 말을 강조해 볼까요? 두 번째는 천천히 말하기.", en: "Which point should I emphasize? Second, speak slowly.", breakdown: [{ chunk: "emphasize", mean: "강조하다." }, { chunk: "Second", mean: "두 번째." }, { chunk: "speak slowly", mean: "천천히 말하다." }, { chunk: "point", mean: "포인트, 요점." }] },
@@ -290,34 +337,34 @@
       { chapter: "천천히 말하기", color: "#0f9f9a", line: 1032, ko: "그 말이 듣는 사람한테 전혀 매력적이지 않아요.", en: "That kind of speech is not attractive at all to listeners.", breakdown: [{ chunk: "not at all", mean: "전혀 ~가 아니다." }, { chunk: "attractive", mean: "매력적인." }, { chunk: "listeners", mean: "듣는 사람들." }, { chunk: "speech", mean: "말, 연설." }] },
       { chapter: "천천히 말하기", color: "#0f9f9a", line: 1104, ko: "말이 빨라서 매력적인 케이스는 거의 없습니다.", en: "There are almost no cases where speaking fast makes someone attractive.", breakdown: [{ chunk: "almost no", mean: "거의 ~가 없다." }, { chunk: "case", mean: "경우." }, { chunk: "speak fast", mean: "빠르게 말하다." }, { chunk: "attractive", mean: "매력적인." }] },
       { chapter: "천천히 말하기", color: "#0f9f9a", line: 1144, ko: "극단적으로 느린 게 극단적으로 빠른 것보다 훨씬 낫습니다.", en: "Extremely slow is much better than extremely fast.", breakdown: [{ chunk: "extremely", mean: "극단적으로, 매우." }, { chunk: "much better", mean: "훨씬 낫다." }, { chunk: "than", mean: "~보다." }, { chunk: "fast", mean: "빠른." }] },
-      { chapter: "천천히 말하기", color: "#0f9f9a", line: 1160, ko: "최소한 저보다는 느려야 돼요.", en: "At least, they should speak more slowly than me.", breakdown: [{ chunk: "at least", mean: "최소한." }, { chunk: "more slowly", mean: "" }, { chunk: "더 느리게.", mean: "" }, { chunk: "than me", mean: "나보다." }, { chunk: "should", mean: "~해야 하다." }] },
+      { chapter: "천천히 말하기", color: "#0f9f9a", line: 1160, ko: "최소한 저보다는 느려야 돼요.", en: "At least, they should speak more slowly than me.", breakdown: [{ chunk: "at least", mean: "최소한." }, { chunk: "more slowly", mean: "더 느리게." }, { chunk: "than me", mean: "나보다." }, { chunk: "should", mean: "~해야 하다." }] },
       { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1168, ko: "손가락을 듣는 사람들을 향해 가리키는 건 제일 위험합니다.", en: "Pointing your finger at listeners is the most dangerous thing.", breakdown: [{ chunk: "point at", mean: "가리키다." }, { chunk: "finger", mean: "손가락." }, { chunk: "listener", mean: "듣는 사람." }, { chunk: "dangerous", mean: "위험한." }] },
       { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1184, ko: "팔짱 끼고 있는 것도 안 좋아요. 거의 무조건 안 하죠.", en: "Crossing your arms is also bad. I almost always avoid it.", breakdown: [{ chunk: "cross your arms", mean: "팔짱 끼다." }, { chunk: "also", mean: "또한." }, { chunk: "almost always", mean: "거의 항상." }, { chunk: "avoid", mean: "피하다." }] },
-      { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1256, ko: "손 동작이 너무 큰 사람한테 이걸 가르쳐 줍니다.", en: "I teach this to people whose hand gestures are too big.", breakdown: [{ chunk: "hand gestures", mean: "손 동작." }, { chunk: "too big", mean: "" }, { chunk: "너무 크다.", mean: "" }, { chunk: "teach", mean: "가르치다." }, { chunk: "whose", mean: "~의." }] },
+      { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1256, ko: "손 동작이 너무 큰 사람한테 이걸 가르쳐 줍니다.", en: "I teach this to people whose hand gestures are too big.", breakdown: [{ chunk: "hand gestures", mean: "손 동작." }, { chunk: "too big", mean: "너무 크다." }, { chunk: "teach", mean: "가르치다." }, { chunk: "whose", mean: "~의." }] },
       { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1272, ko: "긴장되면 나오는 대표적인 동작들이에요. 의식적으로 줄여야 해요.", en: "These are typical movements that come out when you're nervous. You should consciously reduce them.", breakdown: [{ chunk: "nervous", mean: "긴장한." }, { chunk: "typical", mean: "대표적인." }, { chunk: "consciously", mean: "의식적으로." }, { chunk: "reduce", mean: "줄이다." }] },
       { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1288, ko: "표정은 다채로운 게 유리하고요. 약간의 미소가 자신감 있는 표정이에요.", en: "It's better to have a variety of expressions. A slight smile looks confident.", breakdown: [{ chunk: "variety", mean: "다양함." }, { chunk: "expression", mean: "표정." }, { chunk: "slight", mean: "약간의." }, { chunk: "confident", mean: "자신감 있는." }] },
-      { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1320, ko: "내추럴 톤이라면 굳이 나무랄 필요는 없습니다.", en: "If it's your natural tone, you don't have to criticize it.", breakdown: [{ chunk: "natural tone", mean: "자연스러운 톤." }, { chunk: "have to", mean: "" }, { chunk: "~해야 하다.", mean: "" }, { chunk: "criticize", mean: "나무라다, 비판하다." }, { chunk: "If", mean: "만약 ~라면." }] },
-      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1360, ko: "다정하신 아버지와 엄하신 어머니 밑에서 자랐고요.", en: "I grew up with a kind father and a strict mother.", breakdown: [{ chunk: "engineering school", mean: "공대." }, { chunk: "poorly", mean: "잘 못." }, { chunk: "worry", mean: "고민하다, 걱정하다." }, { chunk: "In the past", mean: "과거에." }] },
-      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1376, ko: "내가 그림을 얼마나 잘 그렸다는 걸 증명하는 에피소드가 되잖아요.", en: "That becomes a story proving how well you could draw.", breakdown: [{ chunk: "prove", mean: "증명하다." }, { chunk: "how well", mean: "" }, { chunk: "얼마나 잘.", mean: "" }, { chunk: "episode", mean: "에피소드, 이야기." }, { chunk: "become", mean: "되다." }] },
-      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1416, ko: "저를 뽑은 분은 제 스타일을 선호한 분이었던 것 뿐이죠.", en: "The person who hired me simply preferred my style.", breakdown: [{ chunk: "hire", mean: "채용하다." }, { chunk: "simply", mean: "" }, { chunk: "단지, 그저.", mean: "" }, { chunk: "prefer", mean: "선호하다." }, { chunk: "style", mean: "스타일." }] },
+      { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1320, ko: "내추럴 톤이라면 굳이 나무랄 필요는 없습니다.", en: "If it's your natural tone, you don't have to criticize it.", breakdown: [{ chunk: "natural tone", mean: "자연스러운 톤." }, { chunk: "have to", mean: "~해야 하다." }, { chunk: "criticize", mean: "나무라다, 비판하다." }, { chunk: "If", mean: "만약 ~라면." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1360, ko: "다정하신 아버지와 엄하신 어머니 밑에서 자랐고요.", en: "I grew up with a kind father and a strict mother.", breakdown: [{ chunk: "grow up", mean: "자라다." }, { chunk: "kind", mean: "다정한." }, { chunk: "strict", mean: "엄한." }, { chunk: "with", mean: "~와 함께." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1376, ko: "내가 그림을 얼마나 잘 그렸다는 걸 증명하는 에피소드가 되잖아요.", en: "That becomes a story proving how well you could draw.", breakdown: [{ chunk: "prove", mean: "증명하다." }, { chunk: "how well", mean: "얼마나 잘." }, { chunk: "episode", mean: "에피소드, 이야기." }, { chunk: "become", mean: "되다." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1416, ko: "저를 뽑은 분은 제 스타일을 선호한 분이었던 것 뿐이죠.", en: "The person who hired me simply preferred my style.", breakdown: [{ chunk: "hire", mean: "채용하다." }, { chunk: "simply", mean: "단지, 그저." }, { chunk: "prefer", mean: "선호하다." }, { chunk: "style", mean: "스타일." }] },
       { chapter: "면접 · 자기소개", color: "#f08c00", line: 1432, ko: "제일 중요한 건 사전 준비예요.", en: "The most important thing is preparation beforehand.", breakdown: [{ chunk: "the most important", mean: "가장 중요한." }, { chunk: "preparation", mean: "준비." }, { chunk: "beforehand", mean: "미리, 사전에." }, { chunk: "thing", mean: "것." }] },
       { chapter: "면접 · 자기소개", color: "#f08c00", line: 1448, ko: "오늘 침착맨 프로그램에 출연하기로 결심한 세 가지 이유가 있습니다.", en: "There are three reasons I decided to appear on Chimchakman's show today.", breakdown: [{ chunk: "three reasons", mean: "세 가지 이유." }, { chunk: "decide to", mean: "~하기로 결심하다." }, { chunk: "appear on", mean: "~에 출연하다." }, { chunk: "show", mean: "프로그램, 쇼." }] },
-      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1456, ko: "논리적일 것 같고, 다음 초록불 이제 하는 네 초.", en: "I seem logical, and then the green light comes on for four seconds.", breakdown: [{ chunk: "expression", mean: "표현." }, { chunk: "short tongue sound", mean: "혀 짧은 소리." }, { chunk: "don't like", mean: "싫어하다." }, { chunk: "I", mean: "나는." }] },
-      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1536, ko: "과거에 저는 공대에 진학했습니다만 공부를 너무 못해서 고민을 했었어요.", en: "In the past, I went to an engineering school, but I studied so poorly that I worried a lot.", breakdown: [{ chunk: "tongue position", mean: "혀 위치." }, { chunk: "wrong", mean: "잘못된." }, { chunk: "realize", mean: "깨닫다." }, { chunk: "on your own", mean: "스스로." }] },
-      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1560, ko: "상대방이 내 말이 얘한테 그렇게 자극적이었나? 라고 말하면.", en: "If the other person says, 'Was my comment that offensive to you?'", breakdown: [{ chunk: "comment", mean: "말,_comment." }, { chunk: "offensive", mean: "불쾌한, 공격적인." }, { chunk: "that", mean: "" }, { chunk: "그렇게.", mean: "" }, { chunk: "to you", mean: "너에게." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1456, ko: "논리적일 것 같고, 다음 초록불 이제 하는 네 초.", en: "I seem logical, and then the green light comes on for four seconds.", breakdown: [{ chunk: "seem", mean: "~처럼 보이다." }, { chunk: "logical", mean: "논리적인." }, { chunk: "green light", mean: "초록불." }, { chunk: "seconds", mean: "초." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1536, ko: "과거에 저는 공대에 진학했습니다만 공부를 너무 못해서 고민을 했었어요.", en: "In the past, I went to an engineering school, but I studied so poorly that I worried a lot.", breakdown: [{ chunk: "In the past", mean: "과거에." }, { chunk: "engineering school", mean: "공대." }, { chunk: "poorly", mean: "잘 못." }, { chunk: "worry", mean: "고민하다, 걱정하다." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1560, ko: "상대방이 내 말이 얘한테 그렇게 자극적이었나? 라고 말하면.", en: "If the other person says, 'Was my comment that offensive to you?'", breakdown: [{ chunk: "comment", mean: "말,_comment." }, { chunk: "offensive", mean: "불쾌한, 공격적인." }, { chunk: "that", mean: "그렇게." }, { chunk: "to you", mean: "너에게." }] },
       { chapter: "발음 · 발성", color: "#7a5cff", line: 1608, ko: "대조가 인간한테 엄청 충격적으로 와닿아요.", en: "Contrast hits people with a huge impact.", breakdown: [{ chunk: "contrast", mean: "대조." }, { chunk: "impact", mean: "충격, 영향." }, { chunk: "hit", mean: "와닿다, 부딪히다." }, { chunk: "huge", mean: "엄청난." }] },
       { chapter: "발음 · 발성", color: "#7a5cff", line: 1648, ko: "정확한 발음을 100점이라면 일반 사람들의 모음 음가는 50점 정도예요.", en: "If accurate pronunciation is 100 points, most people's vowel sounds are around 50.", breakdown: [{ chunk: "accurate", mean: "정확한." }, { chunk: "pronunciation", mean: "발음." }, { chunk: "vowel", mean: "모음." }, { chunk: "around", mean: "정도, 대략." }] },
-      { chapter: "발음 · 발성", color: "#7a5cff", line: 1688, ko: "아나운서 준비생 기준과 실제 아나운서들 사이의 기준이 달라요.", en: "The standard among announcer trainees differs from that among real announcers.", breakdown: [{ chunk: "shoot out", mean: "쏘아 내다." }, { chunk: "harshly", mean: "거칠게." }, { chunk: "sound", mean: "소리." }, { chunk: "You're", mean: "너는 ~하고 있어." }] },
+      { chapter: "발음 · 발성", color: "#7a5cff", line: 1688, ko: "아나운서 준비생 기준과 실제 아나운서들 사이의 기준이 달라요.", en: "The standard among announcer trainees differs from that among real announcers.", breakdown: [{ chunk: "standard", mean: "기준." }, { chunk: "trainee", mean: "준비생, 훈련생." }, { chunk: "differ", mean: "다르다." }, { chunk: "real", mean: "실제의." }] },
       { chapter: "발음 · 발성", color: "#7a5cff", line: 1712, ko: "연습하고 나면 한 10분 동안 좋은 발음이 남아 있어요.", en: "After practicing, the good pronunciation stays with you for about ten minutes.", breakdown: [{ chunk: "practice", mean: "연습." }, { chunk: "stay", mean: "남아 있다." }, { chunk: "about", mean: "대략." }, { chunk: "ten minutes", mean: "10분." }] },
       { chapter: "발음 · 발성", color: "#7a5cff", line: 1784, ko: "저는 혀 짧은 소리라는 말을 싫어합니다.", en: "I don't like the expression 'short tongue sound.'", breakdown: [{ chunk: "expression", mean: "표현." }, { chunk: "short tongue sound", mean: "혀 짧은 소리." }, { chunk: "don't like", mean: "싫어하다." }, { chunk: "I", mean: "나는." }] },
       { chapter: "발음 · 발성", color: "#7a5cff", line: 1832, ko: "혀의 위치가 잘못됐다는 걸 비로소 스스로 깨달을 수 있어요.", en: "Only then can you realize on your own that your tongue position is wrong.", breakdown: [{ chunk: "tongue position", mean: "혀 위치." }, { chunk: "wrong", mean: "잘못된." }, { chunk: "realize", mean: "깨닫다." }, { chunk: "on your own", mean: "스스로." }] },
       { chapter: "발음 · 발성", color: "#7a5cff", line: 1856, ko: "소리는 소리를 내는 곳이 있고 울림통이 있어요.", en: "A sound has a place where it's made and a resonating space.", breakdown: [{ chunk: "sound", mean: "소리." }, { chunk: "resonating space", mean: "울림통." }, { chunk: "place", mean: "장소." }, { chunk: "made", mean: "만들어진." }] },
       { chapter: "발음 · 발성", color: "#7a5cff", line: 1936, ko: "매일 말하면서 살기 때문에 하루 10분만 해도 한두 달이면 많이 고쳐져요.", en: "Since we talk every day, just ten minutes a day can improve it a lot in a month or two.", breakdown: [{ chunk: "every day", mean: "매일." }, { chunk: "ten minutes a day", mean: "하루 10분." }, { chunk: "improve", mean: "개선되다, 나아지다." }, { chunk: "a month or two", mean: "한두 달." }] },
-      { chapter: "발음 · 발성", color: "#7a5cff", line: 1960, ko: "소리를 팍팍 쏘고 있잖아요.", en: "You're shooting out the sound harshly.", breakdown: [{ chunk: "interview room", mean: "면접실." }, { chunk: "right before", mean: "바로 직전." }, { chunk: "arrive", mean: "도착하다." }, { chunk: "I'd like you to", mean: "당신이 ~했으면 좋겠어요." }] },
+      { chapter: "발음 · 발성", color: "#7a5cff", line: 1960, ko: "소리를 팍팍 쏘고 있잖아요.", en: "You're shooting out the sound harshly.", breakdown: [{ chunk: "shoot out", mean: "쏘아 내다." }, { chunk: "harshly", mean: "거칠게." }, { chunk: "sound", mean: "소리." }, { chunk: "You're", mean: "너는 ~하고 있어." }] },
       { chapter: "면접 당일 · 긴장", color: "#ef5a3c", line: 1984, ko: "긴장하지 말아야 된다라고 얘기하잖아요.", en: "They say you shouldn't be nervous.", breakdown: [{ chunk: "shouldn't", mean: "~하면 안 된다." }, { chunk: "nervous", mean: "긴장한." }, { chunk: "They say", mean: "사람들이 말하길." }, { chunk: "be", mean: "이다." }] },
       { chapter: "면접 당일 · 긴장", color: "#ef5a3c", line: 2000, ko: "가슴을 펴고 거만한 자세, 자신감 있는 자세예요.", en: "Open your chest and take a proud posture—a confident posture.", breakdown: [{ chunk: "open your chest", mean: "가슴을 펴다." }, { chunk: "posture", mean: "자세." }, { chunk: "proud", mean: "거만한, 당당한." }, { chunk: "confident", mean: "자신감 있는." }] },
       { chapter: "면접 당일 · 긴장", color: "#ef5a3c", line: 2048, ko: "면접장 도착해서 면접실 들어가기 직전이라도 꼭 해보셨으면 좋겠어요.", en: "Even right before entering the interview room after arriving, I'd like you to do it.", breakdown: [{ chunk: "interview room", mean: "면접실." }, { chunk: "right before", mean: "바로 직전." }, { chunk: "arrive", mean: "도착하다." }, { chunk: "I'd like you to", mean: "당신이 ~했으면 좋겠어요." }] },
-      { chapter: "면접 당일 · 긴장", color: "#ef5a3c", line: 2064, ko: "거만하진 않지만 자신감 있는 자세여야 돼요.", en: "It shouldn't be arrogant, but it should be confident.", breakdown: [{ chunk: "Since", mean: "~니까." }, { chunk: "seem", mean: "~처럼 보이다." }, { chunk: "fine", mean: "괜찮은." }, { chunk: "didn't know", mean: "몰랐어요." }] },
+      { chapter: "면접 당일 · 긴장", color: "#ef5a3c", line: 2064, ko: "거만하진 않지만 자신감 있는 자세여야 돼요.", en: "It shouldn't be arrogant, but it should be confident.", breakdown: [{ chunk: "arrogant", mean: "거만한." }, { chunk: "but", mean: "하지만." }, { chunk: "confident", mean: "자신감 있는." }, { chunk: "should", mean: "~해야 하다." }] },
       { chapter: "면접 당일 · 긴장", color: "#ef5a3c", line: 2128, ko: "단점이 있구나라고 확인하는 순간 서서히 없어져요.", en: "The moment you confirm, 'Ah, I have that weakness,' it slowly goes away.", breakdown: [{ chunk: "weakness", mean: "단점." }, { chunk: "confirm", mean: "확인하다." }, { chunk: "the moment", mean: "~하는 순간." }, { chunk: "slowly", mean: "서서히." }] },
       { chapter: "설득 · 라포", color: "#12a36b", line: 2176, ko: "논리 정연하게 정확한 말을 하면 상대를 설득할 수 있다고 생각합니다.", en: "Many people think that speaking logically and accurately will persuade others.", breakdown: [{ chunk: "logical", mean: "논리적인." }, { chunk: "accurate", mean: "정확한." }, { chunk: "persuade", mean: "설득하다." }, { chunk: "others", mean: "다른 사람들." }] },
       { chapter: "설득 · 라포", color: "#12a36b", line: 2192, ko: "내가 그 메신저랑 친하면 그 말을 받아들입니다.", en: "If you're close to the messenger, people accept what they say.", breakdown: [{ chunk: "messenger", mean: "전달자, 메신저." }, { chunk: "be close to", mean: "~와 친하다." }, { chunk: "accept", mean: "받아들이다." }, { chunk: "what they say", mean: "그 사람이 하는 말." }] },
@@ -326,24 +373,24 @@
       { chapter: "설득 · 라포", color: "#12a36b", line: 2296, ko: "라포가 형성돼 있지 않으면 고민을 술술 얘기하는 사람은 없어요.", en: "If there's no rapport, no one will open up easily about their worries.", breakdown: [{ chunk: "rapport", mean: "라포, 친밀감." }, { chunk: "form", mean: "형성되다." }, { chunk: "open up", mean: "마음을 열다, 털어놓다." }, { chunk: "worries", mean: "고민." }] },
       { chapter: "설득 · 라포", color: "#12a36b", line: 2360, ko: "마지막으로 쓰는 게 규칙이에요.", en: "The last thing you use is rules.", breakdown: [{ chunk: "last", mean: "마지막." }, { chunk: "rule", mean: "규칙." }, { chunk: "use", mean: "사용하다." }, { chunk: "thing", mean: "것." }] },
       { chapter: "설득 · 라포", color: "#12a36b", line: 2392, ko: "우리 회사의 출근 시간은 9시예요. 근무 시간 다 채웠잖아요.", en: "Our company starts at 9. You've already fulfilled your work hours, haven't you?", breakdown: [{ chunk: "start at", mean: "~에 시작하다." }, { chunk: "work hours", mean: "근무 시간." }, { chunk: "fulfill", mean: "채우다, 이행하다." }, { chunk: "haven't you", mean: "~하지 않았나요." }] },
-      { chapter: "설득 · 라포", color: "#12a36b", line: 2440, ko: "안타깝지만 그래도 지킬 건 지켜야 돼요.", en: "It's unfortunate, but we still need to keep what must be kept.", breakdown: [{ chunk: "wrap up", mean: "정리하다, 마무리하다." }, { chunk: "leave", mean: "떠나다." }, { chunk: "It's better", mean: "~가 더 낫다." }, { chunk: "meet", mean: "만나다." }] },
+      { chapter: "설득 · 라포", color: "#12a36b", line: 2440, ko: "안타깝지만 그래도 지킬 건 지켜야 돼요.", en: "It's unfortunate, but we still need to keep what must be kept.", breakdown: [{ chunk: "unfortunate", mean: "안타까운." }, { chunk: "still", mean: "여전히, 그래도." }, { chunk: "keep", mean: "지키다." }, { chunk: "what must be kept", mean: "지켜야 할 것." }] },
       { chapter: "작은 대화 · 상황극", color: "#7a5cff", line: 2552, ko: "상황극을 한다고 합시다. 커피 드시죠?", en: "Let's say we're doing a role-play. Would you like some coffee?", breakdown: [{ chunk: "role-play", mean: "상황극." }, { chunk: "let's say", mean: "~라고 합시다." }, { chunk: "Would you like", mean: "~하시겠어요?" }, { chunk: "coffee", mean: "커피." }] },
       { chapter: "작은 대화 · 상황극", color: "#7a5cff", line: 2592, ko: "진짜 미친 듯이 관찰해야 됩니다.", en: "You have to observe like crazy.", breakdown: [{ chunk: "observe", mean: "관찰하다." }, { chunk: "like crazy", mean: "미친 듯이." }, { chunk: "have to", mean: "~해야 하다." }, { chunk: "really", mean: "진짜." }] },
       { chapter: "작은 대화 · 상황극", color: "#7a5cff", line: 2608, ko: "그 얘기를 그만해야 하는 거죠.", en: "You should stop talking about that.", breakdown: [{ chunk: "stop", mean: "멈추다." }, { chunk: "talk about", mean: "~에 대해 말하다." }, { chunk: "should", mean: "~해야 하다." }, { chunk: "that", mean: "그것." }] },
       { chapter: "작은 대화 · 상황극", color: "#7a5cff", line: 2624, ko: "빨리 정리하고 헤어지는 게 낫고 다른 사람 만나러 가는 게 나아요.", en: "It's better to wrap up quickly and leave, and go meet someone else.", breakdown: [{ chunk: "wrap up", mean: "정리하다, 마무리하다." }, { chunk: "leave", mean: "떠나다." }, { chunk: "It's better", mean: "~가 더 낫다." }, { chunk: "meet", mean: "만나다." }] },
       { chapter: "작은 대화 · 상황극", color: "#7a5cff", line: 2704, ko: "요새 유행하는 드라마 얘기하면 대부분 다 그 드라마를 봤거나 말이에요.", en: "If you talk about a trending drama these days, most people have either seen it or heard of it.", breakdown: [{ chunk: "trending", mean: "유행하는." }, { chunk: "these days", mean: "요즘." }, { chunk: "either", mean: "둘 중 하나." }, { chunk: "heard of", mean: "들어 본 적이 있다." }] },
-      { chapter: "인터뷰 · 질문", color: "#e0569b", line: 2744, ko: "궁금하고 모르는 게 나왔을 때 그걸 깊게 들어가는 스타일이시더라고요.", en: "When something comes up that you're curious or unsure about, you tend to dig into it deeply.", breakdown: [{ chunk: "advice", mean: "조언." }, { chunk: "good intentions", mean: "선의, 도와주려는 마음." }, { chunk: "mean nothing", mean: "의미가 없다." }, { chunk: "but", mean: "하지만." }] },
+      { chapter: "인터뷰 · 질문", color: "#e0569b", line: 2744, ko: "궁금하고 모르는 게 나왔을 때 그걸 깊게 들어가는 스타일이시더라고요.", en: "When something comes up that you're curious or unsure about, you tend to dig into it deeply.", breakdown: [{ chunk: "curious", mean: "궁금한." }, { chunk: "unsure", mean: "잘 모르는." }, { chunk: "dig into", mean: "깊게 파고들다." }, { chunk: "tend to", mean: "~하는 경향이 있다." }] },
       { chapter: "인터뷰 · 질문", color: "#e0569b", line: 2792, ko: "내가 궁금한 걸 적어 놓는 게 좋아요.", en: "It's good to write down what you're curious about.", breakdown: [{ chunk: "write down", mean: "적어 놓다." }, { chunk: "curious about", mean: "~에 궁금한." }, { chunk: "good", mean: "좋은." }, { chunk: "what", mean: "~하는 것." }] },
-      { chapter: "인터뷰 · 질문", color: "#e0569b", line: 2824, ko: "자기가 조금이라도 갑의 위치에 있다고 생각하면 무례해지는 사람들이 있어요.", en: "Some people become rude when they feel even slightly superior.", breakdown: [{ chunk: "superior", mean: "우월한, 갑의 위치." }, { chunk: "even slightly", mean: "" }, { chunk: "조금이라도.", mean: "" }, { chunk: "become", mean: "되다." }, { chunk: "rude", mean: "무례한." }] },
+      { chapter: "인터뷰 · 질문", color: "#e0569b", line: 2824, ko: "자기가 조금이라도 갑의 위치에 있다고 생각하면 무례해지는 사람들이 있어요.", en: "Some people become rude when they feel even slightly superior.", breakdown: [{ chunk: "superior", mean: "우월한, 갑의 위치." }, { chunk: "even slightly", mean: "조금이라도." }, { chunk: "become", mean: "되다." }, { chunk: "rude", mean: "무례한." }] },
       { chapter: "무례함 다루기", color: "#ef4444", line: 2864, ko: "이건 어디까지나 나는 기분 나쁜 거예요. 나는 진짜 모르겠으니까 설명 좀 해줘.", en: "This is only about how I feel. I really don't understand, so please explain it to me.", breakdown: [{ chunk: "only", mean: "단지, 오직." }, { chunk: "how I feel", mean: "내 느낌이 어떤지." }, { chunk: "explain", mean: "설명하다." }, { chunk: "please", mean: "부탁할 때." }] },
       { chapter: "무례함 다루기", color: "#ef4444", line: 2912, ko: "제 옷차림이 회사 규정과 어긋난다면 규정과 어긋난다고 얘기해 주세요.", en: "If my outfit goes against company rules, please tell me how it breaks them.", breakdown: [{ chunk: "outfit", mean: "옷차림." }, { chunk: "go against", mean: "어긋나다, 반하다." }, { chunk: "company rules", mean: "회사 규정." }, { chunk: "please tell me", mean: "내게 말해 주세요." }] },
       { chapter: "무례함 다루기", color: "#ef4444", line: 2936, ko: "기분 나빠 하지 말고 들어. 뒤에 나오는 모든 말이 기분 나빠요.", en: "Don't take it the wrong way, but everything after this is unpleasant.", breakdown: [{ chunk: "take it the wrong way", mean: "오해하다, 기분 나쁘게 받아들이다." }, { chunk: "after this", mean: "이 뒤에." }, { chunk: "unpleasant", mean: "불쾌한." }, { chunk: "everything", mean: "모든 것." }] },
-      { chapter: "무례함 다루기", color: "#ef4444", line: 2960, ko: "내가 틀린 말 했어? 아니요, 안 되는 거잖아요.", en: "Did I say something wrong? No, but it just isn't done.", breakdown: [{ chunk: "might", mean: "~일 수도 있다." }, { chunk: "different from", mean: "~와 다르다." }, { chunk: "thoughts", mean: "생각." }, { chunk: "see it differently", mean: "다르게 보다." }] },
-      { chapter: "무례함 다루기", color: "#ef4444", line: 3008, ko: "이런 말 안 했으면 좋겠다라고 진지하게 물어본다거나 자리를 뜬다거나.", en: "You could seriously ask them not to say that, or step away.", breakdown: [{ chunk: "seriously", mean: "진지하게." }, { chunk: "ask", mean: "" }, { chunk: "요청하다, 묻다.", mean: "" }, { chunk: "step away", mean: "자리를 뜨다." }, { chunk: "or", mean: "또는." }] },
+      { chapter: "무례함 다루기", color: "#ef4444", line: 2960, ko: "내가 틀린 말 했어? 아니요, 안 되는 거잖아요.", en: "Did I say something wrong? No, but it just isn't done.", breakdown: [{ chunk: "say something wrong", mean: "틀린 말을 하다." }, { chunk: "isn't done", mean: "안 되는 거예요, 관례가 아니다." }, { chunk: "but", mean: "하지만." }, { chunk: "just", mean: "그냥." }] },
+      { chapter: "무례함 다루기", color: "#ef4444", line: 3008, ko: "이런 말 안 했으면 좋겠다라고 진지하게 물어본다거나 자리를 뜬다거나.", en: "You could seriously ask them not to say that, or step away.", breakdown: [{ chunk: "seriously", mean: "진지하게." }, { chunk: "ask", mean: "요청하다, 묻다." }, { chunk: "step away", mean: "자리를 뜨다." }, { chunk: "or", mean: "또는." }] },
       { chapter: "무례함 다루기", color: "#ef4444", line: 3016, ko: "좋은 사람들이 말할 땐 배울 점을 찾고, 무례한 사람이 말할 땐 내 마음을 보듬어요.", en: "When good people speak, find something to learn. When rude people speak, protect your heart.", breakdown: [{ chunk: "find", mean: "찾다." }, { chunk: "something to learn", mean: "배울 점." }, { chunk: "protect", mean: "보호하다, 보듬다." }, { chunk: "heart", mean: "마음." }] },
-      { chapter: "무례함 다루기", color: "#ef4444", line: 3024, ko: "기분 나쁜 티를 안 낸다고 해서 기분이 나쁘지 않은 건 아니에요.", en: "Not showing that you're hurt doesn't mean you're not hurt.", breakdown: [{ chunk: "show", mean: "드러내다." }, { chunk: "hurt", mean: "상처받은." }, { chunk: "doesn't mean", mean: "" }, { chunk: "~라는 뜻이 아니에요.", mean: "" }, { chunk: "Not", mean: "~하지 않는 것." }] },
+      { chapter: "무례함 다루기", color: "#ef4444", line: 3024, ko: "기분 나쁜 티를 안 낸다고 해서 기분이 나쁘지 않은 건 아니에요.", en: "Not showing that you're hurt doesn't mean you're not hurt.", breakdown: [{ chunk: "show", mean: "드러내다." }, { chunk: "hurt", mean: "상처받은." }, { chunk: "doesn't mean", mean: "~라는 뜻이 아니에요." }, { chunk: "Not", mean: "~하지 않는 것." }] },
       { chapter: "무례함 다루기", color: "#ef4444", line: 3040, ko: "도와주려는 마음으로 조언을 했는데 말한 의미가 없었어요.", en: "I gave advice with good intentions, but it meant nothing.", breakdown: [{ chunk: "advice", mean: "조언." }, { chunk: "good intentions", mean: "선의, 도와주려는 마음." }, { chunk: "mean nothing", mean: "의미가 없다." }, { chunk: "but", mean: "하지만." }] },
-      { chapter: "성장 마인드셋", color: "#12a36b", line: 3088, ko: "성장기의 비교는 무조건 나하고 비교하는 거예요.", en: "When you're growing, compare yourself only with yourself.", breakdown: [{ chunk: "compare", mean: "비교하다." }, { chunk: "yourself", mean: "너 자신." }, { chunk: "only", mean: "" }, { chunk: "오직.", mean: "" }, { chunk: "growing", mean: "성장하는." }] },
+      { chapter: "성장 마인드셋", color: "#12a36b", line: 3088, ko: "성장기의 비교는 무조건 나하고 비교하는 거예요.", en: "When you're growing, compare yourself only with yourself.", breakdown: [{ chunk: "compare", mean: "비교하다." }, { chunk: "yourself", mean: "너 자신." }, { chunk: "only", mean: "오직." }, { chunk: "growing", mean: "성장하는." }] },
       { chapter: "성장 마인드셋", color: "#12a36b", line: 3112, ko: "그 결과를 얻기 위해 해왔던 과정을 보면 내가 그 과정을 받아들일 수 있냐예요.", en: "When you see the process behind the result, the question is whether you can accept that process.", breakdown: [{ chunk: "result", mean: "결과." }, { chunk: "process", mean: "과정." }, { chunk: "behind", mean: "~뒤에." }, { chunk: "accept", mean: "받아들이다." }] },
       { chapter: "성장 마인드셋", color: "#12a36b", line: 3168, ko: "도전을 회피하고 실패하는 것 자체가 똑똑함을 부정하니까 실패 안 하려고 할 수 있는 것만 해요.", en: "Avoiding challenges because failure threatens their smart image, they only do what they can already do.", breakdown: [{ chunk: "avoid", mean: "피하다." }, { chunk: "challenge", mean: "도전." }, { chunk: "failure", mean: "실패." }, { chunk: "threaten", mean: "위협하다." }] },
       { chapter: "성장 마인드셋", color: "#12a36b", line: 3184, ko: "이런 말들이 고정 마인드셋이에요. 대신 이렇게 해보세요.", en: "These are fixed-mindset statements. Instead, try saying it this way.", breakdown: [{ chunk: "fixed mindset", mean: "고정 마인드셋." }, { chunk: "statement", mean: "말, 진술." }, { chunk: "instead", mean: "대신." }, { chunk: "try", mean: "시도하다." }] },
@@ -358,6 +405,15 @@
     const feed = document.getElementById('feed');
     const counter = document.getElementById('counter');
     const sideProgress = document.getElementById('sideProgress');
+
+    const PALETTE = [
+      { tone: "#ffcf5c", soft: "#fff1c9", tile: "#fff7e6", border: "#f3d9a8" },
+      { tone: "#a8e6cf", soft: "#e7f8f1", tile: "#eefaf5", border: "#c9ebdc" },
+      { tone: "#ffb7b2", soft: "#ffe9e7", tile: "#fff0ef", border: "#f6d4d0" },
+      { tone: "#c9b6f7", soft: "#f1ecff", tile: "#f5f1ff", border: "#ded2fa" },
+      { tone: "#a6c8ff", soft: "#eaf2ff", tile: "#f0f6ff", border: "#d2e2fb" },
+      { tone: "#ffcba4", soft: "#fff0e2", tile: "#fff5eb", border: "#f6dcc5" }
+    ];
 
     function escapeHtml(s) {
       return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -375,14 +431,19 @@
         if (!ch) { ch = { name: c.chapter, color: c.color, start: i, count: 0 }; chapters.push(ch); }
         ch.count++;
       });
-      const tocItems = chapters.map((ch, i) => `
-        <button type="button" class="toc-item" data-start="${ch.start}">
+      const chapterIndex = new Map(chapters.map((ch, i) => [ch.name, i]));
+      const paletteFor = (name) => PALETTE[(chapterIndex.get(name) || 0) % PALETTE.length];
+
+      const tocItems = chapters.map((ch, i) => {
+        const p = paletteFor(ch.name);
+        return `
+        <button type="button" class="toc-item" data-start="${ch.start}" style="--tile:${p.tile};--tile-border:${p.border}">
           <span class="toc-index">${String(i + 1).padStart(2, '0')}</span>
-          <span class="toc-dot" style="background:${ch.color}"></span>
           <span class="toc-name">${escapeHtml(ch.name)}</span>
           <span class="toc-count">${ch.count}</span>
         </button>
-      `).join('');
+      `;
+      }).join('');
 
       feed.innerHTML = `
         <section class="slide toc-slide">
@@ -390,8 +451,8 @@
             <article class="card">
               <div class="toc-inner">
                 <div class="toc-cover">
-                  <div class="toc-meta"><span>SPEAKING STUDY</span><span>${CARDS.length} CARDS</span></div>
-                  <h1 class="toc-title">Speak it<br>out loud.</h1>
+                  <div class="toc-meta"><span>PASTEL FLASHCARDS</span><span>${CARDS.length} CARDS</span></div>
+                  <h1 class="toc-title">Let's speak<br>out loud!</h1>
                   <p class="toc-sub">장 선택, 그리고 바로 말하기 연습</p>
                 </div>
                 <div class="toc-body">
@@ -404,21 +465,25 @@
           </div>
         </section>
       ` + CARDS.map((card) => {
-        const breakdown = (card.breakdown || []).map((b) => `
-          <li>
+        const breakdown = (card.breakdown || []).map((b, bi) => {
+          const cp = PALETTE[(bi + (chapterIndex.get(card.chapter) || 0)) % PALETTE.length];
+          return `
+          <li style="--chip:${cp.tone};--chip-soft:${cp.soft}">
             <button type="button" class="chunk speakable" data-speak="${escapeHtml(b.chunk)}">${escapeHtml(b.chunk)}</button>
-            <div class="chunk-mean">${b.mean}</div>
+            <div class="chunk-mean">${escapeHtml(b.mean)}</div>
           </li>
-        `).join('');
+        `;
+        }).join('');
 
         const count = wordCount(card.en);
+        const p = paletteFor(card.chapter);
         return `
           <section class="slide">
             <div class="deck">
-              <article class="card">
+              <article class="card" style="--tone:${p.tone};--soft:${p.soft}">
                 <div class="hero">
                   <div class="hero-inner">
-                    <div class="word-ring"><span class="ring"></span>${count} WORDS</div>
+                    <div class="word-ring"><span class="ring"></span>${escapeHtml(card.chapter)} · ${count} WORDS</div>
                     <h1 class="speakable" data-speak="${escapeHtml(card.en)}" role="button" tabindex="0" aria-label="영어 문장 듣기">${escapeHtml(card.en)}</h1>
                   </div>
                 </div>

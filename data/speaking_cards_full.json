@@ -1,6 +1,5 @@
 [
   {
-    "id": "8tWziln9cTE-001",
     "chapter": "도입 · 왜 말하기인가",
     "color": "#2f49f5",
     "line": 16,
@@ -26,7 +25,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-002",
     "chapter": "도입 · 왜 말하기인가",
     "color": "#2f49f5",
     "line": 80,
@@ -52,7 +50,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-003",
     "chapter": "도입 · 왜 말하기인가",
     "color": "#2f49f5",
     "line": 96,
@@ -78,7 +75,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-004",
     "chapter": "도입 · 왜 말하기인가",
     "color": "#2f49f5",
     "line": 120,
@@ -104,7 +100,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-005",
     "chapter": "도입 · 왜 말하기인가",
     "color": "#2f49f5",
     "line": 256,
@@ -130,7 +125,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-006",
     "chapter": "말 습관 · 흐리기",
     "color": "#12a36b",
     "line": 296,
@@ -156,7 +150,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-007",
     "chapter": "말 습관 · 흐리기",
     "color": "#12a36b",
     "line": 304,
@@ -182,7 +175,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-008",
     "chapter": "말 습관 · 흐리기",
     "color": "#12a36b",
     "line": 400,
@@ -208,7 +200,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-009",
     "chapter": "말 습관 · 흐리기",
     "color": "#12a36b",
     "line": 416,
@@ -234,7 +225,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-010",
     "chapter": "말 습관 · 흐리기",
     "color": "#12a36b",
     "line": 424,
@@ -260,7 +250,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-011",
     "chapter": "표정 · 목소리",
     "color": "#e0569b",
     "line": 480,
@@ -286,7 +275,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-012",
     "chapter": "표정 · 목소리",
     "color": "#e0569b",
     "line": 504,
@@ -312,7 +300,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-013",
     "chapter": "표정 · 목소리",
     "color": "#e0569b",
     "line": 544,
@@ -338,7 +325,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-014",
     "chapter": "표정 · 목소리",
     "color": "#e0569b",
     "line": 552,
@@ -364,7 +350,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-015",
     "chapter": "호감 얻는 말하기",
     "color": "#7a5cff",
     "line": 592,
@@ -390,7 +375,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-016",
     "chapter": "호감 얻는 말하기",
     "color": "#7a5cff",
     "line": 608,
@@ -416,7 +400,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-017",
     "chapter": "호감 얻는 말하기",
     "color": "#7a5cff",
     "line": 672,
@@ -442,7 +425,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-018",
     "chapter": "호감 얻는 말하기",
     "color": "#7a5cff",
     "line": 696,
@@ -450,25 +432,24 @@
     "en": "A restaurant where customers can eat comfortably.",
     "breakdown": [
       {
-        "chunk": "work together",
-        "mean": "함께 일하다."
+        "chunk": "customers",
+        "mean": "손님들, 고객들."
       },
       {
-        "chunk": "It'd be great",
-        "mean": "정말 좋을 것 같아요."
+        "chunk": "comfortably",
+        "mean": "편안하게."
       },
       {
-        "chunk": "if we could",
-        "mean": "우리가 ~할 수 있다면."
+        "chunk": "eat",
+        "mean": "먹다."
       },
       {
-        "chunk": "too",
-        "mean": "너무, 매우."
+        "chunk": "where",
+        "mean": "~하는 곳."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-019",
     "chapter": "호감 얻는 말하기",
     "color": "#7a5cff",
     "line": 712,
@@ -476,25 +457,24 @@
     "en": "I often say 'I can't.' Because I've tried and it didn't work.",
     "breakdown": [
       {
-        "chunk": "part",
-        "mean": "부분."
+        "chunk": "often",
+        "mean": "자주."
       },
       {
-        "chunk": "quite",
-        "mean": "꽤, 상당히."
+        "chunk": "tried",
+        "mean": "시도해 봤다."
       },
       {
-        "chunk": "important",
-        "mean": "중요한."
+        "chunk": "didn't work",
+        "mean": "되지 않았다, 안 통했다."
       },
       {
-        "chunk": "Wouldn't",
-        "mean": "~하지 않을까요?"
+        "chunk": "Because",
+        "mean": "왜냐하면."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-020",
     "chapter": "호감 얻는 말하기",
     "color": "#7a5cff",
     "line": 736,
@@ -520,7 +500,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-021",
     "chapter": "호감 얻는 말하기",
     "color": "#7a5cff",
     "line": 784,
@@ -546,7 +525,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-022",
     "chapter": "호감 얻는 말하기",
     "color": "#7a5cff",
     "line": 800,
@@ -572,7 +550,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-023",
     "chapter": "호감 얻는 말하기",
     "color": "#7a5cff",
     "line": 896,
@@ -580,25 +557,24 @@
     "en": "You can give advice this way, so the person understands clearly.",
     "breakdown": [
       {
-        "chunk": "emphasize",
-        "mean": "강조하다."
+        "chunk": "give advice",
+        "mean": "조언하다."
       },
       {
-        "chunk": "Second",
-        "mean": "두 번째."
+        "chunk": "this way",
+        "mean": "이런 식으로."
       },
       {
-        "chunk": "speak slowly",
-        "mean": "천천히 말하다."
+        "chunk": "so that",
+        "mean": "~하도록."
       },
       {
-        "chunk": "point",
-        "mean": "포인트, 요점."
+        "chunk": "understand clearly",
+        "mean": "명확하게 이해하다."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-024",
     "chapter": "호감 얻는 말하기",
     "color": "#7a5cff",
     "line": 912,
@@ -624,7 +600,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-025",
     "chapter": "천천히 말하기",
     "color": "#0f9f9a",
     "line": 960,
@@ -650,7 +625,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-026",
     "chapter": "천천히 말하기",
     "color": "#0f9f9a",
     "line": 976,
@@ -676,7 +650,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-027",
     "chapter": "천천히 말하기",
     "color": "#0f9f9a",
     "line": 1008,
@@ -702,7 +675,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-028",
     "chapter": "천천히 말하기",
     "color": "#0f9f9a",
     "line": 1032,
@@ -728,7 +700,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-029",
     "chapter": "천천히 말하기",
     "color": "#0f9f9a",
     "line": 1104,
@@ -754,7 +725,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-030",
     "chapter": "천천히 말하기",
     "color": "#0f9f9a",
     "line": 1144,
@@ -780,7 +750,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-031",
     "chapter": "천천히 말하기",
     "color": "#0f9f9a",
     "line": 1160,
@@ -793,11 +762,7 @@
       },
       {
         "chunk": "more slowly",
-        "mean": ""
-      },
-      {
-        "chunk": "더 느리게.",
-        "mean": ""
+        "mean": "더 느리게."
       },
       {
         "chunk": "than me",
@@ -810,7 +775,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-032",
     "chapter": "제스처 · 표정",
     "color": "#ef5a3c",
     "line": 1168,
@@ -836,7 +800,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-033",
     "chapter": "제스처 · 표정",
     "color": "#ef5a3c",
     "line": 1184,
@@ -862,7 +825,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-034",
     "chapter": "제스처 · 표정",
     "color": "#ef5a3c",
     "line": 1256,
@@ -875,11 +837,7 @@
       },
       {
         "chunk": "too big",
-        "mean": ""
-      },
-      {
-        "chunk": "너무 크다.",
-        "mean": ""
+        "mean": "너무 크다."
       },
       {
         "chunk": "teach",
@@ -892,7 +850,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-035",
     "chapter": "제스처 · 표정",
     "color": "#ef5a3c",
     "line": 1272,
@@ -918,7 +875,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-036",
     "chapter": "제스처 · 표정",
     "color": "#ef5a3c",
     "line": 1288,
@@ -944,7 +900,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-037",
     "chapter": "제스처 · 표정",
     "color": "#ef5a3c",
     "line": 1320,
@@ -957,11 +912,7 @@
       },
       {
         "chunk": "have to",
-        "mean": ""
-      },
-      {
-        "chunk": "~해야 하다.",
-        "mean": ""
+        "mean": "~해야 하다."
       },
       {
         "chunk": "criticize",
@@ -974,7 +925,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-038",
     "chapter": "면접 · 자기소개",
     "color": "#f08c00",
     "line": 1360,
@@ -982,25 +932,24 @@
     "en": "I grew up with a kind father and a strict mother.",
     "breakdown": [
       {
-        "chunk": "engineering school",
-        "mean": "공대."
+        "chunk": "grow up",
+        "mean": "자라다."
       },
       {
-        "chunk": "poorly",
-        "mean": "잘 못."
+        "chunk": "kind",
+        "mean": "다정한."
       },
       {
-        "chunk": "worry",
-        "mean": "고민하다, 걱정하다."
+        "chunk": "strict",
+        "mean": "엄한."
       },
       {
-        "chunk": "In the past",
-        "mean": "과거에."
+        "chunk": "with",
+        "mean": "~와 함께."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-039",
     "chapter": "면접 · 자기소개",
     "color": "#f08c00",
     "line": 1376,
@@ -1013,11 +962,7 @@
       },
       {
         "chunk": "how well",
-        "mean": ""
-      },
-      {
-        "chunk": "얼마나 잘.",
-        "mean": ""
+        "mean": "얼마나 잘."
       },
       {
         "chunk": "episode",
@@ -1030,7 +975,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-040",
     "chapter": "면접 · 자기소개",
     "color": "#f08c00",
     "line": 1416,
@@ -1043,11 +987,7 @@
       },
       {
         "chunk": "simply",
-        "mean": ""
-      },
-      {
-        "chunk": "단지, 그저.",
-        "mean": ""
+        "mean": "단지, 그저."
       },
       {
         "chunk": "prefer",
@@ -1060,7 +1000,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-041",
     "chapter": "면접 · 자기소개",
     "color": "#f08c00",
     "line": 1432,
@@ -1086,7 +1025,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-042",
     "chapter": "면접 · 자기소개",
     "color": "#f08c00",
     "line": 1448,
@@ -1112,7 +1050,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-043",
     "chapter": "면접 · 자기소개",
     "color": "#f08c00",
     "line": 1456,
@@ -1120,25 +1057,24 @@
     "en": "I seem logical, and then the green light comes on for four seconds.",
     "breakdown": [
       {
-        "chunk": "expression",
-        "mean": "표현."
+        "chunk": "seem",
+        "mean": "~처럼 보이다."
       },
       {
-        "chunk": "short tongue sound",
-        "mean": "혀 짧은 소리."
+        "chunk": "logical",
+        "mean": "논리적인."
       },
       {
-        "chunk": "don't like",
-        "mean": "싫어하다."
+        "chunk": "green light",
+        "mean": "초록불."
       },
       {
-        "chunk": "I",
-        "mean": "나는."
+        "chunk": "seconds",
+        "mean": "초."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-044",
     "chapter": "면접 · 자기소개",
     "color": "#f08c00",
     "line": 1536,
@@ -1146,25 +1082,24 @@
     "en": "In the past, I went to an engineering school, but I studied so poorly that I worried a lot.",
     "breakdown": [
       {
-        "chunk": "tongue position",
-        "mean": "혀 위치."
+        "chunk": "In the past",
+        "mean": "과거에."
       },
       {
-        "chunk": "wrong",
-        "mean": "잘못된."
+        "chunk": "engineering school",
+        "mean": "공대."
       },
       {
-        "chunk": "realize",
-        "mean": "깨닫다."
+        "chunk": "poorly",
+        "mean": "잘 못."
       },
       {
-        "chunk": "on your own",
-        "mean": "스스로."
+        "chunk": "worry",
+        "mean": "고민하다, 걱정하다."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-045",
     "chapter": "면접 · 자기소개",
     "color": "#f08c00",
     "line": 1560,
@@ -1181,11 +1116,7 @@
       },
       {
         "chunk": "that",
-        "mean": ""
-      },
-      {
-        "chunk": "그렇게.",
-        "mean": ""
+        "mean": "그렇게."
       },
       {
         "chunk": "to you",
@@ -1194,7 +1125,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-046",
     "chapter": "발음 · 발성",
     "color": "#7a5cff",
     "line": 1608,
@@ -1220,7 +1150,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-047",
     "chapter": "발음 · 발성",
     "color": "#7a5cff",
     "line": 1648,
@@ -1246,7 +1175,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-048",
     "chapter": "발음 · 발성",
     "color": "#7a5cff",
     "line": 1688,
@@ -1254,25 +1182,24 @@
     "en": "The standard among announcer trainees differs from that among real announcers.",
     "breakdown": [
       {
-        "chunk": "shoot out",
-        "mean": "쏘아 내다."
+        "chunk": "standard",
+        "mean": "기준."
       },
       {
-        "chunk": "harshly",
-        "mean": "거칠게."
+        "chunk": "trainee",
+        "mean": "준비생, 훈련생."
       },
       {
-        "chunk": "sound",
-        "mean": "소리."
+        "chunk": "differ",
+        "mean": "다르다."
       },
       {
-        "chunk": "You're",
-        "mean": "너는 ~하고 있어."
+        "chunk": "real",
+        "mean": "실제의."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-049",
     "chapter": "발음 · 발성",
     "color": "#7a5cff",
     "line": 1712,
@@ -1298,7 +1225,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-050",
     "chapter": "발음 · 발성",
     "color": "#7a5cff",
     "line": 1784,
@@ -1324,7 +1250,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-051",
     "chapter": "발음 · 발성",
     "color": "#7a5cff",
     "line": 1832,
@@ -1350,7 +1275,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-052",
     "chapter": "발음 · 발성",
     "color": "#7a5cff",
     "line": 1856,
@@ -1376,7 +1300,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-053",
     "chapter": "발음 · 발성",
     "color": "#7a5cff",
     "line": 1936,
@@ -1402,7 +1325,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-054",
     "chapter": "발음 · 발성",
     "color": "#7a5cff",
     "line": 1960,
@@ -1410,25 +1332,24 @@
     "en": "You're shooting out the sound harshly.",
     "breakdown": [
       {
-        "chunk": "interview room",
-        "mean": "면접실."
+        "chunk": "shoot out",
+        "mean": "쏘아 내다."
       },
       {
-        "chunk": "right before",
-        "mean": "바로 직전."
+        "chunk": "harshly",
+        "mean": "거칠게."
       },
       {
-        "chunk": "arrive",
-        "mean": "도착하다."
+        "chunk": "sound",
+        "mean": "소리."
       },
       {
-        "chunk": "I'd like you to",
-        "mean": "당신이 ~했으면 좋겠어요."
+        "chunk": "You're",
+        "mean": "너는 ~하고 있어."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-055",
     "chapter": "면접 당일 · 긴장",
     "color": "#ef5a3c",
     "line": 1984,
@@ -1454,7 +1375,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-056",
     "chapter": "면접 당일 · 긴장",
     "color": "#ef5a3c",
     "line": 2000,
@@ -1480,7 +1400,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-057",
     "chapter": "면접 당일 · 긴장",
     "color": "#ef5a3c",
     "line": 2048,
@@ -1506,7 +1425,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-058",
     "chapter": "면접 당일 · 긴장",
     "color": "#ef5a3c",
     "line": 2064,
@@ -1514,25 +1432,24 @@
     "en": "It shouldn't be arrogant, but it should be confident.",
     "breakdown": [
       {
-        "chunk": "Since",
-        "mean": "~니까."
+        "chunk": "arrogant",
+        "mean": "거만한."
       },
       {
-        "chunk": "seem",
-        "mean": "~처럼 보이다."
+        "chunk": "but",
+        "mean": "하지만."
       },
       {
-        "chunk": "fine",
-        "mean": "괜찮은."
+        "chunk": "confident",
+        "mean": "자신감 있는."
       },
       {
-        "chunk": "didn't know",
-        "mean": "몰랐어요."
+        "chunk": "should",
+        "mean": "~해야 하다."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-059",
     "chapter": "면접 당일 · 긴장",
     "color": "#ef5a3c",
     "line": 2128,
@@ -1558,7 +1475,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-060",
     "chapter": "설득 · 라포",
     "color": "#12a36b",
     "line": 2176,
@@ -1584,7 +1500,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-061",
     "chapter": "설득 · 라포",
     "color": "#12a36b",
     "line": 2192,
@@ -1610,7 +1525,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-062",
     "chapter": "설득 · 라포",
     "color": "#12a36b",
     "line": 2280,
@@ -1636,7 +1550,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-063",
     "chapter": "설득 · 라포",
     "color": "#12a36b",
     "line": 2288,
@@ -1662,7 +1575,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-064",
     "chapter": "설득 · 라포",
     "color": "#12a36b",
     "line": 2296,
@@ -1688,7 +1600,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-065",
     "chapter": "설득 · 라포",
     "color": "#12a36b",
     "line": 2360,
@@ -1714,7 +1625,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-066",
     "chapter": "설득 · 라포",
     "color": "#12a36b",
     "line": 2392,
@@ -1740,7 +1650,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-067",
     "chapter": "설득 · 라포",
     "color": "#12a36b",
     "line": 2440,
@@ -1748,25 +1657,24 @@
     "en": "It's unfortunate, but we still need to keep what must be kept.",
     "breakdown": [
       {
-        "chunk": "wrap up",
-        "mean": "정리하다, 마무리하다."
+        "chunk": "unfortunate",
+        "mean": "안타까운."
       },
       {
-        "chunk": "leave",
-        "mean": "떠나다."
+        "chunk": "still",
+        "mean": "여전히, 그래도."
       },
       {
-        "chunk": "It's better",
-        "mean": "~가 더 낫다."
+        "chunk": "keep",
+        "mean": "지키다."
       },
       {
-        "chunk": "meet",
-        "mean": "만나다."
+        "chunk": "what must be kept",
+        "mean": "지켜야 할 것."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-068",
     "chapter": "작은 대화 · 상황극",
     "color": "#7a5cff",
     "line": 2552,
@@ -1792,7 +1700,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-069",
     "chapter": "작은 대화 · 상황극",
     "color": "#7a5cff",
     "line": 2592,
@@ -1818,7 +1725,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-070",
     "chapter": "작은 대화 · 상황극",
     "color": "#7a5cff",
     "line": 2608,
@@ -1844,7 +1750,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-071",
     "chapter": "작은 대화 · 상황극",
     "color": "#7a5cff",
     "line": 2624,
@@ -1870,7 +1775,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-072",
     "chapter": "작은 대화 · 상황극",
     "color": "#7a5cff",
     "line": 2704,
@@ -1896,7 +1800,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-073",
     "chapter": "인터뷰 · 질문",
     "color": "#e0569b",
     "line": 2744,
@@ -1904,25 +1807,24 @@
     "en": "When something comes up that you're curious or unsure about, you tend to dig into it deeply.",
     "breakdown": [
       {
-        "chunk": "advice",
-        "mean": "조언."
+        "chunk": "curious",
+        "mean": "궁금한."
       },
       {
-        "chunk": "good intentions",
-        "mean": "선의, 도와주려는 마음."
+        "chunk": "unsure",
+        "mean": "잘 모르는."
       },
       {
-        "chunk": "mean nothing",
-        "mean": "의미가 없다."
+        "chunk": "dig into",
+        "mean": "깊게 파고들다."
       },
       {
-        "chunk": "but",
-        "mean": "하지만."
+        "chunk": "tend to",
+        "mean": "~하는 경향이 있다."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-074",
     "chapter": "인터뷰 · 질문",
     "color": "#e0569b",
     "line": 2792,
@@ -1948,7 +1850,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-075",
     "chapter": "인터뷰 · 질문",
     "color": "#e0569b",
     "line": 2824,
@@ -1961,11 +1862,7 @@
       },
       {
         "chunk": "even slightly",
-        "mean": ""
-      },
-      {
-        "chunk": "조금이라도.",
-        "mean": ""
+        "mean": "조금이라도."
       },
       {
         "chunk": "become",
@@ -1978,7 +1875,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-076",
     "chapter": "무례함 다루기",
     "color": "#ef4444",
     "line": 2864,
@@ -2004,7 +1900,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-077",
     "chapter": "무례함 다루기",
     "color": "#ef4444",
     "line": 2912,
@@ -2030,7 +1925,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-078",
     "chapter": "무례함 다루기",
     "color": "#ef4444",
     "line": 2936,
@@ -2056,7 +1950,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-079",
     "chapter": "무례함 다루기",
     "color": "#ef4444",
     "line": 2960,
@@ -2064,25 +1957,24 @@
     "en": "Did I say something wrong? No, but it just isn't done.",
     "breakdown": [
       {
-        "chunk": "might",
-        "mean": "~일 수도 있다."
+        "chunk": "say something wrong",
+        "mean": "틀린 말을 하다."
       },
       {
-        "chunk": "different from",
-        "mean": "~와 다르다."
+        "chunk": "isn't done",
+        "mean": "안 되는 거예요, 관례가 아니다."
       },
       {
-        "chunk": "thoughts",
-        "mean": "생각."
+        "chunk": "but",
+        "mean": "하지만."
       },
       {
-        "chunk": "see it differently",
-        "mean": "다르게 보다."
+        "chunk": "just",
+        "mean": "그냥."
       }
     ]
   },
   {
-    "id": "8tWziln9cTE-080",
     "chapter": "무례함 다루기",
     "color": "#ef4444",
     "line": 3008,
@@ -2095,11 +1987,7 @@
       },
       {
         "chunk": "ask",
-        "mean": ""
-      },
-      {
-        "chunk": "요청하다, 묻다.",
-        "mean": ""
+        "mean": "요청하다, 묻다."
       },
       {
         "chunk": "step away",
@@ -2112,7 +2000,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-081",
     "chapter": "무례함 다루기",
     "color": "#ef4444",
     "line": 3016,
@@ -2138,7 +2025,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-082",
     "chapter": "무례함 다루기",
     "color": "#ef4444",
     "line": 3024,
@@ -2155,11 +2041,7 @@
       },
       {
         "chunk": "doesn't mean",
-        "mean": ""
-      },
-      {
-        "chunk": "~라는 뜻이 아니에요.",
-        "mean": ""
+        "mean": "~라는 뜻이 아니에요."
       },
       {
         "chunk": "Not",
@@ -2168,7 +2050,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-083",
     "chapter": "무례함 다루기",
     "color": "#ef4444",
     "line": 3040,
@@ -2194,7 +2075,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-084",
     "chapter": "성장 마인드셋",
     "color": "#12a36b",
     "line": 3088,
@@ -2211,11 +2091,7 @@
       },
       {
         "chunk": "only",
-        "mean": ""
-      },
-      {
-        "chunk": "오직.",
-        "mean": ""
+        "mean": "오직."
       },
       {
         "chunk": "growing",
@@ -2224,7 +2100,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-085",
     "chapter": "성장 마인드셋",
     "color": "#12a36b",
     "line": 3112,
@@ -2250,7 +2125,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-086",
     "chapter": "성장 마인드셋",
     "color": "#12a36b",
     "line": 3168,
@@ -2276,7 +2150,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-087",
     "chapter": "성장 마인드셋",
     "color": "#12a36b",
     "line": 3184,
@@ -2302,7 +2175,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-088",
     "chapter": "성장 마인드셋",
     "color": "#12a36b",
     "line": 3240,
@@ -2328,7 +2200,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-089",
     "chapter": "성장 마인드셋",
     "color": "#12a36b",
     "line": 3280,
@@ -2354,7 +2225,6 @@
     ]
   },
   {
-    "id": "8tWziln9cTE-090",
     "chapter": "마무리",
     "color": "#2f49f5",
     "line": 3312,
