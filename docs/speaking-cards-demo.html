@@ -154,6 +154,30 @@
     .side-dot{width:4px; height:4px; border-radius:999px; background:#ccd1d8; transition:all .2s ease;}
     .side-dot.active{height:18px; background:#101318;}
 
+
+    /* table of contents */
+    .toc-inner{margin:auto 0; width:100%;}
+    .toc-kicker{
+      font-size:11px; font-weight:800; letter-spacing:.16em; color:#101318;
+      background:var(--lime); display:inline-block; padding:7px 10px; border-radius:999px; margin-bottom:18px;
+      border:1px solid var(--border);
+    }
+    .toc-title{
+      font-family:var(--font-head); font-size:clamp(34px, 9vw, 52px); line-height:1.05;
+      letter-spacing:-.04em; font-weight:900; margin:0 0 16px; color:#101318;
+    }
+    .toc-desc{font-size:14px; color:var(--muted); margin:0 0 22px; line-height:1.6;}
+    .toc-list{display:flex; flex-direction:column; border-top:1px solid var(--border);}
+    .toc-item{
+      appearance:none; width:100%; background:transparent; border:none; border-bottom:1px solid var(--border);
+      display:flex; align-items:center; gap:10px; padding:12px 2px; cursor:pointer; text-align:left;
+      font:inherit; color:inherit;
+    }
+    .toc-item:active{background:#f5f6f8;}
+    .toc-dot{width:9px; height:9px; border-radius:50%; flex:0 0 auto;}
+    .toc-name{font-size:15px; font-weight:600; color:#22252b; flex:1;}
+    .toc-count{font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums;}
+
     @media (max-width:640px){
       .slide{padding:calc(env(safe-area-inset-top) + 50px) 10px calc(env(safe-area-inset-bottom) + 10px);}
       .card{border-radius:22px;}
@@ -181,82 +205,96 @@
   </div>
   <script>
     const CARDS = [
-      {
-        en: "Don't take this the wrong way, but...",
-        ko: "기분 나빠하지 말고 들어.",
-        breakdown: [
-          { chunk: "Don't take this...", mean: "<strong>이걸 ~하게 받아들이지 마</strong>. take는 여기서 '받아들이다' 뜻이에요." },
-          { chunk: "the wrong way", mean: "<strong>나쁜 쪽으로 / 틀린 뜻으로</strong>. way는 '방식'이라는 뜻이에요." },
-          { chunk: "but...", mean: "<strong>근데...</strong> 이제 진짜 하려는 말이 나온다는 신호예요." }
-        ]
-      },
-      {
-        en: "We'd all rather avoid dealing with rude people.",
-        ko: "무례한 사람하고 대화하는 거, 우리도 피하고 싶죠.",
-        breakdown: [
-          { chunk: "We'd all rather", mean: "<strong>우리 모두 차라리 ~하고 싶어</strong>. would rather = '차라리 ~하는 게 낫다/좋다'." },
-          { chunk: "avoid", mean: "<strong>피하다</strong>." },
-          { chunk: "dealing with", mean: "<strong>~을 상대하다 / ~이랑 엮이다</strong>. deal with는 '다루다, 상대하다' 뜻이에요." },
-          { chunk: "rude people", mean: "<strong>무례한 사람들</strong>. rude = 버릇없는, 무례한." }
-        ]
-      },
-      {
-        en: "It would be nice if there were no rude people, but in reality, there are plenty.",
-        ko: "세상에 무례한 사람이 없었으면 좋겠지만, 실제로는 굉장히 많죠.",
-        breakdown: [
-          { chunk: "It would be nice if...", mean: "<strong>...라면 좋을 텐데</strong>. 바라는 마음을 말할 때 써요." },
-          { chunk: "there were no...", mean: "<strong>...가 하나도 없다면</strong>. 지금은 actually 있다는 느낌을 담아요." },
-          { chunk: "but in reality,", mean: "<strong>하지만 실제로는</strong>. 현실로 돌아올 때 쓰는 말." },
-          { chunk: "there are plenty", mean: "<strong>많이 있어</strong>. plenty = 충분히 많음." }
-        ]
-      },
-      {
-        en: "Thanks so much for having me.",
-        ko: "아유, 불러주셔서 감사합니다.",
-        breakdown: [
-          { chunk: "Thanks so much", mean: "<strong>정말 고마워요</strong>. so much를 붙이면 감사가 더 커져요." },
-          { chunk: "for having me", mean: "<strong>나를 불러줘서 / 나를 초대해 줘서</strong>. have는 여기서 '초대하다, 맞이하다' 뜻이에요." }
-        ]
-      },
-      {
-        en: "You're the kind of speaker people just want to keep listening to.",
-        ko: "계속 듣고 싶어지는 말하기의 전문가죠.",
-        breakdown: [
-          { chunk: "You're the kind of...", mean: "<strong>너는 ~한 종류의 사람이야</strong> = 너는 정말 ~한 사람이야." },
-          { chunk: "speaker", mean: "<strong>말하는 사람 / 발표자</strong>." },
-          { chunk: "people just want to...", mean: "<strong>사람들이 그냥 막 ~하고 싶어지는</strong>. just가 느낌을 자연스럽게 해줘요." },
-          { chunk: "keep listening to", mean: "<strong>계속 듣다</strong>. keep + -ing = 계속 ~하다." }
-        ]
-      },
-      {
-        en: "It wasn't anything special, but the conversation just flowed.",
-        ko: "별 내용도 아닌데 이야기가 술술 이어지더라고요.",
-        breakdown: [
-          { chunk: "It wasn't anything special,", mean: "<strong>그게 뭐 대단한 건 아니었는데</strong>. anything special = 특별한 것." },
-          { chunk: "but", mean: "<strong>그런데 / 하지만</strong>." },
-          { chunk: "the conversation", mean: "<strong>대화가</strong>." },
-          { chunk: "just flowed", mean: "<strong>그냥 술술 흘렀어</strong>. flow는 물처럼 자연스럽게 이어지다 뜻이에요." }
-        ]
-      },
-      {
-        en: "I can see why you'd think that.",
-        ko: "그렇게도 볼 수 있죠.",
-        breakdown: [
-          { chunk: "I can see", mean: "<strong>나는 이해할 수 있어 / 알겠어</strong>. 눈으로 본다보다 '이해한다' 느낌." },
-          { chunk: "why", mean: "<strong>왜</strong>." },
-          { chunk: "you'd think that", mean: "<strong>네가 그렇게 생각할지</strong>. you'd = you would의 줄임말." }
-        ]
-      },
-      {
-        en: "Today, we're joined by an expert on communication.",
-        ko: "오늘은 말하기의 전문가를 모셨습니다.",
-        breakdown: [
-          { chunk: "Today,", mean: "<strong>오늘은</strong>." },
-          { chunk: "we're joined by", mean: "<strong>~가 우리와 함께했어요 / 함께합니다</strong>. 방송 소개에서 자주 쓰는 표현." },
-          { chunk: "an expert on", mean: "<strong>~의 전문가</strong>. expert on = ~에 대해 잘 아는 사람." },
-          { chunk: "communication", mean: "<strong>소통 / 의사소통</strong>." }
-        ]
-      }
+      { chapter: "도입 · 왜 말하기인가", color: "#2f49f5", line: 16, ko: "아 오늘 그 화술 특강이에요. 말하기 하면 또 달인이시잖아요.", en: "Today is a special lesson on the art of conversation. When it comes to speaking, you're a true master.", breakdown: [{ chunk: "special lesson on", mean: "특별한 수업이라는 뜻. on 뒤에 주제가 붙어요." }, { chunk: "the art of", mean: "~의 기술/예술. the art of conversation = 대화의 기술." }, { chunk: "When it comes to", mean: "~에 관해서는 / ~할 때는." }, { chunk: "master", mean: "달인, 고수." }] },
+      { chapter: "도입 · 왜 말하기인가", color: "#2f49f5", line: 80, ko: "내용이 좋고 열심히 공부했는데 그걸 말을 못해서 실력자라는 걸 못 보여준다.", en: "You might be talented and hardworking, but if you can't express it, people won't see your skills.", breakdown: [{ chunk: "talented", mean: "재능 있는." }, { chunk: "hardworking", mean: "열심히 하는." }, { chunk: "if you can't express it", mean: "그걸 표현하지 못한다면." }, { chunk: "people won't see", mean: "사람들이 보지 못할 거예요." }] },
+      { chapter: "도입 · 왜 말하기인가", color: "#2f49f5", line: 96, ko: "포장을 조금 잘하는 게 비용 차이가 많이 없다면 왜 노력을 안 하는 거예요?", en: "If better packaging doesn't cost much more, why not put in the effort?", breakdown: [{ chunk: "packaging", mean: "포장." }, { chunk: "cost much more", mean: "비용이 훨씬 더 많이 들다." }, { chunk: "why not", mean: "왜 ~하지 않아요? 제안할 때 써요." }, { chunk: "put in the effort", mean: "노력을 기울이다." }] },
+      { chapter: "도입 · 왜 말하기인가", color: "#2f49f5", line: 120, ko: "내가 더 훌륭하게 발전시켜 오려고 노력한 과정을 누군가가 알아준다고 생각하는 거죠.", en: "You want someone to notice the process you went through to become better.", breakdown: [{ chunk: "go through", mean: "겪다, 통과하다." }, { chunk: "the process", mean: "과정." }, { chunk: "become better", mean: "더 나아지다." }, { chunk: "notice", mean: "알아보다, 눈치채다." }] },
+      { chapter: "도입 · 왜 말하기인가", color: "#2f49f5", line: 256, ko: "온라인에서 하다 보니까 말이 깎여가면서 다듬어지는 게 없어요.", en: "Because people spend so much time online, they miss out on having their speech polished through real interaction.", breakdown: [{ chunk: "spend time online", mean: "온라인에서 시간을 보내다." }, { chunk: "miss out on", mean: "~을 놓치다, 경험하지 못하다." }, { chunk: "polished", mean: "다듬어진, 세련된." }, { chunk: "through real interaction", mean: "실제 상호작용을 통해서." }] },
+      { chapter: "말 습관 · 흐리기", color: "#12a36b", line: 296, ko: "말 잘 못하는 사람들의 특징이 있는데 말 흐리기예요.", en: "One trait of people who don't speak well is that they blur their words.", breakdown: [{ chunk: "trait", mean: "특징." }, { chunk: "speak well", mean: "말을 잘하다." }, { chunk: "blur", mean: "흐리게 하다, 모호하게 하다." }, { chunk: "words", mean: "말, 단어들." }] },
+      { chapter: "말 습관 · 흐리기", color: "#12a36b", line: 304, ko: "말끝을 명확하게 하는 걸 연습을 해야 돼요.", en: "You need to practice making your sentence endings clear.", breakdown: [{ chunk: "sentence endings", mean: "문장 끝맺음." }, { chunk: "clear", mean: "명확한." }, { chunk: "practice -ing", mean: "~하는 연습을 하다." }, { chunk: "need to", mean: "~해야 하다." }] },
+      { chapter: "말 습관 · 흐리기", color: "#12a36b", line: 400, ko: "그 심자가 심자가 아니고 깊을 심자라고 설명할 거란 말이에요.", en: "You'd have to explain that the word doesn't mean 'heart' but 'deep.'", breakdown: [{ chunk: "explain", mean: "설명하다." }, { chunk: "doesn't mean", mean: "~라는 뜻이 아니에요." }, { chunk: "but", mean: "하지만." }, { chunk: "deep", mean: "깊은." }] },
+      { chapter: "말 습관 · 흐리기", color: "#12a36b", line: 416, ko: "왜 어려운 말 써가지고 나를 무식한 사람처럼 만들어요?", en: "Why use such difficult words and make me look ignorant?", breakdown: [{ chunk: "difficult words", mean: "어려운 말들." }, { chunk: "make me look", mean: "나를 ~처럼 보이게 하다." }, { chunk: "ignorant", mean: "무지한, 무식한." }, { chunk: "Why use", mean: "왜 ~를 쓰나요." }] },
+      { chapter: "말 습관 · 흐리기", color: "#12a36b", line: 424, ko: "누군가가 말을 모른다고 무시하는 거, 요즘은 문해력이라고 쓰일 때가 많아요.", en: "When someone is looked down on for not knowing a word, people often call it a 'literacy' issue these days.", breakdown: [{ chunk: "look down on", mean: "무시하다, 얕보다." }, { chunk: "not knowing", mean: "모르는 것." }, { chunk: "literacy", mean: "문해력, 글을 읽고 이해하는 능력." }, { chunk: "these days", mean: "요즘은." }] },
+      { chapter: "표정 · 목소리", color: "#e0569b", line: 480, ko: "아무 생각 없고 편한 표정이라고 생각하지만 보는 사람은 기분이 안 좋다고 생각해요.", en: "You may think your face is relaxed, but others may think you're upset.", breakdown: [{ chunk: "relaxed", mean: "편안한, 느슨한." }, { chunk: "others", mean: "다른 사람들." }, { chunk: "upset", mean: "기분이 상한, 언짢은." }, { chunk: "may think", mean: "그렇게 생각할 수도 있어요." }] },
+      { chapter: "표정 · 목소리", color: "#e0569b", line: 504, ko: "입꼬리가 내려가서 화난 것처럼 보인 거예요?", en: "Did the corners of your mouth droop, making you look angry?", breakdown: [{ chunk: "corners of your mouth", mean: "입꼬리." }, { chunk: "droop", mean: "처지다, 아래로 내려가다." }, { chunk: "look angry", mean: "화난 것처럼 보이다." }, { chunk: "making", mean: "~하게 만들어서." }] },
+      { chapter: "표정 · 목소리", color: "#e0569b", line: 544, ko: "목소리 큰 사람보다 작게 말할 때 사람들이 훨씬 집중을 잘 합니다.", en: "People actually focus more when someone speaks softly than when someone speaks loudly.", breakdown: [{ chunk: "focus", mean: "집중하다." }, { chunk: "speak softly", mean: "작게/부드럽게 말하다." }, { chunk: "speak loudly", mean: "크게 말하다." }, { chunk: "actually", mean: "실제로는." }] },
+      { chapter: "표정 · 목소리", color: "#e0569b", line: 552, ko: "말을 빠르게 하는 사람들이 매력적인 경우는 거의 없어요.", en: "People who speak quickly are rarely attractive speakers.", breakdown: [{ chunk: "speak quickly", mean: "빠르게 말하다." }, { chunk: "rarely", mean: "거의 ~하지 않다." }, { chunk: "attractive", mean: "매력적인." }, { chunk: "speakers", mean: "말하는 사람들." }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 592, ko: "자, 호감을 얻는 말하기 방법.", en: "Now, how to speak in a way that makes people like you.", breakdown: [{ chunk: "Now", mean: "자, 이제." }, { chunk: "gain", mean: "얻다, 얻어내다." }, { chunk: "like you", mean: "너를 좋아하다." }, { chunk: "in a way that", mean: "~하는 방식으로." }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 608, ko: "얘랑 일할까? 나를 안 뽑아서.", en: "Would I want to work with this person? That's why I didn't hire them.", breakdown: [{ chunk: "work with", mean: "함께 일하다." }, { chunk: "hire", mean: "채용하다." }, { chunk: "That's why", mean: "그래서." }, { chunk: "Would I", mean: "내가 ~할까요." }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 672, ko: "1은 능력, 3은 능력과 인간관계, 6은 인간관계가 더 중요해요.", en: "In a 1-to-3-to-6 ratio, ability comes first, then ability and relationships, and at six, relationships matter more.", breakdown: [{ chunk: "ratio", mean: "비율." }, { chunk: "ability", mean: "능력." }, { chunk: "relationships", mean: "인간관계." }, { chunk: "matter more", mean: "더 중요하다." }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 696, ko: "손님이 편안하게 먹을 수 있는 식당.", en: "A restaurant where customers can eat comfortably.", breakdown: [{ chunk: "work together", mean: "함께 일하다." }, { chunk: "It'd be great", mean: "정말 좋을 것 같아요." }, { chunk: "if we could", mean: "우리가 ~할 수 있다면." }, { chunk: "too", mean: "너무, 매우." }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 712, ko: "나는 안 될 때가 많아요. 해 봤는데 안 됐으니까.", en: "I often say 'I can't.' Because I've tried and it didn't work.", breakdown: [{ chunk: "part", mean: "부분." }, { chunk: "quite", mean: "꽤, 상당히." }, { chunk: "important", mean: "중요한." }, { chunk: "Wouldn't", mean: "~하지 않을까요?" }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 736, ko: "일은 같이 할 수 있으면 너무 좋죠.", en: "It'd be great if we could work together.", breakdown: [{ chunk: "work together", mean: "함께 일하다." }, { chunk: "It'd be great", mean: "정말 좋을 것 같아요." }, { chunk: "if we could", mean: "우리가 ~할 수 있다면." }, { chunk: "too", mean: "너무, 매우." }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 784, ko: "그 부분이 정말 만만치 않게 중요하지 않을까요?", en: "Wouldn't that part be quite important?", breakdown: [{ chunk: "part", mean: "부분." }, { chunk: "quite", mean: "꽤, 상당히." }, { chunk: "important", mean: "중요한." }, { chunk: "Wouldn't", mean: "~하지 않을까요?" }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 800, ko: "친구 만났는데 누가 얘기하는 걸 굳이 끊을 필요가 있습니까?", en: "When you meet a friend, do you really need to cut in while they're talking?", breakdown: [{ chunk: "cut in", mean: "말을 끊다, 끼어들다." }, { chunk: "while", mean: "~하는 동안." }, { chunk: "really need to", mean: "정말 ~해야 하나요." }, { chunk: "friend", mean: "친구." }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 896, ko: "이런 식으로 상담을 할 수 있습니다. 잘 이해할 수 있게끔.", en: "You can give advice this way, so the person understands clearly.", breakdown: [{ chunk: "emphasize", mean: "강조하다." }, { chunk: "Second", mean: "두 번째." }, { chunk: "speak slowly", mean: "천천히 말하다." }, { chunk: "point", mean: "포인트, 요점." }] },
+      { chapter: "호감 얻는 말하기", color: "#7a5cff", line: 912, ko: "거기서 시행착오를 겪고 아, 이게 무례한 영역이구나 해요.", en: "Through trial and error, you realize, 'Ah, this is the rude zone.'", breakdown: [{ chunk: "trial and error", mean: "시행착오." }, { chunk: "go through", mean: "겪다." }, { chunk: "realize", mean: "깨닫다." }, { chunk: "rude zone", mean: "무례한 영역." }] },
+      { chapter: "천천히 말하기", color: "#0f9f9a", line: 960, ko: "말 잘하는 사람은 유머러스하게 자기 혼자 이끌어 가는 사람이라고 떠올리는데.", en: "We tend to think a good speaker is someone humorous who leads the conversation alone.", breakdown: [{ chunk: "tend to", mean: "~하는 경향이 있다." }, { chunk: "humorous", mean: "유머러스한." }, { chunk: "lead", mean: "이끌다." }, { chunk: "conversation", mean: "대화." }] },
+      { chapter: "천천히 말하기", color: "#0f9f9a", line: 976, ko: "어떤 말을 강조해 볼까요? 두 번째는 천천히 말하기.", en: "Which point should I emphasize? Second, speak slowly.", breakdown: [{ chunk: "emphasize", mean: "강조하다." }, { chunk: "Second", mean: "두 번째." }, { chunk: "speak slowly", mean: "천천히 말하다." }, { chunk: "point", mean: "포인트, 요점." }] },
+      { chapter: "천천히 말하기", color: "#0f9f9a", line: 1008, ko: "대본을 써 놓고 프롬프터를 사용해서 보고 읽을 때가 있어요.", en: "Sometimes you read from a script using a teleprompter.", breakdown: [{ chunk: "script", mean: "대본." }, { chunk: "teleprompter", mean: "프롬프터." }, { chunk: "read from", mean: "~를 보고 읽다." }, { chunk: "Sometimes", mean: "때때로." }] },
+      { chapter: "천천히 말하기", color: "#0f9f9a", line: 1032, ko: "그 말이 듣는 사람한테 전혀 매력적이지 않아요.", en: "That kind of speech is not attractive at all to listeners.", breakdown: [{ chunk: "not at all", mean: "전혀 ~가 아니다." }, { chunk: "attractive", mean: "매력적인." }, { chunk: "listeners", mean: "듣는 사람들." }, { chunk: "speech", mean: "말, 연설." }] },
+      { chapter: "천천히 말하기", color: "#0f9f9a", line: 1104, ko: "말이 빨라서 매력적인 케이스는 거의 없습니다.", en: "There are almost no cases where speaking fast makes someone attractive.", breakdown: [{ chunk: "almost no", mean: "거의 ~가 없다." }, { chunk: "case", mean: "경우." }, { chunk: "speak fast", mean: "빠르게 말하다." }, { chunk: "attractive", mean: "매력적인." }] },
+      { chapter: "천천히 말하기", color: "#0f9f9a", line: 1144, ko: "극단적으로 느린 게 극단적으로 빠른 것보다 훨씬 낫습니다.", en: "Extremely slow is much better than extremely fast.", breakdown: [{ chunk: "extremely", mean: "극단적으로, 매우." }, { chunk: "much better", mean: "훨씬 낫다." }, { chunk: "than", mean: "~보다." }, { chunk: "fast", mean: "빠른." }] },
+      { chapter: "천천히 말하기", color: "#0f9f9a", line: 1160, ko: "최소한 저보다는 느려야 돼요.", en: "At least, they should speak more slowly than me.", breakdown: [{ chunk: "at least", mean: "최소한." }, { chunk: "more slowly", mean: "" }, { chunk: "더 느리게.", mean: "" }, { chunk: "than me", mean: "나보다." }, { chunk: "should", mean: "~해야 하다." }] },
+      { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1168, ko: "손가락을 듣는 사람들을 향해 가리키는 건 제일 위험합니다.", en: "Pointing your finger at listeners is the most dangerous thing.", breakdown: [{ chunk: "point at", mean: "가리키다." }, { chunk: "finger", mean: "손가락." }, { chunk: "listener", mean: "듣는 사람." }, { chunk: "dangerous", mean: "위험한." }] },
+      { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1184, ko: "팔짱 끼고 있는 것도 안 좋아요. 거의 무조건 안 하죠.", en: "Crossing your arms is also bad. I almost always avoid it.", breakdown: [{ chunk: "cross your arms", mean: "팔짱 끼다." }, { chunk: "also", mean: "또한." }, { chunk: "almost always", mean: "거의 항상." }, { chunk: "avoid", mean: "피하다." }] },
+      { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1256, ko: "손 동작이 너무 큰 사람한테 이걸 가르쳐 줍니다.", en: "I teach this to people whose hand gestures are too big.", breakdown: [{ chunk: "hand gestures", mean: "손 동작." }, { chunk: "too big", mean: "" }, { chunk: "너무 크다.", mean: "" }, { chunk: "teach", mean: "가르치다." }, { chunk: "whose", mean: "~의." }] },
+      { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1272, ko: "긴장되면 나오는 대표적인 동작들이에요. 의식적으로 줄여야 해요.", en: "These are typical movements that come out when you're nervous. You should consciously reduce them.", breakdown: [{ chunk: "nervous", mean: "긴장한." }, { chunk: "typical", mean: "대표적인." }, { chunk: "consciously", mean: "의식적으로." }, { chunk: "reduce", mean: "줄이다." }] },
+      { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1288, ko: "표정은 다채로운 게 유리하고요. 약간의 미소가 자신감 있는 표정이에요.", en: "It's better to have a variety of expressions. A slight smile looks confident.", breakdown: [{ chunk: "variety", mean: "다양함." }, { chunk: "expression", mean: "표정." }, { chunk: "slight", mean: "약간의." }, { chunk: "confident", mean: "자신감 있는." }] },
+      { chapter: "제스처 · 표정", color: "#ef5a3c", line: 1320, ko: "내추럴 톤이라면 굳이 나무랄 필요는 없습니다.", en: "If it's your natural tone, you don't have to criticize it.", breakdown: [{ chunk: "natural tone", mean: "자연스러운 톤." }, { chunk: "have to", mean: "" }, { chunk: "~해야 하다.", mean: "" }, { chunk: "criticize", mean: "나무라다, 비판하다." }, { chunk: "If", mean: "만약 ~라면." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1360, ko: "다정하신 아버지와 엄하신 어머니 밑에서 자랐고요.", en: "I grew up with a kind father and a strict mother.", breakdown: [{ chunk: "engineering school", mean: "공대." }, { chunk: "poorly", mean: "잘 못." }, { chunk: "worry", mean: "고민하다, 걱정하다." }, { chunk: "In the past", mean: "과거에." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1376, ko: "내가 그림을 얼마나 잘 그렸다는 걸 증명하는 에피소드가 되잖아요.", en: "That becomes a story proving how well you could draw.", breakdown: [{ chunk: "prove", mean: "증명하다." }, { chunk: "how well", mean: "" }, { chunk: "얼마나 잘.", mean: "" }, { chunk: "episode", mean: "에피소드, 이야기." }, { chunk: "become", mean: "되다." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1416, ko: "저를 뽑은 분은 제 스타일을 선호한 분이었던 것 뿐이죠.", en: "The person who hired me simply preferred my style.", breakdown: [{ chunk: "hire", mean: "채용하다." }, { chunk: "simply", mean: "" }, { chunk: "단지, 그저.", mean: "" }, { chunk: "prefer", mean: "선호하다." }, { chunk: "style", mean: "스타일." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1432, ko: "제일 중요한 건 사전 준비예요.", en: "The most important thing is preparation beforehand.", breakdown: [{ chunk: "the most important", mean: "가장 중요한." }, { chunk: "preparation", mean: "준비." }, { chunk: "beforehand", mean: "미리, 사전에." }, { chunk: "thing", mean: "것." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1448, ko: "오늘 침착맨 프로그램에 출연하기로 결심한 세 가지 이유가 있습니다.", en: "There are three reasons I decided to appear on Chimchakman's show today.", breakdown: [{ chunk: "three reasons", mean: "세 가지 이유." }, { chunk: "decide to", mean: "~하기로 결심하다." }, { chunk: "appear on", mean: "~에 출연하다." }, { chunk: "show", mean: "프로그램, 쇼." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1456, ko: "논리적일 것 같고, 다음 초록불 이제 하는 네 초.", en: "I seem logical, and then the green light comes on for four seconds.", breakdown: [{ chunk: "expression", mean: "표현." }, { chunk: "short tongue sound", mean: "혀 짧은 소리." }, { chunk: "don't like", mean: "싫어하다." }, { chunk: "I", mean: "나는." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1536, ko: "과거에 저는 공대에 진학했습니다만 공부를 너무 못해서 고민을 했었어요.", en: "In the past, I went to an engineering school, but I studied so poorly that I worried a lot.", breakdown: [{ chunk: "tongue position", mean: "혀 위치." }, { chunk: "wrong", mean: "잘못된." }, { chunk: "realize", mean: "깨닫다." }, { chunk: "on your own", mean: "스스로." }] },
+      { chapter: "면접 · 자기소개", color: "#f08c00", line: 1560, ko: "상대방이 내 말이 얘한테 그렇게 자극적이었나? 라고 말하면.", en: "If the other person says, 'Was my comment that offensive to you?'", breakdown: [{ chunk: "comment", mean: "말,_comment." }, { chunk: "offensive", mean: "불쾌한, 공격적인." }, { chunk: "that", mean: "" }, { chunk: "그렇게.", mean: "" }, { chunk: "to you", mean: "너에게." }] },
+      { chapter: "발음 · 발성", color: "#7a5cff", line: 1608, ko: "대조가 인간한테 엄청 충격적으로 와닿아요.", en: "Contrast hits people with a huge impact.", breakdown: [{ chunk: "contrast", mean: "대조." }, { chunk: "impact", mean: "충격, 영향." }, { chunk: "hit", mean: "와닿다, 부딪히다." }, { chunk: "huge", mean: "엄청난." }] },
+      { chapter: "발음 · 발성", color: "#7a5cff", line: 1648, ko: "정확한 발음을 100점이라면 일반 사람들의 모음 음가는 50점 정도예요.", en: "If accurate pronunciation is 100 points, most people's vowel sounds are around 50.", breakdown: [{ chunk: "accurate", mean: "정확한." }, { chunk: "pronunciation", mean: "발음." }, { chunk: "vowel", mean: "모음." }, { chunk: "around", mean: "정도, 대략." }] },
+      { chapter: "발음 · 발성", color: "#7a5cff", line: 1688, ko: "아나운서 준비생 기준과 실제 아나운서들 사이의 기준이 달라요.", en: "The standard among announcer trainees differs from that among real announcers.", breakdown: [{ chunk: "shoot out", mean: "쏘아 내다." }, { chunk: "harshly", mean: "거칠게." }, { chunk: "sound", mean: "소리." }, { chunk: "You're", mean: "너는 ~하고 있어." }] },
+      { chapter: "발음 · 발성", color: "#7a5cff", line: 1712, ko: "연습하고 나면 한 10분 동안 좋은 발음이 남아 있어요.", en: "After practicing, the good pronunciation stays with you for about ten minutes.", breakdown: [{ chunk: "practice", mean: "연습." }, { chunk: "stay", mean: "남아 있다." }, { chunk: "about", mean: "대략." }, { chunk: "ten minutes", mean: "10분." }] },
+      { chapter: "발음 · 발성", color: "#7a5cff", line: 1784, ko: "저는 혀 짧은 소리라는 말을 싫어합니다.", en: "I don't like the expression 'short tongue sound.'", breakdown: [{ chunk: "expression", mean: "표현." }, { chunk: "short tongue sound", mean: "혀 짧은 소리." }, { chunk: "don't like", mean: "싫어하다." }, { chunk: "I", mean: "나는." }] },
+      { chapter: "발음 · 발성", color: "#7a5cff", line: 1832, ko: "혀의 위치가 잘못됐다는 걸 비로소 스스로 깨달을 수 있어요.", en: "Only then can you realize on your own that your tongue position is wrong.", breakdown: [{ chunk: "tongue position", mean: "혀 위치." }, { chunk: "wrong", mean: "잘못된." }, { chunk: "realize", mean: "깨닫다." }, { chunk: "on your own", mean: "스스로." }] },
+      { chapter: "발음 · 발성", color: "#7a5cff", line: 1856, ko: "소리는 소리를 내는 곳이 있고 울림통이 있어요.", en: "A sound has a place where it's made and a resonating space.", breakdown: [{ chunk: "sound", mean: "소리." }, { chunk: "resonating space", mean: "울림통." }, { chunk: "place", mean: "장소." }, { chunk: "made", mean: "만들어진." }] },
+      { chapter: "발음 · 발성", color: "#7a5cff", line: 1936, ko: "매일 말하면서 살기 때문에 하루 10분만 해도 한두 달이면 많이 고쳐져요.", en: "Since we talk every day, just ten minutes a day can improve it a lot in a month or two.", breakdown: [{ chunk: "every day", mean: "매일." }, { chunk: "ten minutes a day", mean: "하루 10분." }, { chunk: "improve", mean: "개선되다, 나아지다." }, { chunk: "a month or two", mean: "한두 달." }] },
+      { chapter: "발음 · 발성", color: "#7a5cff", line: 1960, ko: "소리를 팍팍 쏘고 있잖아요.", en: "You're shooting out the sound harshly.", breakdown: [{ chunk: "interview room", mean: "면접실." }, { chunk: "right before", mean: "바로 직전." }, { chunk: "arrive", mean: "도착하다." }, { chunk: "I'd like you to", mean: "당신이 ~했으면 좋겠어요." }] },
+      { chapter: "면접 당일 · 긴장", color: "#ef5a3c", line: 1984, ko: "긴장하지 말아야 된다라고 얘기하잖아요.", en: "They say you shouldn't be nervous.", breakdown: [{ chunk: "shouldn't", mean: "~하면 안 된다." }, { chunk: "nervous", mean: "긴장한." }, { chunk: "They say", mean: "사람들이 말하길." }, { chunk: "be", mean: "이다." }] },
+      { chapter: "면접 당일 · 긴장", color: "#ef5a3c", line: 2000, ko: "가슴을 펴고 거만한 자세, 자신감 있는 자세예요.", en: "Open your chest and take a proud posture—a confident posture.", breakdown: [{ chunk: "open your chest", mean: "가슴을 펴다." }, { chunk: "posture", mean: "자세." }, { chunk: "proud", mean: "거만한, 당당한." }, { chunk: "confident", mean: "자신감 있는." }] },
+      { chapter: "면접 당일 · 긴장", color: "#ef5a3c", line: 2048, ko: "면접장 도착해서 면접실 들어가기 직전이라도 꼭 해보셨으면 좋겠어요.", en: "Even right before entering the interview room after arriving, I'd like you to do it.", breakdown: [{ chunk: "interview room", mean: "면접실." }, { chunk: "right before", mean: "바로 직전." }, { chunk: "arrive", mean: "도착하다." }, { chunk: "I'd like you to", mean: "당신이 ~했으면 좋겠어요." }] },
+      { chapter: "면접 당일 · 긴장", color: "#ef5a3c", line: 2064, ko: "거만하진 않지만 자신감 있는 자세여야 돼요.", en: "It shouldn't be arrogant, but it should be confident.", breakdown: [{ chunk: "Since", mean: "~니까." }, { chunk: "seem", mean: "~처럼 보이다." }, { chunk: "fine", mean: "괜찮은." }, { chunk: "didn't know", mean: "몰랐어요." }] },
+      { chapter: "면접 당일 · 긴장", color: "#ef5a3c", line: 2128, ko: "단점이 있구나라고 확인하는 순간 서서히 없어져요.", en: "The moment you confirm, 'Ah, I have that weakness,' it slowly goes away.", breakdown: [{ chunk: "weakness", mean: "단점." }, { chunk: "confirm", mean: "확인하다." }, { chunk: "the moment", mean: "~하는 순간." }, { chunk: "slowly", mean: "서서히." }] },
+      { chapter: "설득 · 라포", color: "#12a36b", line: 2176, ko: "논리 정연하게 정확한 말을 하면 상대를 설득할 수 있다고 생각합니다.", en: "Many people think that speaking logically and accurately will persuade others.", breakdown: [{ chunk: "logical", mean: "논리적인." }, { chunk: "accurate", mean: "정확한." }, { chunk: "persuade", mean: "설득하다." }, { chunk: "others", mean: "다른 사람들." }] },
+      { chapter: "설득 · 라포", color: "#12a36b", line: 2192, ko: "내가 그 메신저랑 친하면 그 말을 받아들입니다.", en: "If you're close to the messenger, people accept what they say.", breakdown: [{ chunk: "messenger", mean: "전달자, 메신저." }, { chunk: "be close to", mean: "~와 친하다." }, { chunk: "accept", mean: "받아들이다." }, { chunk: "what they say", mean: "그 사람이 하는 말." }] },
+      { chapter: "설득 · 라포", color: "#12a36b", line: 2280, ko: "각을 다르게 하면 그 사람의 본심이 나올 수 있어요.", en: "By changing the angle, you can bring out the person's true feelings.", breakdown: [{ chunk: "angle", mean: "각, 관점." }, { chunk: "bring out", mean: "나오게 하다." }, { chunk: "true feelings", mean: "본심." }, { chunk: "change", mean: "바꾸다." }] },
+      { chapter: "설득 · 라포", color: "#12a36b", line: 2288, ko: "네가 문제 없으니까 난 몰랐지.", en: "Since you seemed fine, I didn't know.", breakdown: [{ chunk: "seem", mean: "~처럼 보이다." }, { chunk: "fine", mean: "괜찮은." }, { chunk: "Since", mean: "~니까." }, { chunk: "didn't know", mean: "몰랐어요." }] },
+      { chapter: "설득 · 라포", color: "#12a36b", line: 2296, ko: "라포가 형성돼 있지 않으면 고민을 술술 얘기하는 사람은 없어요.", en: "If there's no rapport, no one will open up easily about their worries.", breakdown: [{ chunk: "rapport", mean: "라포, 친밀감." }, { chunk: "form", mean: "형성되다." }, { chunk: "open up", mean: "마음을 열다, 털어놓다." }, { chunk: "worries", mean: "고민." }] },
+      { chapter: "설득 · 라포", color: "#12a36b", line: 2360, ko: "마지막으로 쓰는 게 규칙이에요.", en: "The last thing you use is rules.", breakdown: [{ chunk: "last", mean: "마지막." }, { chunk: "rule", mean: "규칙." }, { chunk: "use", mean: "사용하다." }, { chunk: "thing", mean: "것." }] },
+      { chapter: "설득 · 라포", color: "#12a36b", line: 2392, ko: "우리 회사의 출근 시간은 9시예요. 근무 시간 다 채웠잖아요.", en: "Our company starts at 9. You've already fulfilled your work hours, haven't you?", breakdown: [{ chunk: "start at", mean: "~에 시작하다." }, { chunk: "work hours", mean: "근무 시간." }, { chunk: "fulfill", mean: "채우다, 이행하다." }, { chunk: "haven't you", mean: "~하지 않았나요." }] },
+      { chapter: "설득 · 라포", color: "#12a36b", line: 2440, ko: "안타깝지만 그래도 지킬 건 지켜야 돼요.", en: "It's unfortunate, but we still need to keep what must be kept.", breakdown: [{ chunk: "wrap up", mean: "정리하다, 마무리하다." }, { chunk: "leave", mean: "떠나다." }, { chunk: "It's better", mean: "~가 더 낫다." }, { chunk: "meet", mean: "만나다." }] },
+      { chapter: "작은 대화 · 상황극", color: "#7a5cff", line: 2552, ko: "상황극을 한다고 합시다. 커피 드시죠?", en: "Let's say we're doing a role-play. Would you like some coffee?", breakdown: [{ chunk: "role-play", mean: "상황극." }, { chunk: "let's say", mean: "~라고 합시다." }, { chunk: "Would you like", mean: "~하시겠어요?" }, { chunk: "coffee", mean: "커피." }] },
+      { chapter: "작은 대화 · 상황극", color: "#7a5cff", line: 2592, ko: "진짜 미친 듯이 관찰해야 됩니다.", en: "You have to observe like crazy.", breakdown: [{ chunk: "observe", mean: "관찰하다." }, { chunk: "like crazy", mean: "미친 듯이." }, { chunk: "have to", mean: "~해야 하다." }, { chunk: "really", mean: "진짜." }] },
+      { chapter: "작은 대화 · 상황극", color: "#7a5cff", line: 2608, ko: "그 얘기를 그만해야 하는 거죠.", en: "You should stop talking about that.", breakdown: [{ chunk: "stop", mean: "멈추다." }, { chunk: "talk about", mean: "~에 대해 말하다." }, { chunk: "should", mean: "~해야 하다." }, { chunk: "that", mean: "그것." }] },
+      { chapter: "작은 대화 · 상황극", color: "#7a5cff", line: 2624, ko: "빨리 정리하고 헤어지는 게 낫고 다른 사람 만나러 가는 게 나아요.", en: "It's better to wrap up quickly and leave, and go meet someone else.", breakdown: [{ chunk: "wrap up", mean: "정리하다, 마무리하다." }, { chunk: "leave", mean: "떠나다." }, { chunk: "It's better", mean: "~가 더 낫다." }, { chunk: "meet", mean: "만나다." }] },
+      { chapter: "작은 대화 · 상황극", color: "#7a5cff", line: 2704, ko: "요새 유행하는 드라마 얘기하면 대부분 다 그 드라마를 봤거나 말이에요.", en: "If you talk about a trending drama these days, most people have either seen it or heard of it.", breakdown: [{ chunk: "trending", mean: "유행하는." }, { chunk: "these days", mean: "요즘." }, { chunk: "either", mean: "둘 중 하나." }, { chunk: "heard of", mean: "들어 본 적이 있다." }] },
+      { chapter: "인터뷰 · 질문", color: "#e0569b", line: 2744, ko: "궁금하고 모르는 게 나왔을 때 그걸 깊게 들어가는 스타일이시더라고요.", en: "When something comes up that you're curious or unsure about, you tend to dig into it deeply.", breakdown: [{ chunk: "advice", mean: "조언." }, { chunk: "good intentions", mean: "선의, 도와주려는 마음." }, { chunk: "mean nothing", mean: "의미가 없다." }, { chunk: "but", mean: "하지만." }] },
+      { chapter: "인터뷰 · 질문", color: "#e0569b", line: 2792, ko: "내가 궁금한 걸 적어 놓는 게 좋아요.", en: "It's good to write down what you're curious about.", breakdown: [{ chunk: "write down", mean: "적어 놓다." }, { chunk: "curious about", mean: "~에 궁금한." }, { chunk: "good", mean: "좋은." }, { chunk: "what", mean: "~하는 것." }] },
+      { chapter: "인터뷰 · 질문", color: "#e0569b", line: 2824, ko: "자기가 조금이라도 갑의 위치에 있다고 생각하면 무례해지는 사람들이 있어요.", en: "Some people become rude when they feel even slightly superior.", breakdown: [{ chunk: "superior", mean: "우월한, 갑의 위치." }, { chunk: "even slightly", mean: "" }, { chunk: "조금이라도.", mean: "" }, { chunk: "become", mean: "되다." }, { chunk: "rude", mean: "무례한." }] },
+      { chapter: "무례함 다루기", color: "#ef4444", line: 2864, ko: "이건 어디까지나 나는 기분 나쁜 거예요. 나는 진짜 모르겠으니까 설명 좀 해줘.", en: "This is only about how I feel. I really don't understand, so please explain it to me.", breakdown: [{ chunk: "only", mean: "단지, 오직." }, { chunk: "how I feel", mean: "내 느낌이 어떤지." }, { chunk: "explain", mean: "설명하다." }, { chunk: "please", mean: "부탁할 때." }] },
+      { chapter: "무례함 다루기", color: "#ef4444", line: 2912, ko: "제 옷차림이 회사 규정과 어긋난다면 규정과 어긋난다고 얘기해 주세요.", en: "If my outfit goes against company rules, please tell me how it breaks them.", breakdown: [{ chunk: "outfit", mean: "옷차림." }, { chunk: "go against", mean: "어긋나다, 반하다." }, { chunk: "company rules", mean: "회사 규정." }, { chunk: "please tell me", mean: "내게 말해 주세요." }] },
+      { chapter: "무례함 다루기", color: "#ef4444", line: 2936, ko: "기분 나빠 하지 말고 들어. 뒤에 나오는 모든 말이 기분 나빠요.", en: "Don't take it the wrong way, but everything after this is unpleasant.", breakdown: [{ chunk: "take it the wrong way", mean: "오해하다, 기분 나쁘게 받아들이다." }, { chunk: "after this", mean: "이 뒤에." }, { chunk: "unpleasant", mean: "불쾌한." }, { chunk: "everything", mean: "모든 것." }] },
+      { chapter: "무례함 다루기", color: "#ef4444", line: 2960, ko: "내가 틀린 말 했어? 아니요, 안 되는 거잖아요.", en: "Did I say something wrong? No, but it just isn't done.", breakdown: [{ chunk: "might", mean: "~일 수도 있다." }, { chunk: "different from", mean: "~와 다르다." }, { chunk: "thoughts", mean: "생각." }, { chunk: "see it differently", mean: "다르게 보다." }] },
+      { chapter: "무례함 다루기", color: "#ef4444", line: 3008, ko: "이런 말 안 했으면 좋겠다라고 진지하게 물어본다거나 자리를 뜬다거나.", en: "You could seriously ask them not to say that, or step away.", breakdown: [{ chunk: "seriously", mean: "진지하게." }, { chunk: "ask", mean: "" }, { chunk: "요청하다, 묻다.", mean: "" }, { chunk: "step away", mean: "자리를 뜨다." }, { chunk: "or", mean: "또는." }] },
+      { chapter: "무례함 다루기", color: "#ef4444", line: 3016, ko: "좋은 사람들이 말할 땐 배울 점을 찾고, 무례한 사람이 말할 땐 내 마음을 보듬어요.", en: "When good people speak, find something to learn. When rude people speak, protect your heart.", breakdown: [{ chunk: "find", mean: "찾다." }, { chunk: "something to learn", mean: "배울 점." }, { chunk: "protect", mean: "보호하다, 보듬다." }, { chunk: "heart", mean: "마음." }] },
+      { chapter: "무례함 다루기", color: "#ef4444", line: 3024, ko: "기분 나쁜 티를 안 낸다고 해서 기분이 나쁘지 않은 건 아니에요.", en: "Not showing that you're hurt doesn't mean you're not hurt.", breakdown: [{ chunk: "show", mean: "드러내다." }, { chunk: "hurt", mean: "상처받은." }, { chunk: "doesn't mean", mean: "" }, { chunk: "~라는 뜻이 아니에요.", mean: "" }, { chunk: "Not", mean: "~하지 않는 것." }] },
+      { chapter: "무례함 다루기", color: "#ef4444", line: 3040, ko: "도와주려는 마음으로 조언을 했는데 말한 의미가 없었어요.", en: "I gave advice with good intentions, but it meant nothing.", breakdown: [{ chunk: "advice", mean: "조언." }, { chunk: "good intentions", mean: "선의, 도와주려는 마음." }, { chunk: "mean nothing", mean: "의미가 없다." }, { chunk: "but", mean: "하지만." }] },
+      { chapter: "성장 마인드셋", color: "#12a36b", line: 3088, ko: "성장기의 비교는 무조건 나하고 비교하는 거예요.", en: "When you're growing, compare yourself only with yourself.", breakdown: [{ chunk: "compare", mean: "비교하다." }, { chunk: "yourself", mean: "너 자신." }, { chunk: "only", mean: "" }, { chunk: "오직.", mean: "" }, { chunk: "growing", mean: "성장하는." }] },
+      { chapter: "성장 마인드셋", color: "#12a36b", line: 3112, ko: "그 결과를 얻기 위해 해왔던 과정을 보면 내가 그 과정을 받아들일 수 있냐예요.", en: "When you see the process behind the result, the question is whether you can accept that process.", breakdown: [{ chunk: "result", mean: "결과." }, { chunk: "process", mean: "과정." }, { chunk: "behind", mean: "~뒤에." }, { chunk: "accept", mean: "받아들이다." }] },
+      { chapter: "성장 마인드셋", color: "#12a36b", line: 3168, ko: "도전을 회피하고 실패하는 것 자체가 똑똑함을 부정하니까 실패 안 하려고 할 수 있는 것만 해요.", en: "Avoiding challenges because failure threatens their smart image, they only do what they can already do.", breakdown: [{ chunk: "avoid", mean: "피하다." }, { chunk: "challenge", mean: "도전." }, { chunk: "failure", mean: "실패." }, { chunk: "threaten", mean: "위협하다." }] },
+      { chapter: "성장 마인드셋", color: "#12a36b", line: 3184, ko: "이런 말들이 고정 마인드셋이에요. 대신 이렇게 해보세요.", en: "These are fixed-mindset statements. Instead, try saying it this way.", breakdown: [{ chunk: "fixed mindset", mean: "고정 마인드셋." }, { chunk: "statement", mean: "말, 진술." }, { chunk: "instead", mean: "대신." }, { chunk: "try", mean: "시도하다." }] },
+      { chapter: "성장 마인드셋", color: "#12a36b", line: 3240, ko: "광고 보고 엄마, 이거 플러스펜이 좋대. 그럼 누구 말을 믿어요?", en: "You see an ad saying, 'Mom, this Plus Pen is great.' Then whose words do you trust?", breakdown: [{ chunk: "ad", mean: "광고." }, { chunk: "trust", mean: "믿다." }, { chunk: "whose", mean: "누구의." }, { chunk: "words", mean: "말." }] },
+      { chapter: "성장 마인드셋", color: "#12a36b", line: 3280, ko: "나와 다른 사람들은 내 생각을 보고 이렇게 생각할 수도 있구나.", en: "People who are different from me might look at my thoughts and see it differently.", breakdown: [{ chunk: "different from", mean: "~와 다르다." }, { chunk: "might", mean: "~일 수도 있다." }, { chunk: "thoughts", mean: "생각." }, { chunk: "see it differently", mean: "다르게 보다." }] },
+      { chapter: "마무리", color: "#2f49f5", line: 3312, ko: "우와! 감사합니다.", en: "Wow! Thank you.", breakdown: [{ chunk: "Wow", mean: "우와." }, { chunk: "Thank you", mean: "감사합니다." }, { chunk: "wow", mean: "감탄사." }, { chunk: "thanks", mean: "고마움." }] },
     ];
 
     let index = 0;
@@ -275,7 +313,36 @@
     }
 
     function build() {
-      feed.innerHTML = CARDS.map((card) => {
+      // Table of contents slide
+      const chapters = [];
+      CARDS.forEach((c, i) => {
+        let ch = chapters.find(x => x.name === c.chapter);
+        if (!ch) { ch = { name: c.chapter, color: c.color, start: i, count: 0 }; chapters.push(ch); }
+        ch.count++;
+      });
+      const tocItems = chapters.map(ch => `
+        <button type="button" class="toc-item" data-start="${ch.start}">
+          <span class="toc-dot" style="background:${ch.color}"></span>
+          <span class="toc-name">${escapeHtml(ch.name)}</span>
+          <span class="toc-count">${ch.count}</span>
+        </button>
+      `).join('');
+
+      feed.innerHTML = `
+        <section class="slide toc-slide">
+          <div class="deck">
+            <article class="card">
+              <div class="toc-inner">
+                <div class="toc-kicker">BRIEF CARDS · 목차</div>
+                <h1 class="toc-title">말하기,<br>영어로 익히기</h1>
+                <p class="toc-desc">아래 장을 누르면 그 카드로 바로 이동해요.</p>
+                <div class="toc-list">${tocItems}</div>
+                <p class="speak-hint" aria-hidden="true">아래로 스와이프해서 카드를 넘겨보세요</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      ` + CARDS.map((card) => {
         const breakdown = (card.breakdown || []).map((b) => `
           <li>
             <button type="button" class="chunk speakable" data-speak="${escapeHtml(b.chunk)}">${escapeHtml(b.chunk)}</button>
@@ -309,14 +376,15 @@
         `;
       }).join('');
 
-      sideProgress.innerHTML = CARDS.map((_, i) => `<span class="side-dot ${i===0?'active':''}"></span>`).join('');
+      sideProgress.innerHTML = ['', ...CARDS].map((_, i) => `<span class="side-dot ${i===0?'active':''}"></span>`).join('');
       update();
       bindSpeakables();
+      bindToc();
       observeSlides();
     }
 
     function update() {
-      counter.textContent = `${index + 1} / ${CARDS.length}`;
+      counter.textContent = `${index} / ${CARDS.length}`;
       sideProgress.querySelectorAll('.side-dot').forEach((d, i) => d.classList.toggle('active', i === index));
     }
 
@@ -378,6 +446,16 @@
       u.onend = clear;
       u.onerror = clear;
       window.speechSynthesis.speak(u);
+    }
+
+    function bindToc() {
+      feed.querySelectorAll('.toc-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const slides = Array.from(feed.querySelectorAll('.slide'));
+          const target = slides[Number(btn.dataset.start) + 1];
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
     }
 
     function bindSpeakables() {
